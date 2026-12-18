@@ -41,3 +41,13 @@ Gestión de divisiones, grupos iguales, asignaciones masivas, sorteos con vista 
 - Horarios generales y especiales, capacidad orientativa, utilidades temporales y contrato para generación posterior.
 - Validación, privacidad, compatibilidad de datos, pruebas locales y simuladas, actualización del service worker.
 - Pendiente auditoría, comprobación móvil completa y verificación Firebase real. No publicada.
+
+## V0.5.0 (candidata)
+
+- Corrección AUD-050-001 para impedir guardar cambios incompatibles con calendarios publicados y permitir su retirada confirmada.
+- Corrección AUD-050-002 para conservar ediciones pendientes al filtrar y proteger la salida.
+
+- Motor puro de cruces y planificación con restricciones de disponibilidad, pista y máximo diario.
+- Vista previa, filtros, edición validada, borrador y publicación confirmada.
+- Proyección pública del calendario según consentimiento y actualización de reglas.
+- Pruebas de planificación y revisión local en móvil y escritorio.

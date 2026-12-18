@@ -1,8 +1,9 @@
-const CACHE='salas-shell-v0.4.0-2';
+const CACHE='salas-shell-v0.5.0-1';
 const shell=['./','./index.html','./manifest.json','./assets/icons/icon.svg','./assets/icons/icon-192.png','./assets/icons/icon-512.png','./assets/images/court.svg','./css/variables.css','./css/styles.css','./css/components.css','./css/responsive.css','./css/admin.css','./css/visual.css','./js/app.js','./js/config.js','./js/auth.js','./js/firebase.js','./js/storage.js','./js/router.js','./js/utils.js','./js/validators.js','./js/services/tournaments.js','./js/services/firebase-storage.js','./js/ui/icons.js','./js/ui/components.js','./js/ui/pages.js','./js/ui/sports.js'];
 shell.push('./js/services/pairs.js','./js/services/tournament-management.js','./js/ui/tournament-admin.js');
 shell.push('./js/services/divisions.js','./js/ui/divisions.js','./js/division-controller.js');
 shell.push('./js/availability-controller.js','./js/services/availability.js','./js/services/time-intervals.js','./js/services/schedule-validation.js','./js/ui/availability.js','./css/availability.css');
+shell.push('./js/scheduling-controller.js','./js/services/match-scheduling.js');
 const allowed=new Set(shell.map(p=>new URL(p,self.registration.scope).href));
 self.addEventListener('install',event=>{
  const install=caches.open(CACHE)

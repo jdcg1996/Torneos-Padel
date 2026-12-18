@@ -8,3 +8,5 @@ import './firebase/publication.test.js';
 import './divisions.test.js';
 
 import './availability.test.js';
+import './match-scheduling.test.js';
+import './scheduling-audit.test.js';

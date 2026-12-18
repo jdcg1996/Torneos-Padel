@@ -50,3 +50,9 @@ División contiene id, torneoId, nombre, orden, color, numeroGrupos, configuraci
 El documento privado conserva schemaVersion 1. Campos opcionales del torneo: franjasGenerales [{inicio,fin}], horariosEspeciales {YYYY-MM-DD: [{inicio,fin}]}. El horario simple anterior sigue siendo la alternativa si no existen franjasGenerales. Disponibilidades se almacena como lista de registros por inscripcionId (base, fechas, confirmadoEntre y observaciones opcionales), con lectura de registros diarios anteriores. Pistas amplía su estructura con orden, activa, franjas, fechas, bloqueos y marcas de tiempo. El mapa de excepciones utiliza claves locales YYYY-MM-DD. division.pistasIds es opcional; sus referencias se validan. Consulte AVAILABILITY_MANAGEMENT.md, COURT_MANAGEMENT.md y SCHEDULER_CONTRACT.md.
 
 Los datos temporales privados no forman parte de publicTournaments ni de sus documentos de parejas. Las reglas conservan el UID autorizado y la lista explícita de campos públicos. No se cambian credenciales ni se ejecutan despliegues en esta rama.
+
+## V0.5.0
+
+El torneo privado admite `planificacion` con `partidos` y `publicada`. Cada propuesta contiene UUID determinista, división, grupo, parejas, fase, duración, fecha, hora local, pista y marca manual. Los cruces pendientes tienen fecha, hora y pista nulas y un motivo.
+
+La publicación copia los encuentros a `partidos` con estado programado y referencia de planificación. `calendarioPublico` se recalcula al guardar a partir de los partidos publicados y del consentimiento vigente. La proyección pública incluye `calendario` y omite identificadores de parejas sin consentimiento. Los documentos anteriores sin estos campos siguen siendo legibles.

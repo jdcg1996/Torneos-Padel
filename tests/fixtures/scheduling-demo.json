@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 1,
+  "torneos": [
+    {
+      "id": "7f4bde25-58da-4e20-a523-362a868bb4ce",
+      "nombre": "Prueba",
+      "descripcion": "",
+      "inicio": "2026-12-21",
+      "fin": "2026-12-22",
+      "estado": "borrador",
+      "estadoGestion": "borrador",
+      "visibilidad": "privado",
+      "demostracion": false,
+      "configuracion": {
+        "formato": "mejorDeTres",
+        "tercerSet": "superTieBreak",
+        "puntosSuperTieBreak": 10,
+        "diferenciaSuperTieBreak": 2,
+        "duracionMinutos": 60,
+        "maxPartidosDiarios": 2,
+        "diasHabilitados": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "fechasExcluidas": [],
+        "horaInicio": "16:00",
+        "horaFin": "20:00",
+        "zonaHoraria": "Europe/Madrid",
+        "competicion": "liga"
+      },
+      "divisiones": [
+        {
+          "id": "6c641acb-50b8-4a5f-90b7-0738314ddca9",
+          "torneoId": "7f4bde25-58da-4e20-a523-362a868bb4ce",
+          "orden": 0,
+          "grupos": [
+            {
+              "id": "4b133009-9a27-4b16-bdeb-c59ac33dedb2",
+              "torneoId": "7f4bde25-58da-4e20-a523-362a868bb4ce",
+              "divisionId": "6c641acb-50b8-4a5f-90b7-0738314ddca9",
+              "nombre": "Grupo A",
+              "orden": 0,
+              "createdAt": "2026-12-18T14:05:01.631Z",
+              "updatedAt": "2026-12-18T14:05:01.631Z"
+            }
+          ],
+          "createdAt": "2026-12-18T14:05:01.631Z",
+          "nombre": "Oro",
+          "color": "#123456",
+          "numeroGrupos": 1,
+          "configuracion": null,
+          "updatedAt": "2026-12-18T14:05:01.631Z"
+        }
+      ],
+      "pistas": [
+        {
+          "id": "93af9b45-17fe-4add-a19e-6086a41e6c72",
+          "torneoId": "7f4bde25-58da-4e20-a523-362a868bb4ce",
+          "nombre": "Pista 1",
+          "orden": 0,
+          "activa": true,
+          "franjas": null,
+          "fechas": {},
+          "bloqueos": [],
+          "createdAt": "2026-12-18T14:05:01.634Z",
+          "updatedAt": "2026-12-18T14:05:01.634Z"
+        },
+        {
+          "id": "6a72403f-b7e8-4625-9ffa-f0820fbd0cff",
+          "torneoId": "7f4bde25-58da-4e20-a523-362a868bb4ce",
+          "nombre": "Pista 2",
+          "orden": 1,
+          "activa": true,
+          "franjas": null,
+          "fechas": {},
+          "bloqueos": [],
+          "createdAt": "2026-12-18T14:05:01.634Z",
+          "updatedAt": "2026-12-18T14:05:01.634Z"
+        }
+      ],
+      "inscripciones": [
+        {
+          "id": "15d34809-1693-44d4-9390-89772c19056c",
+          "tournamentId": "7f4bde25-58da-4e20-a523-362a868bb4ce",
+          "divisionId": "6c641acb-50b8-4a5f-90b7-0738314ddca9",
+          "groupId": "4b133009-9a27-4b16-bdeb-c59ac33dedb2",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T14:05:01.631Z",
+          "player1": "Ana 0",
+          "player2": "Luis 0",
+          "publicarNombre": false,
+          "updatedAt": "2026-12-18T14:05:01.633Z",
+          "fijada": false
+        },
+        {
+          "id": "21669712-755d-43fb-b1a0-f268df189937",
+          "tournamentId": "7f4bde25-58da-4e20-a523-362a868bb4ce",
+          "divisionId": "6c641acb-50b8-4a5f-90b7-0738314ddca9",
+          "groupId": "4b133009-9a27-4b16-bdeb-c59ac33dedb2",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T14:05:01.631Z",
+          "player1": "Ana 1",
+          "player2": "Luis 1",
+          "publicarNombre": false,
+          "updatedAt": "2026-12-18T14:05:01.633Z",
+          "fijada": false
+        },
+        {
+          "id": "109518e6-8117-4f99-a2e6-627628057397",
+          "tournamentId": "7f4bde25-58da-4e20-a523-362a868bb4ce",
+          "divisionId": "6c641acb-50b8-4a5f-90b7-0738314ddca9",
+          "groupId": "4b133009-9a27-4b16-bdeb-c59ac33dedb2",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T14:05:01.632Z",
+          "player1": "Ana 2",
+          "player2": "Luis 2",
+          "publicarNombre": false,
+          "updatedAt": "2026-12-18T14:05:01.633Z",
+          "fijada": false
+        },
+        {
+          "id": "518c9621-62a6-4fa8-a468-fa49e46bd0e5",
+          "tournamentId": "7f4bde25-58da-4e20-a523-362a868bb4ce",
+          "divisionId": "6c641acb-50b8-4a5f-90b7-0738314ddca9",
+          "groupId": "4b133009-9a27-4b16-bdeb-c59ac33dedb2",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T14:05:01.632Z",
+          "player1": "Ana 3",
+          "player2": "Luis 3",
+          "publicarNombre": false,
+          "updatedAt": "2026-12-18T14:05:01.633Z",
+          "fijada": false
+        }
+      ],
+      "disponibilidades": [
+        {
+          "inscripcionId": "15d34809-1693-44d4-9390-89772c19056c",
+          "base": {
+            "tipo": "completa"
+          },
+          "fechas": {},
+          "confirmadoEntre": {
+            "inicio": "2026-12-21",
+            "fin": "2026-12-22"
+          }
+        },
+        {
+          "inscripcionId": "21669712-755d-43fb-b1a0-f268df189937",
+          "base": {
+            "tipo": "completa"
+          },
+          "fechas": {},
+          "confirmadoEntre": {
+            "inicio": "2026-12-21",
+            "fin": "2026-12-22"
+          }
+        },
+        {
+          "inscripcionId": "109518e6-8117-4f99-a2e6-627628057397",
+          "base": {
+            "tipo": "completa"
+          },
+          "fechas": {},
+          "confirmadoEntre": {
+            "inicio": "2026-12-21",
+            "fin": "2026-12-22"
+          }
+        },
+        {
+          "inscripcionId": "518c9621-62a6-4fa8-a468-fa49e46bd0e5",
+          "base": {
+            "tipo": "completa"
+          },
+          "fechas": {},
+          "confirmadoEntre": {
+            "inicio": "2026-12-21",
+            "fin": "2026-12-22"
+          }
+        }
+      ],
+      "partidos": [],
+      "eliminatorias": [],
+      "avisos": [],
+      "auditoria": [],
+      "createdAt": "2026-12-18T14:05:01.627Z",
+      "updatedAt": "2026-12-18T14:05:01.627Z"
+    }
+  ]
+}

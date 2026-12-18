@@ -41,7 +41,7 @@ export function adminList(ts){
 }
 export function adminDetail(t,tab){
  const base='#/admin/torneos/'+encodeURIComponent(t.id)+'/';
- const head='<div class="stack"><a href="#/admin/torneos">← Torneos</a><h1>'+e(t.nombre)+'</h1><nav class="tabs"><a href="'+base+'parejas">Parejas</a><a href="'+base+'divisiones">Divisiones</a><a href="'+base+'configuracion">Configuración</a><a href="'+base+'disponibilidades">Disponibilidades</a><a href="'+base+'pistas">Pistas</a><a href="'+base+'horarios">Horarios</a></nav>';
+ const head='<div class="stack"><a href="#/admin/torneos">← Torneos</a><h1>'+e(t.nombre)+'</h1><nav class="tabs"><a href="'+base+'parejas">Parejas</a><a href="'+base+'divisiones">Divisiones</a><a href="'+base+'configuracion">Configuración</a><a href="'+base+'disponibilidades">Disponibilidades</a><a href="'+base+'pistas">Pistas</a><a href="'+base+'horarios">Horarios</a><a href="'+base+'planificacion">Planificación</a></nav>';
  if(tab==='parejas')return head+'<div class="section-head"><h2>Parejas ('+t.inscripciones.length+')</h2>'+action('Añadir pareja','add-pair',t.id)+'</div><label>Buscar pareja<input id="pair-search" type="search" placeholder="Nombre de integrante"></label><div id="pair-list" class="stack">'+pairRows(t,'')+'</div></div>';
  return head+'<h2>Configuración</h2><p>'+e(t.descripcion??'')+'</p><p>'+e(formats[t.configuracion.competicion]??'Sin formato')+' · '+e(statuses[t.estadoGestion??t.estado]??t.estado)+' · '+e(t.visibilidad??'privado')+'</p>'+
  action('Editar configuración','edit',t.id)+'<h2>Estado y publicación</h2><form id="state-form" data-id="'+e(t.id)+'">'+select('Estado','estado',statuses,t.estadoGestion??t.estado)+select('Visibilidad','visibilidad',{privado:'Privado',publicado:'Publicado'},t.visibilidad??'privado')+
