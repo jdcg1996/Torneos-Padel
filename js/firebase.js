@@ -1,5 +1,5 @@
 export const firebaseConfig={apiKey:"AIzaSyCoWp4co7yDW0yyKL1QSC_5LupTbksDlFA",authDomain:"torneos-padel-e06c7.firebaseapp.com",projectId:"torneos-padel-e06c7",storageBucket:"torneos-padel-e06c7.firebasestorage.app",messagingSenderId:"847011054068",appId:"1:847011054068:web:97550753670970a882b9a1"};
-export const ROOT_UID='dVmzHt5x3cUY7ZhVagAGdfKWhbu1';
+export const ROOT_UID='ZYqyoNoQo5R0wKsm7KyDhVlYPPV2';
 let initialization;
 export function firebase(){
  if(!initialization) initialization=initialize().catch(e=>{initialization=null;throw e});
