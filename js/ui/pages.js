@@ -8,6 +8,11 @@ import {icon} from './icons.js';
 import {formats} from '../services/tournament-management.js';
 import {StatusBadge,ProgressBar,StatCard,TournamentCard,DivisionCard,MatchCard,StandingsTable,BracketMatch,EmptyState,FilterBar,progress} from './components.js';
 export const sections=[['inicio','Inicio'],['torneos','Torneos'],['calendario','Calendario'],['resultados','Resultados'],['clasificaciones','Clasificaciones'],['eliminatorias','Eliminatorias'],['historico','Histórico']];
+export function recentResults(ts){
+ const recent=ts.filter(t=>!t.demostracion).flatMap(t=>t.partidos.filter(m=>m.estado==='finalizado'&&(m.resultado?.confirmado||m.resultado?.ganadorIndex>=0)).map(m=>({t,m})))
+  .sort((a,b)=>(b.m.fecha??'').localeCompare(a.m.fecha??'')||(b.m.hora??'').localeCompare(a.m.hora??'')||b.m.id.localeCompare(a.m.id)).slice(0,4);
+ return '<section class="stack"><h2>Resultados recientes</h2>'+(recent.length?recent.map(({t,m})=>'<div class="stack">'+chronological([m],t,{})+'<a href="#/torneos/'+encodeURIComponent(t.id)+'/resultados">'+e(t.nombre)+'</a></div>').join(''):EmptyState('Sin resultados','Los resultados confirmados aparecerán aquí.'))+'</section>';
+}
 export const tabs=[['resumen','Resumen'],['divisiones','Divisiones'],...sections.slice(2,6)];
 export function navigation(current,mobile=false){return sections.filter(([k])=>!mobile||['inicio','torneos','calendario','resultados','historico'].includes(k)).map(([k,l])=>'<a class="nav-link" href="#/'+k+'" '+(k===current?'aria-current="page"':'')+'>'+icon(k)+l+'</a>').join('')}
 export function list(ts){return ts.length?'<div class="grid">'+ts.map(TournamentCard).join('')+'</div>':EmptyState('Sin torneos','No hay competiciones para mostrar.')}

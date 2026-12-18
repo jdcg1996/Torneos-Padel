@@ -1,6 +1,6 @@
 import {escapeHtml as e,formatDate} from '../utils.js';
 import {MatchCard,EmptyState,StandingsTable,BracketMatch} from './components.js';
-export function matchModel(m,t,names={}){return {...m,fecha:m.fecha??m.inicioPrevisto?.slice(0,10),hora:m.hora??m.inicioPrevisto?.slice(11,16),pista:t.pistas.find(p=>p.id===m.pistaId)?.nombre??m.pista,division:t.divisiones.find(d=>d.id===m.divisionId)?.nombre??m.division,fase:m.fase??m.grupo,sets:m.resultado?.sets??m.sets,ganadorId:m.resultado?.ganadorId??m.ganadorId}}
+export function matchModel(m,t,names={}){return {...m,fecha:m.fecha??m.inicioPrevisto?.slice(0,10),hora:m.hora??m.inicioPrevisto?.slice(11,16),pista:t.pistas.find(p=>p.id===m.pistaId)?.nombre??m.pista,division:t.divisiones.find(d=>d.id===m.divisionId)?.nombre??m.division,fase:m.fase??m.grupo,sets:m.resultado?.sets??m.sets,ganadorId:m.resultado?.ganadorId??m.ganadorId,ganadorIndex:m.resultado?.ganadorIndex,tipoResultado:m.resultado?.tipo}}
 const pairNames=(t,names)=>({...Object.fromEntries(t.inscripciones.map(p=>[p.id,p.player1+' / '+p.player2])),...names});
 export function chronological(matches,t,names={}){names=pairNames(t,names);if(!matches.length)return EmptyState('Sin partidos','La programación estará disponible cuando se generen los partidos.');
 const ordered=[...matches].sort((a,b)=>(a.inicioPrevisto??a.fecha+'T'+(a.hora??'')).localeCompare(b.inicioPrevisto??b.fecha+'T'+(b.hora??'')));const days=new Map();
