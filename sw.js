@@ -1,4 +1,4 @@
-const CACHE='salas-shell-v0.6.0-09';
+const CACHE='salas-shell-v0.6.0-09bb';
 const shell=['./','./index.html','./manifest.json','./assets/icons/icon.svg','./assets/icons/icon-192.png','./assets/icons/icon-512.png','./assets/images/court.svg','./css/variables.css','./css/styles.css','./css/components.css','./css/responsive.css','./css/admin.css','./css/visual.css','./js/app.js','./js/config.js','./js/auth.js','./js/firebase.js','./js/storage.js','./js/router.js','./js/utils.js','./js/validators.js','./js/services/tournaments.js','./js/services/firebase-storage.js','./js/ui/icons.js','./js/ui/components.js','./js/ui/pages.js','./js/ui/sports.js'];
 shell.push('./js/services/pairs.js','./js/services/tournament-management.js','./js/ui/tournament-admin.js');
 shell.push('./js/services/divisions.js','./js/ui/divisions.js','./js/division-controller.js');
