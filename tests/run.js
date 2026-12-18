@@ -12,3 +12,4 @@ import './match-scheduling.test.js';
 import './scheduling-audit.test.js';
 import './match-results.test.js';
 import './standings.test.js';
+import './knockout.test.js';
