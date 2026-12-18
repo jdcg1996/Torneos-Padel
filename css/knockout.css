@@ -1,0 +1,7 @@
+.knockout-board{display:flex;align-items:flex-start;gap:1rem;overflow-x:auto;padding:.5rem 0 1rem;scroll-snap-type:x proximity}
+.knockout-round{flex:0 0 min(18rem,85vw);display:grid;gap:.65rem;scroll-snap-align:start}
+.knockout-round h4{margin:.25rem 0}
+.knockout-match{min-width:0;overflow-wrap:anywhere}
+.knockout-match p{margin:.3rem 0}
+.knockout-match small{display:block;margin:.5rem 0}
+@media(max-width:600px){.knockout-board{display:block;overflow:visible}.knockout-round{margin-bottom:1.25rem}.knockout-match{width:auto}}
