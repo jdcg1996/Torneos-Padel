@@ -33,3 +33,11 @@ jugadores.json contiene jugadores y parejas. torneos.json contiene torneos con d
 Los IDs relacionan entidades sin utilizar nombres como claves. Las clasificaciones serán derivadas de resultados. Los formatos previstos son un set o mejor de tres con tercer set completo o super tie-break a diez con diferencia mínima de dos. Los criterios de clasificación incluyen victorias, enfrentamiento directo cuando corresponda, diferencia de sets, diferencia de juegos, juegos ganados y resolución root.
 
 Las entidades de partidos, disponibilidad, avisos y eliminatorias están documentadas para desarrollo posterior. Sus validaciones deportivas aún no están implementadas. Las migraciones deberán comprobar schemaVersion antes de transformar datos.
+
+## Publicación y consentimiento V0.3.0
+
+Cada inscripción admite publicar los dos nombres mediante una autorización explícita. La colección publicTournaments contiene información general, configuración deportiva permitida e identificadores de parejas autorizadas. Los nombres se guardan en publicTournaments/{id}/pairs/{pairId}. La lectura comprueba el consentimiento y la inscripción de origen.
+
+El documento privado conserva publicacion.parejas e índices de las inscripciones como referencia de validación. Al retirar la publicación se eliminan la proyección y sus parejas en la misma transacción. Las revisiones protegen frente a escrituras concurrentes.
+
+Los documentos anteriores a V0.3 se conservan. Al editarlos se completan los campos ausentes y se mantiene la visibilidad privada si no existía una decisión explícita.
