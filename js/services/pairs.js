@@ -24,9 +24,21 @@ export function validatePair(p,t,divisionId=p.divisionId??null){
 export function pairReferenced(t,p){
  return Boolean(p.groupId||t.divisiones.some(d=>(d.grupos??[]).some(g=>(g.parejaIds??[]).includes(p.id)))||
   [...t.partidos,...t.eliminatorias].some(x=>(x.parejaIds??[]).includes(p.id)||x.ganadorId===p.id||x.parejaId===p.id)||
-  t.disponibilidades.some(x=>x.parejaId===p.id));
+  t.disponibilidades.some(x=>x.parejaId===p.id||x.inscripcionId===p.id));
+}
+export function setPairConsent(t,pairId,consent){
+ if(typeof consent!=='boolean')throw Error('Consentimiento inválido');
+ const next=clone(t),p=next.inscripciones.find(x=>x.id===pairId);
+ if(!p)throw Error('Pareja no encontrada');
+ p.publicarNombre=consent;p.updatedAt=new Date().toISOString();
+ return next;
 }
 export function savePair(t,fields,pairId=null){
+ const existing=pairId?t.inscripciones.find(p=>p.id===pairId):null;
+ const consent=fields.publicarNombre==='on'||fields.publicarNombre===true;
+ const clean=v=>String(v??'').trim().replace(/\s+/g,' ');
+ if(existing&&clean(fields.player1)===existing.player1&&clean(fields.player2)===existing.player2)
+  return setPairConsent(t,pairId,consent);
  if(['finalizado','cancelado','activo'].includes(t.estadoGestion??t.estado))throw Error('El estado del torneo impide modificar parejas');
  const next=clone(t), old=next.inscripciones.find(p=>p.id===pairId);
  if(pairId&&!old)throw Error('Pareja no encontrada');
@@ -47,7 +59,9 @@ export function deletePair(t,pairId){
 export function assignPairDivision(t,pairId,divisionId){
  const next=clone(t),p=next.inscripciones.find(x=>x.id===pairId);
  if(!p)throw Error('Pareja no encontrada');
- if(['activo','finalizado','cancelado'].includes(t.estadoGestion??t.estado)||pairReferenced(t,p))throw Error('La pareja está bloqueada');
+ if(['activo','finalizado','cancelado'].includes(t.estadoGestion??t.estado)||
+ [...t.partidos,...t.eliminatorias].some(x=>(x.parejaIds??[]).includes(p.id)||x.parejaId===p.id||x.ganadorId===p.id)||
+ t.divisiones.some(d=>(d.grupos??[]).some(g=>(g.parejaIds??[]).includes(p.id))))throw Error('La pareja está bloqueada');
  const errors=validatePair(p,t,divisionId);
  if(errors.length)throw Error(errors.join('. '));
  p.divisionId=divisionId??null;p.updatedAt=new Date().toISOString();return next;

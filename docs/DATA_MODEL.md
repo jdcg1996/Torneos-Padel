@@ -41,3 +41,12 @@ Cada inscripción admite publicar los dos nombres mediante una autorización exp
 El documento privado conserva publicacion.parejas e índices de las inscripciones como referencia de validación. Al retirar la publicación se eliminan la proyección y sus parejas en la misma transacción. Las revisiones protegen frente a escrituras concurrentes.
 
 Los documentos anteriores a V0.3 se conservan. Al editarlos se completan los campos ausentes y se mantiene la visibilidad privada si no existía una decisión explícita.
+
+## V0.3.1
+
+División contiene id, torneoId, nombre, orden, color, numeroGrupos, configuracion, createdAt, updatedAt y grupos. Cada grupo contiene id, torneoId, divisionId, nombre, orden y marcas temporales. La inscripción contiene divisionId, groupId y fijada. confirmedAt identifica una distribución confirmada. La configuración nula hereda la del torneo.
+## V0.4.0 — gestión temporal (candidata)
+
+El documento privado conserva schemaVersion 1. Campos opcionales del torneo: franjasGenerales [{inicio,fin}], horariosEspeciales {YYYY-MM-DD: [{inicio,fin}]}. El horario simple anterior sigue siendo la alternativa si no existen franjasGenerales. Disponibilidades se almacena como lista de registros por inscripcionId (base, fechas, confirmadoEntre y observaciones opcionales), con lectura de registros diarios anteriores. Pistas amplía su estructura con orden, activa, franjas, fechas, bloqueos y marcas de tiempo. El mapa de excepciones utiliza claves locales YYYY-MM-DD. division.pistasIds es opcional; sus referencias se validan. Consulte AVAILABILITY_MANAGEMENT.md, COURT_MANAGEMENT.md y SCHEDULER_CONTRACT.md.
+
+Los datos temporales privados no forman parte de publicTournaments ni de sus documentos de parejas. Las reglas conservan el UID autorizado y la lista explícita de campos públicos. No se cambian credenciales ni se ejecutan despliegues en esta rama.

@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><title>Prueba responsive V0.4.0 — local</title>
+<style>body{margin:0;background:#111827;color:#fff;font:14px system-ui}header{position:sticky;top:0;padding:12px;background:#172033;display:flex;flex-wrap:wrap;gap:12px;align-items:center}label{display:flex;gap:5px;align-items:center}iframe{display:block;height:920px;margin:10px auto;border:1px solid #64748b}select{font:inherit}</style>
+<header><strong>Prueba local de presentación</strong><label>Anchura CSS <select id="width"></select></label><label>Vista <select id="tab"><option value="disponibilidades">Disponibilidades</option><option value="pistas">Pistas</option><option value="horarios">Horarios</option></select></label><output id="result"></output></header>
+<iframe title="Vista responsive de prueba" id="preview"></iframe>
+<script type="module">
+import {availabilityPage} from '../../js/ui/availability.js';
+const t=(await (await fetch('./availability-demo.json')).json()).torneos[0];
+const widths=[360,390,430,768,1024,1366,1920,2560],w=document.querySelector('#width'),tab=document.querySelector('#tab'),frame=document.querySelector('#preview'),result=document.querySelector('#result');
+widths.forEach(n=>w.add(new Option(String(n)+' px',n)));w.value='390';
+const css=['variables','styles','components','responsive','admin','visual','availability'].map(n=>'<link rel="stylesheet" href="../../css/'+n+'.css">').join('');
+function show(){frame.style.width=w.value+'px';frame.srcdoc='<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+css+'</head><body><main>'+availabilityPage(t,tab.value)+'</main></body></html>'}
+frame.addEventListener('load',()=>{const doc=frame.contentDocument;const viewport=doc.documentElement.clientWidth,scroll=doc.documentElement.scrollWidth;result.textContent='Viewport: '+viewport+' px · ancho: '+scroll+' px · '+(scroll<=viewport?'sin desbordamiento de página':'revisar desbordamiento')});
+w.addEventListener('change',show);tab.addEventListener('change',show);show();
+</script></html>

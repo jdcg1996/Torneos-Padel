@@ -1,14 +1,17 @@
 import {navigation,home,tournamentList,detail,sectionLanding} from './ui/pages.js';
 import {ErrorState,ConfirmDialog} from './ui/components.js';
-import {adminList,adminDetail,tournamentForm,formFields,pairForm,pairRows,updateSuggestions} from './ui/tournament-admin.js';
+import {adminList,adminDetail,tournamentForm,formFields,pairForm,pairRows,updateSuggestions,consentForm} from './ui/tournament-admin.js';
+import {isAvailabilityTab,availabilityRender,installAvailability} from './availability-controller.js';
 import {Session} from './auth.js';
 import {LocalStore} from './storage.js';
 import {FirebaseStore,publicProjection,publicView,approvedPairs,prepareTournament} from './services/firebase-storage.js';
 import {isLocal} from './config.js';
 import {route,navigate} from './router.js';
 import {escapeHtml as e,id} from './utils.js';
-import {createTournament,duplicateTournament,checkSettings,validateSettings,transition,referencedTournament,isPublished,defaults,upgradeTournament} from './services/tournament-management.js';
-import {savePair,deletePair} from './services/pairs.js';
+import {createTournament,duplicateTournament,checkSettings,validateSettings,transition,referencedTournament,isPublished,defaults,upgradeTournament,validateManagedTournament} from './services/tournament-management.js';
+import {savePair,deletePair,setPairConsent} from './services/pairs.js';
+import {divisionController} from './division-controller.js';
+import {publicDivisions,publicGroups} from './services/firebase-storage.js';
 const session=new Session(),main=document.querySelector('main'),dialog=document.querySelector('#dialog'),root=document.querySelector('#root'),status=document.querySelector('#status');
 const local=isLocal()&&new URLSearchParams(location.search).get('local')==='1';
 const button=(label,action)=>'<button data-action="'+action+'">'+e(label)+'</button>';
@@ -16,13 +19,13 @@ let store,data={torneos:[]},revision,cursor=null,selected=null,filter='todos',co
 function notify(s,error=false){clearTimeout(noticeTimer);status.textContent=s;status.className=error?'error':'';noticeTimer=setTimeout(()=>{status.textContent=''},5000)}
 function modal(html){dialog.innerHTML=html;const title=dialog.querySelector('h2');if(title){title.id='dialog-title';dialog.setAttribute('aria-labelledby','dialog-title')}dialog.showModal()}
 function close(){dialog.close();dialog.innerHTML='';confirmation=null}
-function choose(){store=local?new LocalStore(localStorage,(url,options)=>fetch(url==='./data/torneos.json'?'./tests/fixtures/torneos-demo.json':url,options),session):new FirebaseStore(session)}
+function choose(){const q=new URLSearchParams(location.search),demo=q.get('availability')==='1'?'availability':q.get('divisions')==='1'?'divisions':'';store=local?new LocalStore(localStorage,(url,options)=>fetch(url==='./data/torneos.json'?(demo?'./tests/fixtures/'+demo+'-demo.json':'./tests/fixtures/torneos-demo.json'):url,options),session):new FirebaseStore(session);if(local&&demo)store.prefix='salas:'+demo+'-demo:'}
 async function load(){const result=await store.read('torneos');data=result.doc;revision=result.revision;cursor=result.next??null}
 async function more(){const page=await store.read('torneos',cursor);data.torneos.push(...page.doc.torneos);Object.assign(revision.revisions,page.revision.revisions);Object.assign(revision.original,page.revision.original);cursor=page.next;render()}
 const find=id=>data.torneos.find(t=>t.id===id);
 function visible(){return data.torneos.filter(t=>isPublished(t)&&!t.demostracion).map(t=>{
  if(!session.isRoot&&!local)return t;
- const p=publicProjection(t);return p?publicView(p,Object.values(approvedPairs(t))):null;
+ const p=publicProjection(t);return p?publicView(p,Object.values(approvedPairs(t)),Object.values(publicDivisions(t)).map(d=>({...d,grupos:d.grupoIds.map(id=>publicGroups(t)[d.id+'/'+id]).filter(Boolean)}))):null;
 }).filter(Boolean)}
 function render(){
  const r=route(location.hash),ts=visible();if(r.name==='detalle')selected=r.id;
@@ -34,7 +37,7 @@ function render(){
  if(['admin','adminTorneos','adminDetalle'].includes(r.name)){
   if(!session.isRoot){main.innerHTML='<h1>Administración</h1>'+button('Iniciar sesión','login');return}
   if(r.name==='adminTorneos'){main.innerHTML=adminList(data.torneos)+(cursor?button('Cargar más','more'):'');return}
-  if(r.name==='adminDetalle'){const t=find(r.id);main.innerHTML=t?adminDetail(t,r.tab):ErrorState('Torneo no encontrado');return}
+  if(r.name==='adminDetalle'){const t=find(r.id);main.innerHTML=t?(isAvailabilityTab(r.tab)?availabilityRender(t,r.tab):r.tab==='divisiones'?'<div class="stack"><a href="#/admin/torneos">← Torneos</a><h1>'+e(t.nombre)+'</h1><nav class="tabs"><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/parejas">Parejas</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/divisiones">Divisiones</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/configuracion">Configuración</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/disponibilidades">Disponibilidades</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/pistas">Pistas</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/horarios">Horarios</a></nav>'+divisionCtl.screen(t)+'</div>':adminDetail(t,r.tab)):ErrorState('Torneo no encontrado');return}
   main.innerHTML='<div class="stack"><h1>Administración</h1><p class="notice">'+(local?'Sesión local de desarrollo':'Sesión de Firebase')+'</p><div class="actions"><a class="button" href="#/admin/torneos">Gestionar torneos</a>'+button('Cerrar sesión','logout')+'</div></div>';return
  }
  if(r.name==='inicio')main.innerHTML=home(ts);
@@ -47,6 +50,7 @@ function render(){
 async function save(t){
  session.require(session.mode);
   t=prepareTournament({...upgradeTournament(t),updatedAt:new Date().toISOString(),auditoria:[...(t.auditoria??[]),{id:id(),fecha:new Date().toISOString(),accion:find(t.id)?'actualizar':'crear',actor:'administracion'}]});
+ validateManagedTournament(t);
  const old=find(t.id),next={...data,torneos:old?data.torneos.map(x=>x.id===t.id?t:x):[...data.torneos,t]};
  const result=await store.write('torneos',next,revision);revision=result.revision;data=next;
 }
@@ -58,6 +62,7 @@ function login(){
 function currentAdmin(){return find(route(location.hash).id)}
 root.addEventListener('click',()=>{if(session.isRoot)navigate('admin');else login()});
 document.addEventListener('input',ev=>{
+ if(ev.target.id==='pending-search'){divisionCtl.filter(ev.target.value);return}
  if(ev.target.id==='pair-search'){const t=currentAdmin();if(t)document.querySelector('#pair-list').innerHTML=pairRows(t,ev.target.value);return}
  const f=ev.target.closest('form');if(!f)return;
  if(f.id==='pair-form'){const t=find(f.dataset.tournament);if(t)updateSuggestions(f,t)}
@@ -69,6 +74,7 @@ document.addEventListener('click',async ev=>{
  const b=ev.target.closest('[data-action]');if(!b)return;
  const key=b.dataset.id,t=find(key);
  try{
+  if(await divisionCtl.action(b))return;
   switch(b.dataset.action){
    case 'close':close();break;
    case 'login':login();break;
@@ -78,6 +84,7 @@ document.addEventListener('click',async ev=>{
    case 'edit':case 'duplicate':session.require(session.mode);if(!t)throw Error('Torneo no encontrado');modal(tournamentForm(t,b.dataset.action==='duplicate'));break;
    case 'add-pair':session.require(session.mode);if(t){modal(pairForm(t));dialog.querySelector('input').focus()}break;
    case 'edit-pair':{session.require(session.mode);const current=currentAdmin(),p=current?.inscripciones.find(x=>x.id===key);if(!p)throw Error('Pareja no encontrada');modal(pairForm(current,p));break}
+   case 'pair-consent':{session.require(session.mode);const current=currentAdmin(),p=current?.inscripciones.find(x=>x.id===key);if(!p)throw Error('Pareja no encontrada');modal(consentForm(current,p));break}
    case 'delete-pair':{session.require(session.mode);const current=currentAdmin();confirmation=async()=>{await save(deletePair(current,key));render();notify('Pareja eliminada')};modal(ConfirmDialog('¿Eliminar esta pareja?'));break}
    case 'delete-tournament':{session.require(session.mode);if(!t||t.estado!=='borrador'||referencedTournament(t))throw Error('Solo se eliminan borradores sin referencias');confirmation=async()=>{if(local){const next={...data,torneos:data.torneos.filter(x=>x.id!==t.id)};revision=(await store.write('torneos',next,revision)).revision;data=next}else{revision=(await store.deleteTournament(t,revision)).revision;data.torneos=data.torneos.filter(x=>x.id!==t.id)}render();notify('Borrador eliminado')};modal(ConfirmDialog('¿Eliminar este borrador?'));break}
    case 'confirm':if(confirmation){b.disabled=true;await confirmation();close()}break;
@@ -85,7 +92,10 @@ document.addEventListener('click',async ev=>{
  }catch(err){notify(err.message,true);if(dialog.open){let p=dialog.querySelector('#modal-error');if(!p){p=document.createElement('p');p.id='modal-error';dialog.append(p)}p.textContent=err.message}b.disabled=false}
 });
 document.addEventListener('submit',async ev=>{
- const f=ev.target;if(!['login-form','tournament-form','pair-form','state-form'].includes(f.id))return;ev.preventDefault();
+ const f=ev.target;
+ if(['login-form','tournament-form','pair-form','consent-form','state-form','division-form','assign-form','transfer-form','swap-form','rename-group-form'].includes(f.id)||f.matches('.move-form'))ev.preventDefault();
+ if(await divisionCtl.submit(f).catch(err=>{const p=f.querySelector('#modal-error');if(p)p.textContent=err.message;else notify(err.message,true);return true}))return;
+ if(!['login-form','tournament-form','pair-form','consent-form','state-form'].includes(f.id))return;ev.preventDefault();
  const submit=f.querySelector('button'),error=f.querySelector('#modal-error')??f.querySelector('#state-error');if(error)error.textContent='';submit.disabled=true;
  try{
   if(f.id==='login-form'){const v=Object.fromEntries(new FormData(f));await session.login(v.username,v.password);choose();await load();close();navigate('admin');render();notify('Sesión iniciada');return}
@@ -96,8 +106,10 @@ document.addEventListener('submit',async ev=>{
    if(Object.keys(errors).length)throw Error('Revisa los campos indicados');
    const old=find(f.dataset.id),copy=find(f.dataset.copy);
    if(old&&['activo','finalizado','cancelado'].includes(old.estadoGestion??old.estado))throw Error('La configuración de este torneo está cerrada');
-   const t=old?checkSettings({...old,...fields,updatedAt:new Date().toISOString()}):copy?duplicateTournament(copy,fields):createTournament(fields);
+   const t=old?checkSettings({...old,...fields,...((fields.configuracion.horaInicio!==old.configuracion.horaInicio||fields.configuracion.horaFin!==old.configuracion.horaFin)?{franjasGenerales:[{inicio:fields.configuracion.horaInicio,fin:fields.configuracion.horaFin}]}:{}),updatedAt:new Date().toISOString()}):copy?duplicateTournament(copy,fields):createTournament(fields);
    await save(t);close();navigate('admin/torneos/'+encodeURIComponent(t.id)+'/parejas');notify('Torneo guardado');render();
+  }else if(f.id==='consent-form'){
+   await save(setPairConsent(currentAdmin(),f.dataset.id,new FormData(f).has('consent')));close();render();notify('Consentimiento guardado');
   }else if(f.id==='pair-form'){
    const t=find(f.dataset.tournament);if(!t)throw Error('Torneo no encontrado');
    await save(savePair(t,Object.fromEntries(new FormData(f)),f.dataset.id||null));
@@ -109,9 +121,13 @@ document.addEventListener('submit',async ev=>{
  }catch(err){if(error)error.textContent=err.message;else notify(err.message,true)}
  finally{submit.disabled=false}
 });
-window.addEventListener('hashchange',render);
+installAvailability(main,currentAdmin,save,render,notify);
+let lastHash=location.hash;
+window.addEventListener('hashchange',()=>{const r=route(location.hash),old=route(lastHash);if(divisionCtl.hasDraft()&&(r.name!=='adminDetalle'||r.tab!=='divisiones'||r.id!==old.id)&&!divisionCtl.canLeave()){history.replaceState(null,'',lastHash||'#/inicio');render();return}if(r.name!=='adminDetalle'||r.tab!=='divisiones')divisionCtl.reset();lastHash=location.hash;render()});
+window.addEventListener('beforeunload',ev=>{if(divisionCtl.hasDraft()){ev.preventDefault();ev.returnValue=''}});
 async function start(){try{
  choose();if(!local){let ready=false;await session.observe(()=>{if(ready){choose();load().then(render).catch(err=>notify(err.message,true))}});ready=true}
  await load();render();if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
  }catch(err){notify(err.message,true);main.innerHTML=ErrorState('No se pudo iniciar la aplicación. Comprueba la conexión con Firebase.')}}
+const divisionCtl=divisionController({session,save,modal,close,render,notify,current:currentAdmin,dialog});
 start();

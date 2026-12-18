@@ -1,0 +1,691 @@
+{
+  "schemaVersion": 1,
+  "torneos": [
+    {
+      "id": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+      "nombre": "Prueba local",
+      "descripcion": "",
+      "inicio": "2026-12-21",
+      "fin": "2026-12-25",
+      "estado": "borrador",
+      "estadoGestion": "borrador",
+      "visibilidad": "privado",
+      "demostracion": false,
+      "configuracion": {
+        "formato": "mejorDeTres",
+        "tercerSet": "superTieBreak",
+        "puntosSuperTieBreak": 10,
+        "diferenciaSuperTieBreak": 2,
+        "duracionMinutos": 60,
+        "maxPartidosDiarios": 2,
+        "diasHabilitados": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "fechasExcluidas": [],
+        "horaInicio": "16:00",
+        "horaFin": "22:00",
+        "zonaHoraria": "Europe/Madrid",
+        "competicion": "liga"
+      },
+      "divisiones": [
+        {
+          "id": "00c46ff1-b2a1-4ee0-be0a-231e568501c6",
+          "torneoId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "orden": 0,
+          "grupos": [
+            {
+              "id": "94dd9822-fb90-4033-9d8c-8b5829bc7df7",
+              "torneoId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+              "divisionId": "00c46ff1-b2a1-4ee0-be0a-231e568501c6",
+              "nombre": "Grupo A",
+              "orden": 0,
+              "createdAt": "2026-12-18T13:25:53.687Z",
+              "updatedAt": "2026-12-18T13:25:53.687Z"
+            }
+          ],
+          "createdAt": "2026-12-18T13:25:53.687Z",
+          "nombre": "Oro",
+          "color": "#d4a72c",
+          "numeroGrupos": 1,
+          "configuracion": null,
+          "updatedAt": "2026-12-18T13:25:53.687Z"
+        },
+        {
+          "id": "9bed541f-d075-49b3-90db-6f06c1d1f0bd",
+          "torneoId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "orden": 1,
+          "grupos": [
+            {
+              "id": "7eb13d8e-f3af-45a8-a4aa-197b71fa0882",
+              "torneoId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+              "divisionId": "9bed541f-d075-49b3-90db-6f06c1d1f0bd",
+              "nombre": "Grupo A",
+              "orden": 0,
+              "createdAt": "2026-12-18T13:25:53.691Z",
+              "updatedAt": "2026-12-18T13:25:53.691Z"
+            }
+          ],
+          "createdAt": "2026-12-18T13:25:53.691Z",
+          "nombre": "Plata",
+          "color": "#94a3b8",
+          "numeroGrupos": 1,
+          "configuracion": null,
+          "updatedAt": "2026-12-18T13:25:53.691Z"
+        }
+      ],
+      "pistas": [
+        {
+          "id": "a25cdb25-7192-4916-9af6-3a05df9efae0",
+          "torneoId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "nombre": "Pista 1",
+          "orden": 0,
+          "activa": true,
+          "franjas": null,
+          "fechas": {},
+          "bloqueos": [
+            {
+              "id": "4c06da29-f630-4706-a7b9-a0f9427b4a09",
+              "serieId": "61f2aeb7-a948-42c6-afab-68bb97f679fd",
+              "fecha": "2026-12-24",
+              "diaCompleto": false,
+              "inicio": "20:00",
+              "fin": "21:00",
+              "motivo": "Reserva externa",
+              "createdAt": "2026-12-18T13:25:53.707Z",
+              "updatedAt": "2026-12-18T13:25:53.707Z"
+            }
+          ],
+          "createdAt": "2026-12-18T12:55:45.932Z",
+          "updatedAt": "2026-12-18T13:25:53.707Z"
+        },
+        {
+          "id": "edf906b8-6431-45d5-94d0-d444038d145a",
+          "torneoId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "nombre": "Pista 2",
+          "orden": 1,
+          "activa": true,
+          "franjas": null,
+          "fechas": {},
+          "bloqueos": [
+            {
+              "id": "d2a2a0cb-dc13-4e4f-9bb2-f98557eaf723",
+              "serieId": "8de35cc9-950e-4a3f-8377-2c1fe04816ed",
+              "fecha": "2026-12-21",
+              "diaCompleto": false,
+              "inicio": "17:00",
+              "fin": "18:00",
+              "motivo": "Clases",
+              "createdAt": "2026-12-18T12:55:45.934Z",
+              "updatedAt": "2026-12-18T12:55:45.934Z"
+            },
+            {
+              "id": "2c09e292-1190-485f-b059-4b3a714be176",
+              "serieId": "8de35cc9-950e-4a3f-8377-2c1fe04816ed",
+              "fecha": "2026-12-22",
+              "diaCompleto": false,
+              "inicio": "17:00",
+              "fin": "18:00",
+              "motivo": "Clases",
+              "createdAt": "2026-12-18T12:55:45.934Z",
+              "updatedAt": "2026-12-18T12:55:45.934Z"
+            }
+          ],
+          "createdAt": "2026-12-18T12:55:45.932Z",
+          "updatedAt": "2026-12-18T12:55:45.934Z"
+        },
+        {
+          "id": "b01c89ed-b5a0-4688-b2df-58ca0c04f0c9",
+          "torneoId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "nombre": "Pista 3",
+          "orden": 2,
+          "activa": true,
+          "franjas": null,
+          "fechas": {},
+          "bloqueos": [
+            {
+              "id": "210d043f-fcbd-4c5a-aac9-1631a9ecc625",
+              "serieId": "b46937c8-3457-4ee7-bfb5-2bd74693036d",
+              "fecha": "2026-12-23",
+              "diaCompleto": true,
+              "motivo": "Mantenimiento",
+              "createdAt": "2026-12-18T13:25:53.707Z",
+              "updatedAt": "2026-12-18T13:25:53.707Z"
+            }
+          ],
+          "createdAt": "2026-12-18T12:55:45.932Z",
+          "updatedAt": "2026-12-18T13:25:53.707Z"
+        },
+        {
+          "id": "78111b13-f03c-41b2-872e-22d40f1ec22c",
+          "torneoId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "nombre": "Pista 4",
+          "orden": 3,
+          "activa": true,
+          "franjas": null,
+          "fechas": {},
+          "bloqueos": [],
+          "createdAt": "2026-12-18T12:55:45.932Z",
+          "updatedAt": "2026-12-18T12:55:45.932Z"
+        }
+      ],
+      "inscripciones": [
+        {
+          "id": "6ed520e1-51e8-42f8-85ac-0cd3ff394002",
+          "tournamentId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "divisionId": "00c46ff1-b2a1-4ee0-be0a-231e568501c6",
+          "groupId": "94dd9822-fb90-4033-9d8c-8b5829bc7df7",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T12:55:45.929Z",
+          "player1": "Jugador 0",
+          "player2": "Compañero 0",
+          "publicarNombre": false,
+          "updatedAt": "2026-12-18T13:25:53.698Z",
+          "fijada": false
+        },
+        {
+          "id": "7ccc3024-b469-4356-a001-e8bdba5fa997",
+          "tournamentId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "divisionId": "00c46ff1-b2a1-4ee0-be0a-231e568501c6",
+          "groupId": "94dd9822-fb90-4033-9d8c-8b5829bc7df7",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T12:55:45.929Z",
+          "player1": "Jugador 1",
+          "player2": "Compañero 1",
+          "publicarNombre": false,
+          "updatedAt": "2026-12-18T13:25:53.698Z",
+          "fijada": false
+        },
+        {
+          "id": "e9b1d9a3-ff1d-4640-9edb-720333aa2e79",
+          "tournamentId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "divisionId": "00c46ff1-b2a1-4ee0-be0a-231e568501c6",
+          "groupId": "94dd9822-fb90-4033-9d8c-8b5829bc7df7",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T12:55:45.929Z",
+          "player1": "Jugador 2",
+          "player2": "Compañero 2",
+          "publicarNombre": false,
+          "updatedAt": "2026-12-18T13:25:53.698Z",
+          "fijada": false
+        },
+        {
+          "id": "44e60526-42b7-498e-862e-bcfda8c5a815",
+          "tournamentId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "divisionId": "00c46ff1-b2a1-4ee0-be0a-231e568501c6",
+          "groupId": "94dd9822-fb90-4033-9d8c-8b5829bc7df7",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T12:55:45.930Z",
+          "player1": "Jugador 3",
+          "player2": "Compañero 3",
+          "publicarNombre": false,
+          "updatedAt": "2026-12-18T13:25:53.698Z",
+          "fijada": false
+        },
+        {
+          "id": "363ad836-428d-4ecf-bee7-f107362cd9d8",
+          "tournamentId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "divisionId": "00c46ff1-b2a1-4ee0-be0a-231e568501c6",
+          "groupId": "94dd9822-fb90-4033-9d8c-8b5829bc7df7",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T12:55:45.930Z",
+          "player1": "Jugador 4",
+          "player2": "Compañero 4",
+          "publicarNombre": false,
+          "updatedAt": "2026-12-18T13:25:53.698Z",
+          "fijada": false
+        },
+        {
+          "id": "3a309687-7479-43f7-84d2-728d96567473",
+          "tournamentId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "divisionId": "00c46ff1-b2a1-4ee0-be0a-231e568501c6",
+          "groupId": "94dd9822-fb90-4033-9d8c-8b5829bc7df7",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T12:55:45.930Z",
+          "player1": "Jugador 5",
+          "player2": "Compañero 5",
+          "publicarNombre": false,
+          "updatedAt": "2026-12-18T13:25:53.698Z",
+          "fijada": false
+        },
+        {
+          "id": "16c5336e-3b53-42dd-973e-4cb6147515e3",
+          "tournamentId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "divisionId": "00c46ff1-b2a1-4ee0-be0a-231e568501c6",
+          "groupId": "94dd9822-fb90-4033-9d8c-8b5829bc7df7",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T12:55:45.930Z",
+          "player1": "Jugador 6",
+          "player2": "Compañero 6",
+          "publicarNombre": false,
+          "updatedAt": "2026-12-18T13:25:53.698Z",
+          "fijada": false
+        },
+        {
+          "id": "fedc1687-fed3-4c9d-a3a0-7484c5200575",
+          "tournamentId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "divisionId": "00c46ff1-b2a1-4ee0-be0a-231e568501c6",
+          "groupId": "94dd9822-fb90-4033-9d8c-8b5829bc7df7",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T12:55:45.930Z",
+          "player1": "Jugador 7",
+          "player2": "Compañero 7",
+          "publicarNombre": false,
+          "updatedAt": "2026-12-18T13:25:53.698Z",
+          "fijada": false
+        },
+        {
+          "id": "b1c7d19c-c4c5-407e-810a-eb414581a495",
+          "tournamentId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "divisionId": "00c46ff1-b2a1-4ee0-be0a-231e568501c6",
+          "groupId": "94dd9822-fb90-4033-9d8c-8b5829bc7df7",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T12:55:45.930Z",
+          "player1": "Jugador 8",
+          "player2": "Compañero 8",
+          "publicarNombre": false,
+          "updatedAt": "2026-12-18T13:25:53.698Z",
+          "fijada": false
+        },
+        {
+          "id": "f354d7e0-6e59-43ac-a1d4-e78a1f2ae24e",
+          "tournamentId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "divisionId": "00c46ff1-b2a1-4ee0-be0a-231e568501c6",
+          "groupId": "94dd9822-fb90-4033-9d8c-8b5829bc7df7",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T12:55:45.930Z",
+          "player1": "Jugador 9",
+          "player2": "Compañero 9",
+          "publicarNombre": false,
+          "updatedAt": "2026-12-18T13:25:53.698Z",
+          "fijada": false
+        },
+        {
+          "id": "42a8f03e-86ec-427e-b096-a4a4ea7cf37c",
+          "tournamentId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "divisionId": "00c46ff1-b2a1-4ee0-be0a-231e568501c6",
+          "groupId": "94dd9822-fb90-4033-9d8c-8b5829bc7df7",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T12:55:45.930Z",
+          "player1": "Jugador 10",
+          "player2": "Compañero 10",
+          "publicarNombre": false,
+          "updatedAt": "2026-12-18T13:25:53.698Z",
+          "fijada": false
+        },
+        {
+          "id": "10c9d031-63b4-404e-af3e-ace731e1f8f1",
+          "tournamentId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "divisionId": "00c46ff1-b2a1-4ee0-be0a-231e568501c6",
+          "groupId": "94dd9822-fb90-4033-9d8c-8b5829bc7df7",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T12:55:45.930Z",
+          "player1": "Jugador 11",
+          "player2": "Compañero 11",
+          "publicarNombre": false,
+          "updatedAt": "2026-12-18T13:25:53.698Z",
+          "fijada": false
+        },
+        {
+          "id": "ac6de966-f92c-4886-a925-99e4825ee8e9",
+          "tournamentId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "divisionId": "9bed541f-d075-49b3-90db-6f06c1d1f0bd",
+          "groupId": "7eb13d8e-f3af-45a8-a4aa-197b71fa0882",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T12:55:45.930Z",
+          "player1": "Jugador 0",
+          "player2": "Compañero 12",
+          "publicarNombre": false,
+          "updatedAt": "2026-12-18T13:25:53.704Z",
+          "fijada": false
+        },
+        {
+          "id": "535047c3-6aae-42aa-93d7-d4df680a82cc",
+          "tournamentId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "divisionId": "9bed541f-d075-49b3-90db-6f06c1d1f0bd",
+          "groupId": "7eb13d8e-f3af-45a8-a4aa-197b71fa0882",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T12:55:45.930Z",
+          "player1": "Jugador 13",
+          "player2": "Compañero 13",
+          "publicarNombre": false,
+          "updatedAt": "2026-12-18T13:25:53.704Z",
+          "fijada": false
+        },
+        {
+          "id": "74b2ff41-3d03-4004-b62e-50a8f8c01cf1",
+          "tournamentId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "divisionId": "9bed541f-d075-49b3-90db-6f06c1d1f0bd",
+          "groupId": "7eb13d8e-f3af-45a8-a4aa-197b71fa0882",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T12:55:45.930Z",
+          "player1": "Jugador 14",
+          "player2": "Compañero 14",
+          "publicarNombre": false,
+          "updatedAt": "2026-12-18T13:25:53.704Z",
+          "fijada": false
+        },
+        {
+          "id": "092115c6-92f5-4dc1-bf43-9507282accc0",
+          "tournamentId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "divisionId": "9bed541f-d075-49b3-90db-6f06c1d1f0bd",
+          "groupId": "7eb13d8e-f3af-45a8-a4aa-197b71fa0882",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T12:55:45.931Z",
+          "player1": "Jugador 15",
+          "player2": "Compañero 15",
+          "publicarNombre": false,
+          "updatedAt": "2026-12-18T13:25:53.704Z",
+          "fijada": false
+        },
+        {
+          "id": "4260143a-4c2d-4303-84b8-038aaf1bb220",
+          "tournamentId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "divisionId": "9bed541f-d075-49b3-90db-6f06c1d1f0bd",
+          "groupId": "7eb13d8e-f3af-45a8-a4aa-197b71fa0882",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T12:55:45.931Z",
+          "player1": "Jugador 16",
+          "player2": "Compañero 16",
+          "publicarNombre": false,
+          "updatedAt": "2026-12-18T13:25:53.704Z",
+          "fijada": false
+        },
+        {
+          "id": "80a29d3f-f5e9-4de7-a3d7-04c189467e70",
+          "tournamentId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "divisionId": "9bed541f-d075-49b3-90db-6f06c1d1f0bd",
+          "groupId": "7eb13d8e-f3af-45a8-a4aa-197b71fa0882",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T12:55:45.931Z",
+          "player1": "Jugador 17",
+          "player2": "Compañero 17",
+          "publicarNombre": false,
+          "updatedAt": "2026-12-18T13:25:53.704Z",
+          "fijada": false
+        },
+        {
+          "id": "4f18797e-5bc7-4bb1-962f-1ce828d42c0c",
+          "tournamentId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "divisionId": "9bed541f-d075-49b3-90db-6f06c1d1f0bd",
+          "groupId": "7eb13d8e-f3af-45a8-a4aa-197b71fa0882",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T12:55:45.931Z",
+          "player1": "Jugador 18",
+          "player2": "Compañero 18",
+          "publicarNombre": false,
+          "updatedAt": "2026-12-18T13:25:53.704Z",
+          "fijada": false
+        },
+        {
+          "id": "47628c6d-f21a-4578-8386-59933a63e3bc",
+          "tournamentId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "divisionId": "9bed541f-d075-49b3-90db-6f06c1d1f0bd",
+          "groupId": "7eb13d8e-f3af-45a8-a4aa-197b71fa0882",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T12:55:45.931Z",
+          "player1": "Jugador 19",
+          "player2": "Compañero 19",
+          "publicarNombre": false,
+          "updatedAt": "2026-12-18T13:25:53.704Z",
+          "fijada": false
+        },
+        {
+          "id": "ed047804-ac57-484a-b527-8534cdfdd0e5",
+          "tournamentId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "divisionId": "9bed541f-d075-49b3-90db-6f06c1d1f0bd",
+          "groupId": "7eb13d8e-f3af-45a8-a4aa-197b71fa0882",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T12:55:45.931Z",
+          "player1": "Jugador 20",
+          "player2": "Compañero 20",
+          "publicarNombre": false,
+          "updatedAt": "2026-12-18T13:25:53.704Z",
+          "fijada": false
+        },
+        {
+          "id": "4b92182d-8daa-4709-9fac-3c31cc5637e3",
+          "tournamentId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "divisionId": "9bed541f-d075-49b3-90db-6f06c1d1f0bd",
+          "groupId": "7eb13d8e-f3af-45a8-a4aa-197b71fa0882",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T12:55:45.931Z",
+          "player1": "Jugador 21",
+          "player2": "Compañero 21",
+          "publicarNombre": false,
+          "updatedAt": "2026-12-18T13:25:53.704Z",
+          "fijada": false
+        },
+        {
+          "id": "eb34b021-20be-483a-9f8c-e4953d9b4a5c",
+          "tournamentId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "divisionId": "9bed541f-d075-49b3-90db-6f06c1d1f0bd",
+          "groupId": "7eb13d8e-f3af-45a8-a4aa-197b71fa0882",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T12:55:45.931Z",
+          "player1": "Jugador 22",
+          "player2": "Compañero 22",
+          "publicarNombre": false,
+          "updatedAt": "2026-12-18T13:25:53.704Z",
+          "fijada": false
+        },
+        {
+          "id": "7b2c2a5b-106b-4a1a-83fe-a063a1f73077",
+          "tournamentId": "d28698b0-bdcc-46b4-9fe2-2b93eaec6cb4",
+          "divisionId": "9bed541f-d075-49b3-90db-6f06c1d1f0bd",
+          "groupId": "7eb13d8e-f3af-45a8-a4aa-197b71fa0882",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T12:55:45.931Z",
+          "player1": "Jugador 23",
+          "player2": "Compañero 23",
+          "publicarNombre": false,
+          "updatedAt": "2026-12-18T13:25:53.704Z",
+          "fijada": false
+        }
+      ],
+      "disponibilidades": [
+        {
+          "inscripcionId": "6ed520e1-51e8-42f8-85ac-0cd3ff394002",
+          "base": {
+            "tipo": "completa"
+          },
+          "fechas": {}
+        },
+        {
+          "inscripcionId": "7ccc3024-b469-4356-a001-e8bdba5fa997",
+          "base": {
+            "tipo": "completa"
+          },
+          "fechas": {}
+        },
+        {
+          "inscripcionId": "e9b1d9a3-ff1d-4640-9edb-720333aa2e79",
+          "base": {
+            "tipo": "completa"
+          },
+          "fechas": {}
+        },
+        {
+          "inscripcionId": "44e60526-42b7-498e-862e-bcfda8c5a815",
+          "base": {
+            "tipo": "completa"
+          },
+          "fechas": {}
+        },
+        {
+          "inscripcionId": "363ad836-428d-4ecf-bee7-f107362cd9d8",
+          "base": {
+            "tipo": "completa"
+          },
+          "fechas": {
+            "2026-12-23": {
+              "tipo": "noDisponible"
+            }
+          }
+        },
+        {
+          "inscripcionId": "3a309687-7479-43f7-84d2-728d96567473",
+          "base": {
+            "tipo": "completa"
+          },
+          "fechas": {}
+        },
+        {
+          "inscripcionId": "16c5336e-3b53-42dd-973e-4cb6147515e3",
+          "base": {
+            "tipo": "completa"
+          },
+          "fechas": {}
+        },
+        {
+          "inscripcionId": "fedc1687-fed3-4c9d-a3a0-7484c5200575",
+          "base": {
+            "tipo": "completa"
+          },
+          "fechas": {}
+        },
+        {
+          "inscripcionId": "b1c7d19c-c4c5-407e-810a-eb414581a495",
+          "base": {
+            "tipo": "desde",
+            "inicio": "18:00"
+          },
+          "fechas": {}
+        },
+        {
+          "inscripcionId": "f354d7e0-6e59-43ac-a1d4-e78a1f2ae24e",
+          "base": {
+            "tipo": "desde",
+            "inicio": "18:00"
+          },
+          "fechas": {}
+        },
+        {
+          "inscripcionId": "42a8f03e-86ec-427e-b096-a4a4ea7cf37c",
+          "base": {
+            "tipo": "desde",
+            "inicio": "18:00"
+          },
+          "fechas": {}
+        },
+        {
+          "inscripcionId": "10c9d031-63b4-404e-af3e-ace731e1f8f1",
+          "base": {
+            "tipo": "desde",
+            "inicio": "18:00"
+          },
+          "fechas": {}
+        },
+        {
+          "inscripcionId": "ac6de966-f92c-4886-a925-99e4825ee8e9",
+          "base": {
+            "tipo": "desde",
+            "inicio": "18:00"
+          },
+          "fechas": {}
+        },
+        {
+          "inscripcionId": "535047c3-6aae-42aa-93d7-d4df680a82cc",
+          "base": {
+            "tipo": "desde",
+            "inicio": "18:00"
+          },
+          "fechas": {}
+        },
+        {
+          "inscripcionId": "74b2ff41-3d03-4004-b62e-50a8f8c01cf1",
+          "base": {
+            "tipo": "desde",
+            "inicio": "18:00"
+          },
+          "fechas": {}
+        },
+        {
+          "inscripcionId": "092115c6-92f5-4dc1-bf43-9507282accc0",
+          "base": {
+            "tipo": "multiple",
+            "franjas": [
+              {
+                "inicio": "16:00",
+                "fin": "18:00"
+              },
+              {
+                "inicio": "20:00",
+                "fin": "22:00"
+              }
+            ]
+          },
+          "fechas": {},
+          "confirmadoEntre": {
+            "inicio": "2026-12-21",
+            "fin": "2026-12-25"
+          }
+        },
+        {
+          "inscripcionId": "4260143a-4c2d-4303-84b8-038aaf1bb220",
+          "base": {
+            "tipo": "hasta",
+            "fin": "19:00"
+          },
+          "fechas": {},
+          "confirmadoEntre": {
+            "inicio": "2026-12-21",
+            "fin": "2026-12-25"
+          }
+        },
+        {
+          "inscripcionId": "80a29d3f-f5e9-4de7-a3d7-04c189467e70",
+          "base": {
+            "tipo": "noDisponible"
+          },
+          "fechas": {},
+          "confirmadoEntre": {
+            "inicio": "2026-12-21",
+            "fin": "2026-12-25"
+          }
+        }
+      ],
+      "partidos": [],
+      "eliminatorias": [],
+      "avisos": [],
+      "auditoria": [],
+      "createdAt": "2026-12-18T12:55:45.926Z",
+      "updatedAt": "2026-12-18T12:55:45.926Z",
+      "horariosEspeciales": {
+        "2026-12-25": [
+          {
+            "inicio": "16:00",
+            "fin": "20:00"
+          }
+        ]
+      }
+    }
+  ]
+}

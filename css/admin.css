@@ -17,3 +17,17 @@ dialog{max-height:90vh;overflow:auto}
  .pair-table td:last-child{display:flex}
  .pair-table td:last-child button{width:auto}
 }
+.pending-pair{display:flex;align-items:center;gap:8px;padding:8px 0}
+.pending-pair[hidden]{display:none}
+.pending-pair input,.group-pair input[type=checkbox]{width:auto}
+.group-pair{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}
+.group-pair form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:8px}
+.group-pair select{grid-column:1/-1;min-width:0}
+.group-pair label{display:flex;align-items:center;gap:6px}
+.preview-text{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+.division-card .actions{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:600px){
+ .group-pair form{grid-template-columns:minmax(0,1fr) auto}
+ .admin-form,.card{min-width:0}
+ .actions button{max-width:100%;white-space:normal}
+}

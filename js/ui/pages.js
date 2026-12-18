@@ -1,4 +1,5 @@
 import {chronological,courts,standingsView,bracketView} from './sports.js';
+import {publicDivisionView} from './divisions.js';
 const demo=typeof location!=='undefined'&&['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).get('local')==='1'
  ? await import('./demo.js') : {};
 const {demoNames,demoMatches,demoContext,demoStandings,demoRounds,demoNotice}=demo;
@@ -31,7 +32,7 @@ if(tab==='clasificaciones')content='<h2>Clasificaciones</h2>'+demoNotice+standin
 if(tab==='eliminatorias')content='<h2>Eliminatorias</h2>'+demoNotice+bracketView(demoRounds);
 }
 return '<div class="stack"><section><a href="#/torneos">← Todos los torneos</a><div class="page-head"><div><p class="eyebrow">Torneo</p><h1>'+e(t.nombre)+'</h1><p class="muted">'+formatDate(t.inicio)+' – '+formatDate(t.fin)+'</p></div>'+StatusBadge(t.estado)+'</div>'+ (t.demostracion?'<p class="notice">Datos ficticios de demostración.</p>':'')+ProgressBar(progress(t))+'</section><nav class="tabs" aria-label="Apartados del torneo">'+tabs.map(([k,l])=>'<a href="'+base+k+'" '+(k===tab?'aria-current="page"':'')+'>'+l+'</a>').join('')+'</nav><section class="stack">'+content+'</section></div>'}
-function divisions(t){return t.divisiones.length?'<div class="grid">'+t.divisiones.map(d=>'<div class="stack">'+DivisionCard(d,t)+'<details class="panel"><summary>Grupos de '+e(d.nombre)+'</summary>'+((d.grupos??[]).map(g=>'<p>'+e(g.nombre)+' · '+(g.parejaIds??[]).length+' parejas</p>').join('')||'<p>Sin grupos</p>')+'</details></div>').join('')+'</div>':EmptyState('Sin divisiones','Todavía no hay divisiones registradas.')}
+function divisions(t){if(t.divisiones.some(d=>d.grupoIds))return '<div class="grid">'+publicDivisionView(t)+'</div>';return t.divisiones.length?'<div class="grid">'+t.divisiones.map(d=>'<div class="stack">'+DivisionCard(d,t)+'<details class="panel"><summary>Grupos de '+e(d.nombre)+'</summary>'+((d.grupos??[]).map(g=>'<p>'+e(g.nombre)+' · '+(g.parejaIds??[]).length+' parejas</p>').join('')||'<p>Sin grupos</p>')+'</details></div>').join('')+'</div>':EmptyState('Sin divisiones','Todavía no hay divisiones registradas.')}
 export function sectionLanding(name,ts){return '<div class="stack"><div><p class="eyebrow">Competición</p><h1>'+e(sections.find(([k])=>k===name)?.[1]??name)+'</h1><p class="muted">Selecciona un torneo para consultar este apartado.</p></div>'+(ts.length?'<div class="grid">'+ts.map(t=>'<article class="card"><h3>'+e(t.nombre)+'</h3><a class="button secondary" href="#/torneos/'+encodeURIComponent(t.id)+'/'+name+'">Consultar apartado</a></article>').join('')+'</div>':EmptyState('Sin torneos','No hay competiciones disponibles.'))+'</div>'}
 
 

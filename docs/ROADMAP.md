@@ -19,3 +19,10 @@ Diseño adaptable y catálogo visual disponibles. La siguiente versión puede in
 # V0.3.0 y siguientes
 
 La gestión de torneos y parejas prepara contratos para división y grupo. El Agente 04 implementará asignación y grupos iguales reutilizando assignPairDivision. El Agente 05 añadirá disponibilidad y pistas. El Agente 06 generará horarios respetando nombres normalizados y máximos por inscripción. La ampliación de la proyección pública requiere coordinación con Firebase.
+
+## V0.3.1
+
+Gestión de divisiones y grupos preparada localmente. La siguiente fase incorpora disponibilidad por inscripción y pistas. El calendario consume la configuración efectiva y las relaciones por identificador.
+## V0.4.0 — Agente 05
+
+Candidata para auditoría local en feature/availability-and-courts. Incluye gestión de disponibilidad, pistas y capacidad temporal. Siguiente fase: Agente 06, motor de generación de calendarios con el contrato SCHEDULER_CONTRACT.md. Publicación de V0.4.0 pendiente de auditoría independiente y verificación real de reglas/persistencia.

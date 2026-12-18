@@ -1,6 +1,6 @@
-# Torneos Salas Pádel — V0.3.0
+# Torneos Salas Pádel — V0.3.1
 
-Aplicación estática en HTML, CSS y módulos JavaScript para gestionar torneos y parejas. Firebase Authentication y Firestore proporcionan la sesión administrativa y la persistencia compartida.
+Aplicación estática en HTML, CSS y módulos JavaScript para gestionar torneos, parejas, divisiones y grupos. Firebase Authentication y Firestore proporcionan la sesión administrativa y la persistencia compartida.
 
 ## Desarrollo
 
@@ -15,14 +15,20 @@ Abre http://localhost:8080 para utilizar Firebase. Para pruebas locales aisladas
 
 ## Administración
 
-Inicia sesión con la cuenta administrativa configurada. En Administración → Gestionar torneos puedes crear un borrador, configurar sus fechas y formato, añadir parejas y gestionar su visibilidad. Las parejas se crean directamente con dos nombres.
+Inicia sesión con la cuenta administrativa configurada. En Administración → Gestionar torneos puedes crear un borrador, configurar sus fechas y formato, añadir parejas y gestionar su visibilidad. Las parejas se crean directamente con dos nombres. En Divisiones puedes ordenarlas, asignar parejas y organizar grupos. Para probar datos ficticios en local usa http://localhost:8080/?local=1&divisions=1.
 
 ## Firebase y publicación
 
 Consulta docs/FIREBASE_SETUP.md y docs/FIREBASE_SECURITY.md. La configuración pública del SDK no concede permisos administrativos. Las reglas de Firestore deben estar desplegadas y restringen las escrituras a la cuenta autorizada. Mantén el plan Spark y evita activar facturación.
 
-GitHub Pages aloja los archivos estáticos. Publicar código y publicar un torneo son operaciones distintas. La proyección pública actual contiene información básica según las reglas vigentes. La ampliación de campos públicos requiere coordinación con el responsable de Firebase.
+GitHub Pages aloja los archivos estáticos. Publicar código y publicar un torneo son operaciones distintas. La proyección V0.3.1 incluye divisiones, grupos y nombres autorizados. Publica primero firestore.rules y verifica las operaciones autorizadas antes de desplegar esta versión.
 
 ## Documentación
 
-Consulta docs/TOURNAMENT_MANAGEMENT.md, docs/PAIR_MANAGEMENT.md, docs/PARTICIPATION_RULES.md y docs/INFORME_V0.3.0.md. Los motores de divisiones, disponibilidad, calendario y resultados siguen pendientes.
+Consulta docs/TOURNAMENT_MANAGEMENT.md, docs/PAIR_MANAGEMENT.md, docs/PARTICIPATION_RULES.md y docs/INFORME_V0.3.0.md. Consulta también docs/DIVISION_MANAGEMENT.md, docs/GROUP_MANAGEMENT.md y docs/INFORME_V0.3.1.md. La disponibilidad, el calendario y los resultados siguen pendientes.
+
+### V0.4.0 (rama de desarrollo)
+
+Prueba aislada con Node 22: ejecutar node tests/run.js. Para la demo administrativa, ejecutar node tools/serve.js y abrir http://localhost:8080/?local=1&availability=1#/admin/torneos. Iniciar sesión local, seleccionar Prueba local y entrar en Disponibilidades, Pistas u Horarios. Los fixtures se mantienen fuera del artefacto de Pages y las modificaciones locales de esta demo usan un prefijo de almacenamiento independiente.
+
+El Agente 06 dispone de docs/SCHEDULER_CONTRACT.md. No se generan partidos en esta fase. Consulte docs/INFORME_V0.4.0.md para el estado y las limitaciones de verificación.

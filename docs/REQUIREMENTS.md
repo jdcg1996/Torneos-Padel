@@ -19,3 +19,10 @@ Clasificación calculada por victorias, enfrentamiento directo cuando correspond
 ## Fuera de alcance
 
 Grupos desiguales, descanso mínimo obligatorio, ranking histórico acumulativo y registro obligatorio de participantes.
+
+## V0.3.1
+
+Divisiones libres, orden manual, asignación y traslado de inscripciones, grupos iguales, sorteo con vista previa, fijaciones, intercambio y confirmación. La eliminación directa no requiere grupos. Los nombres públicos requieren consentimiento.
+## V0.4.0
+
+Días, horarios generales y especiales, disponibilidades de inscripción, pistas, excepciones, bloqueos, gestión masiva, matriz adaptable y capacidad orientativa. Sin generación deportiva definitiva. Ver contrato en SCHEDULER_CONTRACT.md. La validación Firebase real y la revisión responsive completa son requisitos pendientes para publicación.

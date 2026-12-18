@@ -12,3 +12,9 @@ Firestore limita el tamaño de cada documento. Dividir colecciones deportivas an
 ## Consumo
 
 Una visita lee hasta 25 documentos por página solicitada. Una modificación lee el documento privado en una transacción y escribe el privado y el público, o elimina la proyección si es borrador. Los reintentos y lecturas adicionales pueden aumentar el consumo. Por ejemplo, 100 visitas a una página de 10 fichas y 20 ediciones representan aproximadamente 1.020 lecturas y hasta 40 escrituras, sin contar reintentos. Revisar las cuotas vigentes y el panel Usage.
+
+## Proyección V0.3.1
+
+publicTournaments/{id}/divisions/{divisionId} contiene metadatos deportivos y referencias a grupos. Los grupos se guardan en la subcolección groups. Los documentos pairs incluyen las referencias de división y grupo con consentimiento del nombre. Las reglas contrastan los documentos con el torneo privado. Las cuentas públicas son totales, sin nombres privados.
+
+Las actualizaciones se preparan en memoria y se confirman por revisión. Se rechazan transacciones de más de 450 operaciones. Firestore también aplica límites de tamaño y accesos de reglas que deben verificarse con el emulador y en el entorno autorizado.

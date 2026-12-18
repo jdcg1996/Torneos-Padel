@@ -5,3 +5,6 @@ import './firebase/local.test.js';
 import './ui.test.js';
 import './tournament-management.test.js';
 import './firebase/publication.test.js';
+import './divisions.test.js';
+
+import './availability.test.js';

@@ -30,3 +30,14 @@
 - Las reglas comprueban los nombres contra la inscripción autorizada y deniegan el acceso a borradores y datos privados.
 - Los ejemplos se conservan en tests/fixtures y solo se cargan en desarrollo local.
 - El despliegue de Pages incluye únicamente la aplicación y sus recursos estáticos.
+
+## V0.3.1
+
+Gestión de divisiones, grupos iguales, asignaciones masivas, sorteos con vista previa, fijaciones, intercambios y proyección pública protegida. Pruebas y documentación en docs/INFORME_V0.3.1.md.
+## V0.4.0 (candidata)
+
+- Disponibilidad base y excepciones por inscripción, edición individual y masiva, copias, estado de confirmación y matriz.
+- Pistas activas/inactivas, orden, franjas, excepciones y bloqueos repetitivos.
+- Horarios generales y especiales, capacidad orientativa, utilidades temporales y contrato para generación posterior.
+- Validación, privacidad, compatibilidad de datos, pruebas locales y simuladas, actualización del service worker.
+- Pendiente auditoría, comprobación móvil completa y verificación Firebase real. No publicada.

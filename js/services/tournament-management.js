@@ -1,6 +1,8 @@
 import {id,clone} from '../utils.js';
 import {validDate} from '../validators.js';
+import {validateSchedule} from './schedule-validation.js';
 import {validatePair} from './pairs.js';
+import {validateDivisions} from './divisions.js';
 export const formats={liga:'Liga',gruposEliminatorias:'Grupos y eliminatorias',eliminatoria:'Eliminatoria directa',gruposConsolacion:'Grupos y consolación'};
 export const statuses={borrador:'Borrador',inscripciones:'Inscripciones',programado:'Programado',activo:'En curso',finalizado:'Finalizado',cancelado:'Cancelado'};
 export const defaults=()=>({formato:'mejorDeTres',tercerSet:'superTieBreak',puntosSuperTieBreak:10,diferenciaSuperTieBreak:2,duracionMinutos:60,maxPartidosDiarios:2, diasHabilitados:[0,1,2,3,4,5,6],fechasExcluidas:[],horaInicio:'09:00',horaFin:'22:00',zonaHoraria:'Europe/Madrid',competicion:'liga'});
@@ -57,7 +59,9 @@ export function upgradeTournament(t){
 export const isPublished=t=>t.visibilidad?t.visibilidad==='publicado':t.estado!=='borrador';
 export function validateManagedTournament(t){
  if(!t.estadoGestion)return;
+ validateDivisions(t);
  checkSettings(t);
+ validateSchedule(t);
  if(!Object.hasOwn(statuses,t.estadoGestion)||!['privado','publicado'].includes(t.visibilidad)||t.estadoGestion==='borrador'&&t.visibilidad==='publicado')throw Error('Estado o visibilidad inválidos');
  const ids=new Set();
  for(const p of t.inscripciones){

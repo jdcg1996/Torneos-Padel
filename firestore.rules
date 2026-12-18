@@ -1,11 +1,6 @@
 rules_version = '2';
 service cloud.firestore {
  match /databases/{database}/documents {
-<<<<<<< HEAD
-  function root() { return request.auth != null && request.auth.uid == 'ZYqyoNoQo5R0wKsm7KyDhVlYPPV2'; }
-  function validTournament(id) {
-   let d = request.resource.data;
-=======
   function root() {
    return request.auth != null && request.auth.uid == 'ZYqyoNoQo5R0wKsm7KyDhVlYPPV2';
   }
@@ -23,7 +18,6 @@ service cloud.firestore {
   }
   function validPrivate(id, d) {
    let t = d.torneo;
->>>>>>> d309e5a52727cf1b307f9df46fbb8536fba7a6cf
    return d.keys().hasOnly(['revision','torneo']) && d.revision is int && d.revision > 0
     && t.id == id && t.nombre is string && t.nombre.size() > 0 && t.nombre.size() <= 120
     && t.descripcion is string && t.inicio is string && t.fin is string && t.inicio <= t.fin
@@ -35,8 +29,11 @@ service cloud.firestore {
     && t.visibilidad in ['privado','publicado'] && (t.estadoGestion != 'borrador' || t.visibilidad == 'privado')
     && t.demostracion == false && validConfig(t.configuracion)
     && t.divisiones is list && t.pistas is list && t.inscripciones is list && t.disponibilidades is list
+    && (!('franjasGenerales' in t) || t.franjasGenerales is list)
+    && (!('horariosEspeciales' in t) || t.horariosEspeciales is map)
     && t.partidos is list && t.eliminatorias is list && t.avisos is list && t.auditoria is list
-    && t.publicacion.keys().hasOnly(['parejas','indices']) && t.publicacion.parejas is map
+    && t.publicacion.keys().hasOnly(['parejas','indices','divisiones']) && t.publicacion.parejas is map
+    && t.publicacion.divisiones is map
     && t.publicacion.indices is map && t.publicacion.indices.keys().toSet() == t.publicacion.parejas.keys().toSet();
   }
   function publicMatches(p, d) {
@@ -44,7 +41,7 @@ service cloud.firestore {
    let v = p.torneo;
    let c = t.configuracion;
    return p.keys().hasOnly(['revision','torneo']) && p.revision == d.revision
-    && v.keys().hasOnly(['id','nombre','descripcion','inicio','fin','estado','estadoGestion','visibilidad','demostracion','configuracion','parejaIdsPublicas'])
+    && v.keys().hasOnly(['id','nombre','descripcion','inicio','fin','estado','estadoGestion','visibilidad','demostracion','configuracion','parejaIdsPublicas','divisionIdsPublicas'])
     && v.id == t.id && v.nombre == t.nombre && v.descripcion == t.descripcion
     && v.inicio == t.inicio && v.fin == t.fin && v.estado == t.estado && v.estadoGestion == t.estadoGestion
     && v.visibilidad == 'publicado' && v.demostracion == false
@@ -64,17 +61,46 @@ service cloud.firestore {
    let i = t.publicacion.indices[pairId];
    return i is int && i >= 0 && i < t.inscripciones.size()
     && t.inscripciones[i].id == pairId && t.inscripciones[i].publicarNombre == true
-    && p == {'id':pairId,'player1':t.inscripciones[i].player1,'player2':t.inscripciones[i].player2}
+    && (p == {'id':pairId,'player1':t.inscripciones[i].player1,'player2':t.inscripciones[i].player2}
+     || p == {'id':pairId,'player1':t.inscripciones[i].player1,'player2':t.inscripciones[i].player2,
+       'divisionId':t.inscripciones[i].get('divisionId',null),'groupId':t.inscripciones[i].get('groupId',null)})
     && p == t.publicacion.parejas[pairId];
   }
   function validPair(id, pairId) {
    let t = getAfter(privatePath(id)).data.torneo;
    let p = request.resource.data;
    return t.visibilidad == 'publicado' && existsAfter(publicPath(id))
-    && p.keys().hasOnly(['id','player1','player2']) && p.id == pairId
+    && p.keys().hasOnly(['id','player1','player2','divisionId','groupId']) && p.id == pairId
     && p.player1 is string && p.player1.size() > 0 && p.player1.size() <= 120
     && p.player2 is string && p.player2.size() > 0 && p.player2.size() <= 120
     && pairId in t.publicacion.parejas && approved(t, pairId, p);
+  }
+  function validDivision(id, divisionId) {
+   let t = getAfter(privatePath(id)).data.torneo;
+   let i = t.publicacion.divisiones[divisionId].indice;
+   let d = t.divisiones[i];
+   let p = request.resource.data;
+   return t.visibilidad == 'publicado' && i is int && i >= 0 && i < t.divisiones.size()
+    && d.id == divisionId && d.torneoId == id
+    && p.keys().hasOnly(['id','nombre','color','orden','numeroGrupos','configuracion','grupoIds','parejasCount'])
+    && p.id == d.id && p.nombre == d.nombre && p.color == d.color && p.orden == d.orden
+    && p.numeroGrupos == d.numeroGrupos && p.configuracion == (d.configuracion == null ? {} : d.configuracion)
+    && p.configuracion.keys().hasOnly(['competicion','formato','tercerSet','duracionMinutos'])
+    && p.parejasCount == t.publicacion.divisiones[divisionId].parejasCount
+    && p.parejasCount is int && p.parejasCount >= 0
+    && p.grupoIds is list && p.grupoIds.size() == t.publicacion.divisiones[divisionId].grupos.size()
+    && p.grupoIds.toSet() == t.publicacion.divisiones[divisionId].grupos.keys().toSet();
+  }
+  function validGroup(id, divisionId, groupId) {
+   let t = getAfter(privatePath(id)).data.torneo;
+   let di = t.publicacion.divisiones[divisionId].indice;
+   let gi = t.publicacion.divisiones[divisionId].grupos[groupId];
+   let g = t.divisiones[di].grupos[gi];
+   return t.visibilidad == 'publicado' && t.divisiones[di].id == divisionId
+    && g.id == groupId && g.divisionId == divisionId && g.torneoId == id
+    && request.resource.data == {'id':g.id,'nombre':g.nombre,'orden':g.orden,
+       'parejasCount':t.publicacion.divisiones[divisionId].cuentas[groupId]}
+    && request.resource.data.parejasCount is int && request.resource.data.parejasCount >= 0;
   }
   match /tournaments/{id} {
    allow read: if root();
@@ -92,7 +118,10 @@ service cloud.firestore {
    allow read: if true;
    allow create, update: if root() && existsAfter(privatePath(id))
     && getAfter(privatePath(id)).data.torneo.visibilidad == 'publicado'
-    && publicMatches(request.resource.data, getAfter(privatePath(id)).data);
+    && publicMatches(request.resource.data, getAfter(privatePath(id)).data)
+    && request.resource.data.torneo.divisionIdsPublicas is list
+    && request.resource.data.torneo.divisionIdsPublicas.size() == getAfter(privatePath(id)).data.torneo.publicacion.divisiones.size()
+    && request.resource.data.torneo.divisionIdsPublicas.toSet() == getAfter(privatePath(id)).data.torneo.publicacion.divisiones.keys().toSet();
    allow delete: if root() && (!existsAfter(privatePath(id)) || getAfter(privatePath(id)).data.torneo.visibilidad != 'publicado');
    match /pairs/{pairId} {
     allow get: if exists(publicPath(id)) && exists(privatePath(id))
@@ -102,6 +131,21 @@ service cloud.firestore {
     allow create, update: if root() && existsAfter(privatePath(id)) && validPair(id, pairId);
     allow delete: if root() && (!existsAfter(publicPath(id))
      || !(pairId in getAfter(privatePath(id)).data.torneo.publicacion.parejas));
+   }
+   match /divisions/{divisionId} {
+    allow get: if exists(publicPath(id)) && divisionId in get(publicPath(id)).data.torneo.divisionIdsPublicas;
+    allow list: if false;
+    allow create, update: if root() && existsAfter(privatePath(id)) && validDivision(id, divisionId);
+    allow delete: if root() && (!existsAfter(publicPath(id)) || !(divisionId in getAfter(privatePath(id)).data.torneo.publicacion.divisiones));
+    match /groups/{groupId} {
+     allow get: if exists(publicPath(id)) && divisionId in get(publicPath(id)).data.torneo.divisionIdsPublicas
+      && groupId in get(/databases/$(database)/documents/publicTournaments/$(id)/divisions/$(divisionId)).data.grupoIds;
+     allow list: if false;
+     allow create, update: if root() && existsAfter(privatePath(id)) && validGroup(id, divisionId, groupId);
+     allow delete: if root() && (!existsAfter(publicPath(id))
+      || !(divisionId in getAfter(privatePath(id)).data.torneo.publicacion.divisiones)
+      || !(groupId in getAfter(privatePath(id)).data.torneo.publicacion.divisiones[divisionId].grupos));
+    }
    }
   }
   match /privateData/{path=**} { allow read, write: if root(); }
