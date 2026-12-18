@@ -9,6 +9,7 @@ export function validatePair(p,t,divisionId=p.divisionId??null){
  const errors=[];
  if(!t||p.tournamentId!==t.id) errors.push('El torneo no existe');
  if(!p.player1?.trim()||!p.player2?.trim()) errors.push('Introduce ambos nombres');
+ if([p.player1,p.player2].some(n=>typeof n==='string'&&n.length>120))errors.push('Los nombres admiten hasta 120 caracteres');
  const a=normalizeName(p.player1),b=normalizeName(p.player2);
  if(a&&a===b) errors.push('Los integrantes deben ser diferentes');
  if(divisionId&&!t?.divisiones.some(d=>d.id===divisionId)) errors.push('La división no pertenece al torneo');
@@ -32,7 +33,7 @@ export function savePair(t,fields,pairId=null){
  if(old&&pairReferenced(t,old))throw Error('La pareja tiene referencias deportivas');
  const now=new Date().toISOString();
  const p={...(old??{id:id(),tournamentId:t.id,divisionId:null,groupId:null,availability:{},participationRestrictions:{},createdAt:now}),
-  player1:String(fields.player1??'').trim().replace(/\s+/g,' '),player2:String(fields.player2??'').trim().replace(/\s+/g,' '),updatedAt:now};
+  player1:String(fields.player1??'').trim().replace(/\s+/g,' '),player2:String(fields.player2??'').trim().replace(/\s+/g,' '),publicarNombre:fields.publicarNombre==='on'||fields.publicarNombre===true,updatedAt:now};
  const errors=validatePair(p,t);if(errors.length)throw Error(errors.join('. '));
  if(old)next.inscripciones=next.inscripciones.map(x=>x.id===pairId?p:x);else next.inscripciones.push(p);
  return next;
