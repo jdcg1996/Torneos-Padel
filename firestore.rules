@@ -2,7 +2,7 @@ rules_version = '2';
 service cloud.firestore {
  match /databases/{database}/documents {
   function root() {
-   return request.auth != null && request.auth.uid == 'dVmzHt5x3cUY7ZhVagAGdfKWhbu1';
+   return request.auth != null && request.auth.uid == 'ZYqyoNoQo5R0wKsm7KyDhVlYPPV2';
   }
   function privatePath(id) { return /databases/$(database)/documents/tournaments/$(id); }
   function publicPath(id) { return /databases/$(database)/documents/publicTournaments/$(id); }
