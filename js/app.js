@@ -3,11 +3,11 @@ import {ErrorState,ConfirmDialog} from './ui/components.js';
 import {adminList,adminDetail,tournamentForm,formFields,pairForm,pairRows,updateSuggestions} from './ui/tournament-admin.js';
 import {Session} from './auth.js';
 import {LocalStore} from './storage.js';
-import {FirebaseStore,publicProjection} from './services/firebase-storage.js';
+import {FirebaseStore,publicProjection,publicView,approvedPairs,prepareTournament} from './services/firebase-storage.js';
 import {isLocal} from './config.js';
 import {route,navigate} from './router.js';
 import {escapeHtml as e,id} from './utils.js';
-import {createTournament,duplicateTournament,checkSettings,validateSettings,transition,referencedTournament,isPublished,defaults} from './services/tournament-management.js';
+import {createTournament,duplicateTournament,checkSettings,validateSettings,transition,referencedTournament,isPublished,defaults,upgradeTournament} from './services/tournament-management.js';
 import {savePair,deletePair} from './services/pairs.js';
 const session=new Session(),main=document.querySelector('main'),dialog=document.querySelector('#dialog'),root=document.querySelector('#root'),status=document.querySelector('#status');
 const local=isLocal()&&new URLSearchParams(location.search).get('local')==='1';
@@ -16,11 +16,14 @@ let store,data={torneos:[]},revision,cursor=null,selected=null,filter='todos',co
 function notify(s,error=false){clearTimeout(noticeTimer);status.textContent=s;status.className=error?'error':'';noticeTimer=setTimeout(()=>{status.textContent=''},5000)}
 function modal(html){dialog.innerHTML=html;const title=dialog.querySelector('h2');if(title){title.id='dialog-title';dialog.setAttribute('aria-labelledby','dialog-title')}dialog.showModal()}
 function close(){dialog.close();dialog.innerHTML='';confirmation=null}
-function choose(){store=local?new LocalStore(localStorage,fetch,session):new FirebaseStore(session)}
+function choose(){store=local?new LocalStore(localStorage,(url,options)=>fetch(url==='./data/torneos.json'?'./tests/fixtures/torneos-demo.json':url,options),session):new FirebaseStore(session)}
 async function load(){const result=await store.read('torneos');data=result.doc;revision=result.revision;cursor=result.next??null}
 async function more(){const page=await store.read('torneos',cursor);data.torneos.push(...page.doc.torneos);Object.assign(revision.revisions,page.revision.revisions);Object.assign(revision.original,page.revision.original);cursor=page.next;render()}
 const find=id=>data.torneos.find(t=>t.id===id);
-function visible(){return data.torneos.filter(isPublished).map(t=>publicProjection(t)??t)}
+function visible(){return data.torneos.filter(t=>isPublished(t)&&!t.demostracion).map(t=>{
+ if(!session.isRoot&&!local)return t;
+ const p=publicProjection(t);return p?publicView(p,Object.values(approvedPairs(t))):null;
+}).filter(Boolean)}
 function render(){
  const r=route(location.hash),ts=visible();if(r.name==='detalle')selected=r.id;
  document.querySelector('.nav-more').open=false;
@@ -43,7 +46,7 @@ function render(){
 }
 async function save(t){
  session.require(session.mode);
- t={...t,updatedAt:new Date().toISOString(),auditoria:[...(t.auditoria??[]),{id:id(),fecha:new Date().toISOString(),accion:find(t.id)?'actualizar':'crear',actor:'administracion'}]};
+  t=prepareTournament({...upgradeTournament(t),updatedAt:new Date().toISOString(),auditoria:[...(t.auditoria??[]),{id:id(),fecha:new Date().toISOString(),accion:find(t.id)?'actualizar':'crear',actor:'administracion'}]});
  const old=find(t.id),next={...data,torneos:old?data.torneos.map(x=>x.id===t.id?t:x):[...data.torneos,t]};
  const result=await store.write('torneos',next,revision);revision=result.revision;data=next;
 }
