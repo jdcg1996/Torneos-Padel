@@ -31,3 +31,19 @@ dialog{max-height:90vh;overflow:auto}
  .admin-form,.card{min-width:0}
  .actions button{max-width:100%;white-space:normal}
 }
+
+/* Gestión de resultados */
+.score-grid{display:grid;grid-template-columns:minmax(5rem,2fr) repeat(3,minmax(2.8rem,1fr));gap:.5rem;align-items:center}
+.score-grid input{width:100%;min-width:0;text-align:center;min-height:44px;font-size:1rem}
+.result-editor{scroll-margin-top:1rem}
+.result-filters label{min-width:8rem}
+.result-editor [hidden]{display:none!important}
+.result-editor button,.result-filters input,.result-filters select{min-height:44px}
+@media(max-width:600px){
+ .score-grid{gap:.3rem;grid-template-columns:minmax(4rem,1.5fr) repeat(3,minmax(2.5rem,1fr));font-size:.85rem}
+ .result-editor{padding:.75rem}
+ .result-editor .actions{display:grid;grid-template-columns:1fr 1fr}
+ .result-filters{display:grid;grid-template-columns:1fr 1fr}
+ .result-filters label{min-width:0}
+ .result-filters input,.result-filters select{width:100%;min-width:0}
+}

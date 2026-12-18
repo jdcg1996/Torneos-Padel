@@ -1,4 +1,4 @@
-import {navigation,home,tournamentList,detail,sectionLanding} from './ui/pages.js';
+import {navigation,home,tournamentList,detail,sectionLanding,recentResults} from './ui/pages.js';
 import {ErrorState,ConfirmDialog} from './ui/components.js';
 import {adminList,adminDetail,tournamentForm,formFields,pairForm,pairRows,updateSuggestions,consentForm} from './ui/tournament-admin.js';
 import {isAvailabilityTab,availabilityRender,installAvailability} from './availability-controller.js';
@@ -11,6 +11,7 @@ import {escapeHtml as e,id} from './utils.js';
 import {createTournament,duplicateTournament,checkSettings,validateSettings,transition,referencedTournament,isPublished,defaults,upgradeTournament,validateManagedTournament} from './services/tournament-management.js';
 import {savePair,deletePair,setPairConsent} from './services/pairs.js';
 import {divisionController} from './division-controller.js';
+import {resultsController} from './results-controller.js';
 import {schedulingController} from './scheduling-controller.js';
 import {publicDivisions,publicGroups} from './services/firebase-storage.js';
 const session=new Session(),main=document.querySelector('main'),dialog=document.querySelector('#dialog'),root=document.querySelector('#root'),status=document.querySelector('#status');
@@ -37,12 +38,13 @@ function render(){
  root.textContent=session.isRoot?'Administración':'Iniciar sesión';
  if(['admin','adminTorneos','adminDetalle'].includes(r.name)){
   if(!session.isRoot){main.innerHTML='<h1>Administración</h1>'+button('Iniciar sesión','login');return}
+  if(r.name==='adminDetalle'&&r.tab==='resultados'){const t=find(r.id);main.innerHTML=t?resultsCtl.screen(t):ErrorState('Torneo no encontrado');return}
   if(r.name==='adminDetalle'&&r.tab==='planificacion'){const t=find(r.id);main.innerHTML=t?schedulingCtl.screen(t):ErrorState('Torneo no encontrado');return}
   if(r.name==='adminTorneos'){main.innerHTML=adminList(data.torneos)+(cursor?button('Cargar más','more'):'');return}
-  if(r.name==='adminDetalle'){const t=find(r.id);main.innerHTML=t?(isAvailabilityTab(r.tab)?availabilityRender(t,r.tab):r.tab==='divisiones'?'<div class="stack"><a href="#/admin/torneos">← Torneos</a><h1>'+e(t.nombre)+'</h1><nav class="tabs"><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/parejas">Parejas</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/divisiones">Divisiones</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/configuracion">Configuración</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/disponibilidades">Disponibilidades</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/pistas">Pistas</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/horarios">Horarios</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/planificacion">Planificación</a></nav>'+divisionCtl.screen(t)+'</div>':adminDetail(t,r.tab)):ErrorState('Torneo no encontrado');return}
+  if(r.name==='adminDetalle'){const t=find(r.id);main.innerHTML=t?(isAvailabilityTab(r.tab)?availabilityRender(t,r.tab):r.tab==='divisiones'?'<div class="stack"><a href="#/admin/torneos">← Torneos</a><h1>'+e(t.nombre)+'</h1><nav class="tabs"><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/parejas">Parejas</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/divisiones">Divisiones</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/configuracion">Configuración</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/disponibilidades">Disponibilidades</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/pistas">Pistas</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/horarios">Horarios</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/planificacion">Planificación</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/resultados">Resultados</a></nav>'+divisionCtl.screen(t)+'</div>':adminDetail(t,r.tab)):ErrorState('Torneo no encontrado');return}
   main.innerHTML='<div class="stack"><h1>Administración</h1><p class="notice">'+(local?'Sesión local de desarrollo':'Sesión de Firebase')+'</p><div class="actions"><a class="button" href="#/admin/torneos">Gestionar torneos</a>'+button('Cerrar sesión','logout')+'</div></div>';return
  }
- if(r.name==='inicio')main.innerHTML=home(ts);
+ if(r.name==='inicio')main.innerHTML=home(ts)+recentResults(ts);
  else if(r.name==='torneos'||r.name==='historico')main.innerHTML=tournamentList(ts,filter,r.name==='historico');
  else if(r.name==='detalle'){const t=ts.find(x=>x.id===r.id);main.innerHTML=t?detail(t,r.tab??'resumen'):ErrorState('Torneo no encontrado')}
  else if(['calendario','resultados','clasificaciones','eliminatorias'].includes(r.name)){const t=ts.find(x=>x.id===selected);main.innerHTML=t?detail(t,r.name):sectionLanding(r.name,ts)}
@@ -125,7 +127,7 @@ document.addEventListener('submit',async ev=>{
 });
 installAvailability(main,currentAdmin,save,render,notify);
 let lastHash=location.hash;
-window.addEventListener('hashchange',()=>{const r=route(location.hash),old=route(lastHash);if(schedulingCtl.hasDraft()&&(r.name!=='adminDetalle'||r.tab!=='planificacion'||r.id!==old.id)&&!schedulingCtl.canLeave()){history.replaceState(null,'',lastHash||'#/inicio');render();return}if(r.name!=='adminDetalle'||r.tab!=='planificacion'||r.id!==old.id)schedulingCtl.reset();if(divisionCtl.hasDraft()&&(r.name!=='adminDetalle'||r.tab!=='divisiones'||r.id!==old.id)&&!divisionCtl.canLeave()){history.replaceState(null,'',lastHash||'#/inicio');render();return}if(r.name!=='adminDetalle'||r.tab!=='divisiones')divisionCtl.reset();lastHash=location.hash;render()});
+window.addEventListener('hashchange',()=>{const r=route(location.hash),old=route(lastHash);if(resultsCtl.hasDraft()&&(r.name!=='adminDetalle'||r.tab!=='resultados'||r.id!==old.id)&&!resultsCtl.canLeave()){history.replaceState(null,'',lastHash||'#/inicio');render();return}if(r.name!=='adminDetalle'||r.tab!=='resultados'||r.id!==old.id)resultsCtl.reset();if(schedulingCtl.hasDraft()&&(r.name!=='adminDetalle'||r.tab!=='planificacion'||r.id!==old.id)&&!schedulingCtl.canLeave()){history.replaceState(null,'',lastHash||'#/inicio');render();return}if(r.name!=='adminDetalle'||r.tab!=='planificacion'||r.id!==old.id)schedulingCtl.reset();if(divisionCtl.hasDraft()&&(r.name!=='adminDetalle'||r.tab!=='divisiones'||r.id!==old.id)&&!divisionCtl.canLeave()){history.replaceState(null,'',lastHash||'#/inicio');render();return}if(r.name!=='adminDetalle'||r.tab!=='divisiones')divisionCtl.reset();lastHash=location.hash;render()});
 window.addEventListener('beforeunload',ev=>{if(divisionCtl.hasDraft()){ev.preventDefault();ev.returnValue=''}});
 async function start(){try{
  choose();if(!local){let ready=false;await session.observe(()=>{if(ready){choose();load().then(render).catch(err=>notify(err.message,true))}});ready=true}
@@ -133,4 +135,5 @@ async function start(){try{
  }catch(err){notify(err.message,true);main.innerHTML=ErrorState('No se pudo iniciar la aplicación. Comprueba la conexión con Firebase.')}}
 const divisionCtl=divisionController({session,save,modal,close,render,notify,current:currentAdmin,dialog});
 const schedulingCtl=schedulingController({main,current:currentAdmin,session,save,render,notify});
+const resultsCtl=resultsController({main,current:currentAdmin,session,save,render,notify});
 start();
