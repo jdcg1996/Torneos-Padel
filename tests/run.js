@@ -1,4 +1,5 @@
 import './validators.test.js';
-import './auth.test.js';
-import './storage.test.js';
+import './firebase/integration.test.js';
+import './firebase/auth-session.test.js';
+import './firebase/local.test.js';
 import './ui.test.js';
