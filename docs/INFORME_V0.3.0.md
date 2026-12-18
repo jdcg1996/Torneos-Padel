@@ -22,8 +22,8 @@
 12. Se ejecutó `node tests/run.js` y se comprobaron sintaxis de módulos y diferencias Git.
 13. Resultado de la última ejecución documentada: 33 pruebas superadas y 0 fallidas. La prueba adicional utiliza 25 inscripciones sintéticas en dos torneos.
 14. Las pruebas Firebase son simuladas. Se verificaron localmente creación, alta, búsqueda, edición, cambio de visibilidad y cierre de sesión en navegador. No se utilizó un emulador ni una cuenta real de Firebase.
-15. Captura de escritorio en `capturas/parejas-escritorio.jpg`.
-16. Captura móvil en `capturas/parejas-movil.jpg`, con viewport simulado de 390 px.
+15. Captura de escritorio en `capturas/parejas-escritorio.svg`.
+16. Captura móvil en `capturas/parejas-movil.svg`, con viewport simulado de 390 px.
 
 ## Decisiones y pendientes
 
