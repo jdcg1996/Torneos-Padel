@@ -45,3 +45,9 @@ Consulta `docs/` y AGENTS.md para continuar el desarrollo.
 
 La portada, los filtros, el detalle contextual y la administración comparten un sistema visual adaptable. En el torneo de demostración se pueden explorar ejemplos ficticios de calendario, resultados, clasificación y eliminatorias. Los motores deportivos siguen pendientes. Consulta docs/DESIGN_SYSTEM.md, docs/COMPONENTS.md y docs/INFORME_V0.2.0.md.
 
+# Integración Firebase V0.1.1
+
+La autenticación y el guardado utilizan Firebase Authentication y Firestore. Consulta [Configuración](docs/FIREBASE_SETUP.md), [Seguridad](docs/FIREBASE_SECURITY.md) y [Modelo de datos](docs/FIREBASE_DATA_MODEL.md).
+
+Publica `firestore.rules` en la consola del proyecto Firebase antes de usar datos reales. Las instrucciones antiguas sobre tokens de GitHub que figuren más abajo corresponden a V0.1.0.
+
