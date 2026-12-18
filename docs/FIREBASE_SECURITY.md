@@ -9,3 +9,7 @@ El cierre de sesión descarta la vista administrativa y vuelve a consultar datos
 El acceso local ?local=1 solo funciona en localhost y guarda en el navegador. No concede permisos Firebase. La aplicación requiere conexión a Firebase para autenticarse y confirmar escrituras. No confirma operaciones pendientes sin respuesta del servidor.
 
 Para validar reglas usar Emulator Suite con identidades simuladas y probar acceso público, otro UID, root y documentos privados. Las pruebas actuales son simuladas y no sustituyen esa verificación.
+
+## Identidad administrativa definitiva
+
+El formulario solicita únicamente el usuario salas y su contraseña. La aplicación convierte salas en salas@torneos.example para Firebase Authentication. El único UID administrativo autorizado es ZYqyoNoQo5R0wKsm7KyDhVlYPPV2, tanto en el cliente como en firestore.rules. Las reglas deben publicarse en el proyecto torneos-padel-e06c7. No se guarda la contraseña en el código ni en el repositorio.

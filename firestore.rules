@@ -1,7 +1,7 @@
 rules_version = '2';
 service cloud.firestore {
  match /databases/{database}/documents {
-  function root() { return request.auth != null && request.auth.uid == 'dVmzHt5x3cUY7ZhVagAGdfKWhbu1'; }
+  function root() { return request.auth != null && request.auth.uid == 'ZYqyoNoQo5R0wKsm7KyDhVlYPPV2'; }
   function validTournament(id) {
    let d = request.resource.data;
    return d.keys().hasOnly(['revision','torneo']) && d.revision is int && d.revision > 0
