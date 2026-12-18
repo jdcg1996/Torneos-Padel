@@ -15,3 +15,9 @@
 - Tarjetas y componentes deportivos reutilizables con ejemplos visuales separados.
 - Pruebas de presentación y documentación del sistema de diseño.
 
+# V0.3.0
+
+- Gestión administrativa de torneos, configuración, duplicación y visibilidad.
+- Inscripciones directas de parejas, búsqueda, sugerencias y protección de referencias.
+- Validaciones deportivas y temporales, pruebas y documentación.
+- Caché de la aplicación actualizada.
