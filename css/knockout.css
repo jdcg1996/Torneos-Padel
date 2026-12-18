@@ -4,4 +4,6 @@
 .knockout-match{min-width:0;overflow-wrap:anywhere}
 .knockout-match p{margin:.3rem 0}
 .knockout-match small{display:block;margin:.5rem 0}
+.admin-form input[type=checkbox]{width:auto;min-width:0;display:inline-block;margin:0 .4rem 0 0;vertical-align:middle}
+.admin-form label:has(input[type=checkbox]){display:flex;align-items:center;gap:.4rem}
 @media(max-width:600px){.knockout-board{display:block;overflow:visible}.knockout-round{margin-bottom:1.25rem}.knockout-match{width:auto}}
