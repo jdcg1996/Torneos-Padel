@@ -16,3 +16,13 @@ test('transacción guarda privado y proyección y rechaza revisión antigua',asy
  await assert.rejects(()=>store.write('torneos',doc,rev),/Conflicto/);
  const published={...t,estado:'activo'};await store.write('torneos',{...doc,torneos:[published]},result.revision);assert.equal(values.get('publicTournaments/'+t.id).torneo.estado,'activo');
 });
+
+test('identidad administrativa única y equivalencia interna',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const rules=await readFile(new URL('../../firestore.rules',import.meta.url),'utf8');
+ assert.equal(ROOT_UID,'ZYqyoNoQo5R0wKsm7KyDhVlYPPV2');
+ assert.match(rules,new RegExp("request\\.auth\\.uid == '"+ROOT_UID+"'"));
+ assert.equal(authorized({uid:'usuario-anterior'}),false);
+ assert.equal(emailFor('salas'),'salas@torneos.example');
+ assert.throws(()=>emailFor('salas@torneos.example'));
+});
