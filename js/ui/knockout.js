@@ -14,14 +14,16 @@ const sourceName=(t,o,n)=>{
   if(s.tipo==='ganador'||s.tipo==='perdedor')return sourceName(t,s,n);
   return n.get(s.parejaId)??'Plaza pendiente';
  }
- return (o.tipo==='ganador'?'Ganador':'Perdedor')+' de '+(t.partidos.find(m=>m.id===o.partidoId)?.fase??'partido');
+ const m=t.partidos.find(m=>m.id===o.partidoId);
+ return (o.tipo==='ganador'?'Ganador':'Perdedor')+' de '+(m?m.fase+' '+(m.posicion+1):'partido');
 };
 function board(t,b,admin){
  const names=nameMap(t);
  return '<section class="panel"><h3>'+e(b.nombre)+'</h3><p>'+e(b.estado??'Vista previa')+'</p>'+
   '<div class="knockout-board">'+b.rondas.map(r=>{
    const matches=admin?t.partidos.filter(m=>m.cuadroId===b.id&&m.rondaId===r.id):r.partidos;
-   return '<section class="knockout-round"><h4>'+e(r.nombre)+'</h4>'+matches.map(m=>{
+   return '<section class="knockout-round"><h4>'+e(r.nombre)+'</h4>'+
+    (admin?(b.pases??[]).filter(p=>p.rondaId===r.id).map(p=>'<article class="card knockout-match"><p>Pase directo</p><small>'+e(sourceName(t,{tipo:'plaza',origen:p.origen},names))+'</small></article>').join(''):'')+matches.map(m=>{
     const winner=m.resultado?.ganadorId??(m.resultado?.ganadorIndex>=0?m.parejaIds[m.resultado.ganadorIndex]:null);
     return '<article class="card knockout-match">'+m.parejaIds.map((id,i)=>'<p>'+ (winner&&winner===id?'✓ ':'')+e(id?names.get(id)??'Pareja privada':admin?sourceName(t,m.origenes[i],names):'Plaza pendiente')+'</p>').join('')+
      '<small>'+e([m.fecha,m.hora,m.pista,m.estado].filter(Boolean).join(' · '))+'</small>'+
