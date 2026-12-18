@@ -1,5 +1,9 @@
 # Requisitos
 
+## V0.3.0
+
+Gestión directa de torneos y parejas, con nombres introducidos en la inscripción, validación por división, búsqueda, sugerencias y protección de referencias. Consultar PAIR_MANAGEMENT.md y PARTICIPATION_RULES.md. Las nuevas inscripciones prescinden del registro independiente de jugadores.
+
 ## V0.1.0
 
 HTML5, CSS3 y JavaScript ES modules, sin frameworks. Entrada única compatible con GitHub Pages. Interfaz en español para ordenador, tablet y móvil. Persistencia JSON, almacenamiento local provisional y escritura GitHub autorizada con SHA. Público de consulta y root para crear y editar torneos básicos. Rutas hash, manifest y service worker iniciales. Demostración ficticia con dos divisiones, dos grupos por división, tres parejas por grupo y dos pistas.

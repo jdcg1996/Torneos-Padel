@@ -3,3 +3,5 @@ import './firebase/integration.test.js';
 import './firebase/auth-session.test.js';
 import './firebase/local.test.js';
 import './ui.test.js';
+import './tournament-management.test.js';
+import './firebase/publication.test.js';
