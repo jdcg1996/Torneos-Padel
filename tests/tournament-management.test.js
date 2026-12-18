@@ -71,7 +71,7 @@ test('estado y visibilidad independientes con transiciones protegidas',()=>{
  const t=create();assert.equal(isPublished(t),false);assert.equal(publicProjection(t),null);
  assert.throws(()=>transition(t,'borrador','publicado'));
  const open=transition(t,'inscripciones','publicado');assert.equal(isPublished(open),true);
- assert.ok(publicProjection(open));assert.deepEqual(publicProjection(open).inscripciones,[]);
+ assert.ok(publicProjection(open));assert.deepEqual(publicProjection(open).parejaIdsPublicas,[]);
  assert.throws(()=>transition(open,'programado'));assert.throws(()=>transition(open,'finalizado'));
  const cancelled=transition(open,'cancelado','privado');assert.equal(publicProjection(cancelled),null);
 });
@@ -79,5 +79,5 @@ test('datos locales de dos torneos mantienen inscripciones y visibilidad indepen
  const [a,b]=tournamentFixtures();assert.equal(a.inscripciones.length+b.inscripciones.length,25);
  assert.equal(publicProjection(a),null);assert.ok(publicProjection(b));
  assert.notEqual(a.inscripciones[0].id,b.inscripciones[0].id);
- assert.deepEqual(a.inscripciones[0].availability,{});assert.deepEqual(publicProjection(b).disponibilidades,[]);
+ assert.deepEqual(a.inscripciones[0].availability,{});assert.equal('disponibilidades' in publicProjection(b),false);
 });
