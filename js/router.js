@@ -1,3 +1,13 @@
 const tabs=['resumen','divisiones','calendario','resultados','clasificaciones','eliminatorias'];
-export function route(hash){const path=(hash||'#/inicio').replace(/^#\/?/,'').split('/').filter(Boolean);if(!path.length)return {name:'inicio'};if(path.length===1&&['inicio','torneos','calendario','resultados','clasificaciones','eliminatorias','historico','admin'].includes(path[0]))return {name:path[0]};if(path.length===2&&path[0]==='admin'&&path[1]==='torneos')return {name:'adminTorneos'};if(path[0]==='torneos'&&(path.length===2||path.length===3&&tabs.includes(path[2]))){try{return {name:'detalle',id:decodeURIComponent(path[1]),...(path.length===3?{tab:path[2]}:{})}}catch{return {name:'404'}}}return {name:'404'}}
+export function route(hash){
+ const p=(hash||'#/inicio').replace(/^#\/?/,'').split('/').filter(Boolean);
+ if(!p.length)return {name:'inicio'};
+ if(p.length===1&&['inicio','torneos','calendario','resultados','clasificaciones','eliminatorias','historico','admin'].includes(p[0]))return {name:p[0]};
+ if(p.length===2&&p[0]==='admin'&&p[1]==='torneos')return {name:'adminTorneos'};
+ try{
+  if(p.length===4&&p[0]==='admin'&&p[1]==='torneos'&&['parejas','configuracion'].includes(p[3]))return {name:'adminDetalle',id:decodeURIComponent(p[2]),tab:p[3]};
+  if(p[0]==='torneos'&&(p.length===2||p.length===3&&tabs.includes(p[2])))return {name:'detalle',id:decodeURIComponent(p[1]),...(p.length===3?{tab:p[2]}:{})};
+ }catch{return {name:'404'}}
+ return {name:'404'};
+}
 export function navigate(path){location.hash='#/'+path}
