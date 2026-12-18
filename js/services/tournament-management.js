@@ -40,7 +40,7 @@ export function duplicateTournament(t,fields){
 export function referencedTournament(t){return ['divisiones','pistas','inscripciones','disponibilidades','partidos','eliminatorias','avisos'].some(k=>t[k]?.length)}
 export function transition(t,status,visibility=t.visibilidad??'privado'){
  if(!Object.hasOwn(statuses,status)||!['privado','publicado'].includes(visibility))throw Error('Estado o visibilidad inválidos');
- const current=t.estadoGestion??t.estado;
+ const current=t.estadoGestion??(t.estado==='proximo'?'programado':t.estado);
  if(current!==status&&!({borrador:['inscripciones','cancelado'],inscripciones:['programado','cancelado'],programado:['activo','cancelado'],activo:['finalizado','cancelado'],finalizado:[],cancelado:[]}[current]??[]).includes(status))throw Error('Transición de estado no permitida');
  if(status==='programado'&&(!t.divisiones.length||!t.partidos.length))throw Error('Faltan divisiones y calendario');
  if(status==='activo'&&!t.partidos.length||status==='finalizado'&&(!t.partidos.length||t.partidos.some(p=>p.estado!=='finalizado')))throw Error('Faltan requisitos deportivos');
@@ -48,6 +48,11 @@ export function transition(t,status,visibility=t.visibilidad??'privado'){
  // Valores compatibles con las reglas de Firestore existentes.
  const estado=status==='borrador'?'borrador':status==='activo'?'activo':status==='finalizado'?'finalizado':'proximo';
  return {...t,estado,estadoGestion:status,visibilidad:visibility,updatedAt:new Date().toISOString()};
+}
+export function upgradeTournament(t){
+ if(t.estadoGestion)return t;
+ return {...t,descripcion:t.descripcion??'',estadoGestion:t.estado==='proximo'?'programado':t.estado,
+  visibilidad:t.visibilidad??'privado',configuracion:{...defaults(),...t.configuracion}};
 }
 export const isPublished=t=>t.visibilidad?t.visibilidad==='publicado':t.estado!=='borrador';
 export function validateManagedTournament(t){
