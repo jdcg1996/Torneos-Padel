@@ -32,3 +32,7 @@ Consulta docs/TOURNAMENT_MANAGEMENT.md, docs/PAIR_MANAGEMENT.md, docs/PARTICIPAT
 Prueba aislada con Node 22: ejecutar node tests/run.js. Para la demo administrativa, ejecutar node tools/serve.js y abrir http://localhost:8080/?local=1&availability=1#/admin/torneos. Iniciar sesión local, seleccionar Prueba local y entrar en Disponibilidades, Pistas u Horarios. Los fixtures se mantienen fuera del artefacto de Pages y las modificaciones locales de esta demo usan un prefijo de almacenamiento independiente.
 
 El Agente 06 dispone de docs/SCHEDULER_CONTRACT.md. No se generan partidos en esta fase. Consulte docs/INFORME_V0.4.0.md para el estado y las limitaciones de verificación.
+
+### Gestión de resultados
+
+En Administración → Gestionar torneos, abre Resultados del torneo con calendario publicado. Consulta [docs/MATCH_RESULTS.md](docs/MATCH_RESULTS.md) para las reglas, el historial y la privacidad.

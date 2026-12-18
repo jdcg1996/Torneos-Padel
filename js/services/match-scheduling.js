@@ -2,6 +2,7 @@ import {competitionDates,commonWindow,matchDuration} from './availability.js';
 import {minutes,timeString} from './time-intervals.js';
 import {normalizeName} from './pairs.js';
 import {groupValidation,effectiveConfig} from './divisions.js';
+import {publicResult} from './match-results.js';
 
 // UUID de versión 8 determinista para conservar referencias al regenerar.
 function key(d,g,a,b){
@@ -122,7 +123,18 @@ export function publishPlan(t,plan){
 export function validatePublishedCalendar(t){
  const published=t.partidos.filter(m=>m.planificacionId);
  if(!published.length)return;
- try{validatePlan(t,published)}catch(err){throw Error('El calendario publicado es incompatible. Retíralo para revisarlo antes de guardar. '+err.message)}
+ try{
+  const expected=new Map(generateFixtures(t).map(m=>[m.id,m])),seen=new Set(),placed=[];
+  for(const m of published){
+   const f=expected.get(m.id);
+   if(!f||seen.has(m.id)||m.divisionId!==f.divisionId||m.groupId!==f.groupId||JSON.stringify(m.parejaIds)!==JSON.stringify(f.parejaIds)||m.fase!==f.fase)throw Error('Cruce inválido o duplicado');
+   seen.add(m.id);
+   if(!['aplazado','cancelado'].includes(m.estado)&&m.fecha){
+    const errors=validatePlacement(t,m,placed);if(errors.length)throw Error(errors.join('. '));placed.push(m);
+   }
+  }
+  if(seen.size!==expected.size)throw Error('Faltan cruces');
+ }catch(err){throw Error('El calendario publicado es incompatible. Retíralo para revisarlo antes de guardar. '+err.message)}
 }
 export function withdrawPlan(t){
  const published=t.partidos.filter(m=>m.planificacionId);
@@ -134,6 +146,7 @@ export function withdrawPlan(t){
 export function publicCalendar(t){
  return (t.partidos??[]).filter(m=>m.planificacionId).map(m=>({
   id:m.id,divisionId:m.divisionId,groupId:m.groupId,parejaIds:m.parejaIds.map(id=>t.inscripciones.some(p=>p.id===id&&p.publicarNombre===true)?id:null),
-  fecha:m.fecha,hora:m.hora,pista:m.pista,division:m.division,fase:m.fase,estado:'programado'
+  fecha:m.fecha,hora:m.hora,pista:m.pista,division:m.division,fase:m.fase,estado:m.estado,
+  ...(publicResult(m)?{resultado:publicResult(m)}:{})
  }));
 }

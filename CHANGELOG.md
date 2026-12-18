@@ -1,5 +1,12 @@
 # Cambios
 
+## V0.5.0 — Gestión de resultados, Agente 07
+
+- Registro y corrección de marcadores, resoluciones administrativas y reapertura con historial privado.
+- Validación deportiva, reprogramación con restricciones y protección de referencias.
+- Pantalla administrativa adaptable, borradores de sesión y resultados públicos con consentimiento.
+- Actualización de caché y pruebas de regresión.
+
 ## 0.1.0
 
 - Aplicación estática responsive con rutas hash y navegación pública.
