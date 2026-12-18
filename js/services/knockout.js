@@ -104,7 +104,7 @@ export function generateBracket({torneoId,divisionId,participantes,tipo='princip
   const next=[];
   for(let i=0;i<n;i+=2){
    const a=sources[i],b=sources[i+1];
-   if(!a||!b){pases.push({rondaId:r.id,posicion:i/2,plazaId:(a??b).id});next.push(a??b);continue}
+   if(!a||!b){pases.push({rondaId:r.id,posicion:i/2,plazaId:(a??b).id,origen:(a??b).origen});r.numeroEncuentros--;next.push(a??b);continue}
    const m={id:id(),torneoId,divisionId,cuadroId:bracketId,rondaId:r.id,posicion:i/2,fase:r.nombre,
     origenes:[a,b],parejaIds:[null,null],estado:'pendiente',configuracionFase:r.configuracion};
    matches.push(m);next.push({tipo:'ganador',partidoId:m.id});
@@ -186,7 +186,8 @@ export function reconcileBrackets(t){
   const ms=next.partidos.filter(m=>m.cuadroId===b.id),final=next.partidos.find(m=>m.id===b.finalId);
   const complete=ms.filter(m=>m.estado==='finalizado'&&m.resultado?.confirmado).length;
   const champion=final?.resultado?.confirmado&&final.estado==='finalizado'?final.resultado:null;
-  const estado=complete===ms.length&&champion?'Finalizado':ms.some(m=>m.estado==='enJuego'||m.resultado)?'En competición':ms.some(m=>m.parejaIds.some(x=>!x))?'Pendiente de clasificados':'Preparado';
+  const pending=ms.some(m=>(m.origenes??[]).some(o=>o.tipo==='plaza'&&!resolveOrigin(next,o)));
+  const estado=complete===ms.length&&champion?'Finalizado':ms.some(m=>m.estado==='enJuego'||m.resultado)?'En competición':pending?'Pendiente de clasificados':'Preparado';
   return {...b,estado,campeonId:champion?.ganadorId??null,subcampeonId:champion?.perdedorId??null,
    progreso:{total:ms.length,finalizados:complete,porcentaje:ms.length?Math.round(100*complete/ms.length):0}};
  });
