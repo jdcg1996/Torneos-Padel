@@ -39,3 +39,7 @@ En Administración → Gestionar torneos, abre Resultados del torneo con calenda
 # Clasificaciones V0.5.1
 
 Abre Clasificaciones desde un torneo para consultar estadísticas y progreso. La administración permite resolver empates absolutos y comparar posiciones entre grupos. Consulta [el motor](docs/STANDINGS_ENGINE.md) y [el contrato](docs/QUALIFICATION_CONTRACT.md).
+
+## Eliminatorias V0.6.0
+
+Desde Administración → torneo → Eliminatorias se configuran plazas, generación, programación y cuadros. Consulta [el informe](docs/INFORME_V0.6.0.md) y [el motor](docs/KNOCKOUT_ENGINE.md).
