@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "torneos": [
+    {
+      "id": "torneo-demo-salas",
+      "nombre": "Torneo de prueba SALAS",
+      "inicio": "2027-01-15",
+      "fin": "2027-01-24",
+      "estado": "borrador",
+      "demostracion": true,
+      "configuracion": {
+        "maxPartidosDiarios": 2,
+        "formato": "mejorDeTres",
+        "tercerSet": "superTieBreak",
+        "diasExcluidosSemana": [],
+        "fechasExcluidas": [],
+        "horarios": []
+      },
+      "divisiones": [
+        {
+          "id": "div-1",
+          "nombre": "División 1",
+          "grupos": [
+            {
+              "id": "grp-1-1",
+              "nombre": "Grupo 1",
+              "parejaIds": [
+                "par-1",
+                "par-2",
+                "par-3"
+              ]
+            },
+            {
+              "id": "grp-1-2",
+              "nombre": "Grupo 2",
+              "parejaIds": [
+                "par-4",
+                "par-5",
+                "par-6"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "div-2",
+          "nombre": "División 2",
+          "grupos": [
+            {
+              "id": "grp-2-1",
+              "nombre": "Grupo 1",
+              "parejaIds": [
+                "par-7",
+                "par-8",
+                "par-9"
+              ]
+            },
+            {
+              "id": "grp-2-2",
+              "nombre": "Grupo 2",
+              "parejaIds": [
+                "par-10",
+                "par-11",
+                "par-12"
+              ]
+            }
+          ]
+        }
+      ],
+      "pistas": [
+        {
+          "id": "pista-1",
+          "nombre": "Pista 1"
+        },
+        {
+          "id": "pista-2",
+          "nombre": "Pista 2"
+        }
+      ],
+      "inscripciones": [
+        {
+          "id": "ins-par-1",
+          "parejaId": "par-1",
+          "divisionId": "div-1"
+        },
+        {
+          "id": "ins-par-2",
+          "parejaId": "par-2",
+          "divisionId": "div-1"
+        },
+        {
+          "id": "ins-par-3",
+          "parejaId": "par-3",
+          "divisionId": "div-1"
+        },
+        {
+          "id": "ins-par-4",
+          "parejaId": "par-4",
+          "divisionId": "div-1"
+        },
+        {
+          "id": "ins-par-5",
+          "parejaId": "par-5",
+          "divisionId": "div-1"
+        },
+        {
+          "id": "ins-par-6",
+          "parejaId": "par-6",
+          "divisionId": "div-1"
+        },
+        {
+          "id": "ins-par-7",
+          "parejaId": "par-7",
+          "divisionId": "div-2"
+        },
+        {
+          "id": "ins-par-8",
+          "parejaId": "par-8",
+          "divisionId": "div-2"
+        },
+        {
+          "id": "ins-par-9",
+          "parejaId": "par-9",
+          "divisionId": "div-2"
+        },
+        {
+          "id": "ins-par-10",
+          "parejaId": "par-10",
+          "divisionId": "div-2"
+        },
+        {
+          "id": "ins-par-11",
+          "parejaId": "par-11",
+          "divisionId": "div-2"
+        },
+        {
+          "id": "ins-par-12",
+          "parejaId": "par-12",
+          "divisionId": "div-2"
+        }
+      ],
+      "disponibilidades": [],
+      "partidos": [],
+      "eliminatorias": [],
+      "avisos": [],
+      "auditoria": []
+    }
+  ]
+}

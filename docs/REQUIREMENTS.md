@@ -1,0 +1,17 @@
+# Requisitos
+
+## V0.1.0
+
+HTML5, CSS3 y JavaScript ES modules, sin frameworks. Entrada única compatible con GitHub Pages. Interfaz en español para ordenador, tablet y móvil. Persistencia JSON, almacenamiento local provisional y escritura GitHub autorizada con SHA. Público de consulta y root para crear y editar torneos básicos. Rutas hash, manifest y service worker iniciales. Demostración ficticia con dos divisiones, dos grupos por división, tres parejas por grupo y dos pistas.
+
+## Competición futura
+
+Fechas de inicio y fin, días y fechas excluidos, horarios, pistas y máximo diario configurable con valor dos. Divisiones y grupos configurables de igual tamaño por división. Asignación manual, aleatoria y por disponibilidad. Varias franjas por fecha y días indisponibles editables por root.
+
+Partidos a un set o mejor de tres con tercer set completo o super tie-break a diez con diferencia de dos. Configuración por división y fase. Aplazamientos manuales con aviso. Derrota administrativa por incomparecencia o abandono.
+
+Clasificación calculada por victorias, enfrentamiento directo cuando corresponda, diferencia de sets, diferencia de juegos, juegos ganados y resolución manual. Liga, grupos y eliminatorias, eliminación directa y consolación. Mejores segundos, terceros y siguientes cuando proceda entre grupos iguales. Cruces manuales, aleatorios o automáticos, avance y pases directos.
+
+## Fuera de alcance
+
+Grupos desiguales, descanso mínimo obligatorio, ranking histórico acumulativo y registro obligatorio de participantes.

@@ -1,0 +1,30 @@
+# Modelo de datos
+
+Los documentos llevan schemaVersion igual a 1. Los identificadores son UUID en nuevas entidades. Los datos de demostración emplean identificadores legibles estables. Fechas de torneo en YYYY-MM-DD y marcas temporales en ISO 8601 UTC.
+
+## Entidades
+
+| Entidad | Campos y relaciones |
+|---|---|
+| Jugador | id, nombre. Identidad permanente. |
+| Pareja | id, jugadores con dos IDs distintos de jugador. |
+| Inscripción | id, parejaId, divisionId. Pertenece a un torneo. |
+| Torneo | id, nombre, inicio, fin, estado, configuracion y colecciones propias. |
+| División | id, nombre, grupos. |
+| Grupo | id, nombre, parejaIds. Igual tamaño dentro de la división. |
+| Disponibilidad | id, parejaId, fecha, franjas con inicio y fin, indisponible. |
+| Pista | id, nombre. |
+| Partido | id, divisionId, fase, parejaIds, pistaId, inicio previsto, estado y resultado. |
+| Resultado | sets, ganadorId, tipo de derrota administrativa cuando corresponda. |
+| Eliminatoria | id, divisionId, rondas y cruces con referencias a partidos o ganadores previos. |
+| Aviso | id, partidoId, fecha, mensaje, tipo. |
+| Configuración | maxPartidosDiarios, formato, tercerSet, días y fechas excluidos, horarios. |
+| Auditoría | id, fecha, accion, actor. Registro administrativo sin credenciales. |
+
+## Organización actual
+
+jugadores.json contiene jugadores y parejas. torneos.json contiene torneos con divisiones, grupos, pistas, inscripciones, disponibilidades, partidos, eliminatorias, avisos y auditoría. configuracion.json contiene preferencias públicas y la ubicación del repositorio.
+
+Los IDs relacionan entidades sin utilizar nombres como claves. Las clasificaciones serán derivadas de resultados. Los formatos previstos son un set o mejor de tres con tercer set completo o super tie-break a diez con diferencia mínima de dos. Los criterios de clasificación incluyen victorias, enfrentamiento directo cuando corresponda, diferencia de sets, diferencia de juegos, juegos ganados y resolución root.
+
+Las entidades de partidos, disponibilidad, avisos y eliminatorias están documentadas para desarrollo posterior. Sus validaciones deportivas aún no están implementadas. Las migraciones deberán comprobar schemaVersion antes de transformar datos.

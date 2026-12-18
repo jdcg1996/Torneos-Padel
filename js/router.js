@@ -1,0 +1,2 @@
+export function route(hash){const path=(hash||'#/inicio').replace(/^#\/?/,'').split('/').filter(Boolean);if(!path.length)return {name:'inicio'};if(path.length===1&&['inicio','torneos','historico','admin'].includes(path[0]))return {name:path[0]};if(path.length===2&&path[0]==='torneos'){try{return {name:'detalle',id:decodeURIComponent(path[1])}}catch{return {name:'404'}}}if(path.length===2&&path[0]==='admin'&&path[1]==='torneos')return {name:'adminTorneos'};return {name:'404'}}
+export function navigate(path){location.hash='#/'+path}

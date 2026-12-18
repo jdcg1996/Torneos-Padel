@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "configuracion": {
+    "nombre": "Torneos Salas Pádel",
+    "github": {
+      "owner": "",
+      "repo": "",
+      "branch": "main"
+    },
+    "maxPartidosDiarios": 2
+  }
+}

@@ -1,0 +1,10 @@
+# Cambios
+
+## 0.1.0
+
+- Aplicación estática responsive con rutas hash y navegación pública.
+- Sesión root de desarrollo y sesión temporal con permisos GitHub.
+- Creación, edición, guardado local y publicación mediante Contents API.
+- Demostración con dos divisiones, cuatro grupos y doce parejas.
+- Manifest y service worker iniciales.
+- Pruebas automatizadas y documentación técnica.

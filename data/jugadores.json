@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "jugadores": [
+    {
+      "id": "jug-1",
+      "nombre": "Jugador 1"
+    },
+    {
+      "id": "jug-2",
+      "nombre": "Jugador 2"
+    },
+    {
+      "id": "jug-3",
+      "nombre": "Jugador 3"
+    },
+    {
+      "id": "jug-4",
+      "nombre": "Jugador 4"
+    },
+    {
+      "id": "jug-5",
+      "nombre": "Jugador 5"
+    },
+    {
+      "id": "jug-6",
+      "nombre": "Jugador 6"
+    },
+    {
+      "id": "jug-7",
+      "nombre": "Jugador 7"
+    },
+    {
+      "id": "jug-8",
+      "nombre": "Jugador 8"
+    },
+    {
+      "id": "jug-9",
+      "nombre": "Jugador 9"
+    },
+    {
+      "id": "jug-10",
+      "nombre": "Jugador 10"
+    },
+    {
+      "id": "jug-11",
+      "nombre": "Jugador 11"
+    },
+    {
+      "id": "jug-12",
+      "nombre": "Jugador 12"
+    },
+    {
+      "id": "jug-13",
+      "nombre": "Jugador 13"
+    },
+    {
+      "id": "jug-14",
+      "nombre": "Jugador 14"
+    },
+    {
+      "id": "jug-15",
+      "nombre": "Jugador 15"
+    },
+    {
+      "id": "jug-16",
+      "nombre": "Jugador 16"
+    },
+    {
+      "id": "jug-17",
+      "nombre": "Jugador 17"
+    },
+    {
+      "id": "jug-18",
+      "nombre": "Jugador 18"
+    },
+    {
+      "id": "jug-19",
+      "nombre": "Jugador 19"
+    },
+    {
+      "id": "jug-20",
+      "nombre": "Jugador 20"
+    },
+    {
+      "id": "jug-21",
+      "nombre": "Jugador 21"
+    },
+    {
+      "id": "jug-22",
+      "nombre": "Jugador 22"
+    },
+    {
+      "id": "jug-23",
+      "nombre": "Jugador 23"
+    },
+    {
+      "id": "jug-24",
+      "nombre": "Jugador 24"
+    }
+  ],
+  "parejas": [
+    {
+      "id": "par-1",
+      "jugadores": [
+        "jug-1",
+        "jug-2"
+      ]
+    },
+    {
+      "id": "par-2",
+      "jugadores": [
+        "jug-3",
+        "jug-4"
+      ]
+    },
+    {
+      "id": "par-3",
+      "jugadores": [
+        "jug-5",
+        "jug-6"
+      ]
+    },
+    {
+      "id": "par-4",
+      "jugadores": [
+        "jug-7",
+        "jug-8"
+      ]
+    },
+    {
+      "id": "par-5",
+      "jugadores": [
+        "jug-9",
+        "jug-10"
+      ]
+    },
+    {
+      "id": "par-6",
+      "jugadores": [
+        "jug-11",
+        "jug-12"
+      ]
+    },
+    {
+      "id": "par-7",
+      "jugadores": [
+        "jug-13",
+        "jug-14"
+      ]
+    },
+    {
+      "id": "par-8",
+      "jugadores": [
+        "jug-15",
+        "jug-16"
+      ]
+    },
+    {
+      "id": "par-9",
+      "jugadores": [
+        "jug-17",
+        "jug-18"
+      ]
+    },
+    {
+      "id": "par-10",
+      "jugadores": [
+        "jug-19",
+        "jug-20"
+      ]
+    },
+    {
+      "id": "par-11",
+      "jugadores": [
+        "jug-21",
+        "jug-22"
+      ]
+    },
+    {
+      "id": "par-12",
+      "jugadores": [
+        "jug-23",
+        "jug-24"
+      ]
+    }
+  ]
+}

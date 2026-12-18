@@ -1,0 +1,1 @@
+@media(max-width:600px){header{gap:.75rem}nav{order:3;width:100%;justify-content:space-between}header button{font-size:.85rem;padding:.55rem}.brand{font-size:.95rem}.brand img{width:28px;height:28px}main{padding:1rem .75rem}.actions>*{max-width:100%}}@media(min-width:1600px){main{width:min(1500px,100%)}}

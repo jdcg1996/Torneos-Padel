@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validDate,validateTournament,parseDocument,validateDocument} from '../js/validators.js';
+import {newTournament,upsert} from '../js/services/tournaments.js';
+import {id,escapeHtml} from '../js/utils.js';
+import {route} from '../js/router.js';
+const fields={nombre:'Copa',inicio:'2027-01-01',fin:'2027-01-03',estado:'borrador'};
+test('identificadores únicos',()=>assert.notEqual(id(),id()));
+test('fechas reales y años bisiestos',()=>{assert.equal(validDate('2028-02-29'),true);assert.equal(validDate('2027-02-29'),false);assert.equal(validDate('2027-13-01'),false)});
+test('torneo válido y fechas invertidas',()=>{const t=newTournament(fields);assert.deepEqual(validateTournament(t),[]);assert.ok(validateTournament({...t,fin:'2026-01-01'}).length);assert.ok(validateTournament({...t,nombre:' '}).length)});
+test('JSON corrupto y esquema desconocido',()=>{assert.throws(()=>parseDocument('{','torneos'),/corrupto/);assert.throws(()=>validateDocument({schemaVersion:2},'torneos'),/esquema/)});
+test('identificadores duplicados y actualización inmutable',()=>{const t=newTournament(fields),d={schemaVersion:1,torneos:[]};const n=upsert(d,t);assert.equal(d.torneos.length,0);assert.equal(upsert(n,{...t,nombre:'Otra'}).torneos.length,1);assert.throws(()=>validateDocument({...n,torneos:[t,t]},'torneos'),/duplicado/)});
+test('escape HTML y rutas',()=>{assert.equal(escapeHtml('<a>'),'&lt;a&gt;');assert.deepEqual(route('#/torneos/abc'),{name:'detalle',id:'abc'});assert.equal(route('#/admin/torneos').name,'adminTorneos');assert.equal(route('#/torneos/%').name,'404')});
