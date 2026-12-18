@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function root() { return request.auth != null && request.auth.uid == 'dVmzHt5x3cUY7ZhVagAGdfKWhbu1'; }
+  function validTournament(id) {
+   let d = request.resource.data;
+   return d.keys().hasOnly(['revision','torneo']) && d.revision is int && d.revision > 0
+    && d.torneo.id == id && d.torneo.nombre is string && d.torneo.nombre.size() > 0
+    && d.torneo.nombre.size() <= 120 && d.torneo.inicio is string && d.torneo.fin is string
+    && d.torneo.estado in ['borrador','proximo','activo','finalizado'];
+  }
+  match /tournaments/{id} {
+   allow read, delete: if root();
+   allow create: if root() && validTournament(id) && request.resource.data.revision == 1;
+   allow update: if root() && validTournament(id) && request.resource.data.revision == resource.data.revision + 1;
+  }
+  match /publicTournaments/{id} {
+   allow read: if true;
+   allow delete: if root();
+   allow create, update: if root() && validTournament(id)
+    && request.resource.data.torneo.keys().hasOnly(['id','nombre','inicio','fin','estado','demostracion','configuracion','divisiones','pistas','inscripciones','disponibilidades','partidos','eliminatorias','avisos','auditoria'])
+    && request.resource.data.torneo.estado in ['proximo','activo','finalizado']
+    && request.resource.data.torneo.divisiones == [] && request.resource.data.torneo.pistas == []
+    && request.resource.data.torneo.inscripciones == [] && request.resource.data.torneo.disponibilidades == []
+    && request.resource.data.torneo.partidos == [] && request.resource.data.torneo.eliminatorias == []
+    && request.resource.data.torneo.avisos == [] && request.resource.data.torneo.auditoria == []
+    && request.resource.data.torneo.configuracion == {'maxPartidosDiarios':2,'formato':'mejorDeTres','tercerSet':'superTieBreak'}
+    && request.resource.data.torneo.demostracion == false;
+  }
+  match /privateData/{path=**} { allow read, write: if root(); }
+  match /{path=**} { allow read, write: if false; }
+ }
+}
