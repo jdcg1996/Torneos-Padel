@@ -25,3 +25,15 @@ Las vistas reutilizan el documento de torneo cargado. La proyección añade tama
 ## Contrato del Agente 10
 
 `divisionCompletion` devuelve campeón, subcampeón, tercer puesto y reconocimientos de consolación cuando existen. `tournamentCompletion` devuelve el resumen por división y si el cierre está preparado. `groupStandings` devuelve clasificaciones definitivas. El cierre se confirma mediante la transición administrativa.
+
+## Resultado final
+
+131/131 pruebas superadas. Se verificaron vistas a 360, 390, 430, 768, 1024, 1366, 1920 y 2560 píxeles. Las capturas en docs/screenshots usan datos sintéticos. Las dependencias se muestran mediante referencias al partido de origen.
+
+Se publicaron las reglas desde la consola de Firebase y se comprobó su publicación. GitHub Pages mostró V0.6.0 y la ejecución 17 de Actions terminó correctamente. No se verificó un torneo real autenticado en Firebase.
+
+## Resultado final
+
+131/131 pruebas superadas. Se verificaron vistas a 360, 390, 430, 768, 1024, 1366, 1920 y 2560 píxeles. Las capturas en docs/screenshots usan datos sintéticos. Las dependencias se muestran mediante referencias al partido de origen.
+
+Se publicaron las reglas desde la consola de Firebase y se comprobó su publicación. GitHub Pages mostró V0.6.0 y la ejecución 17 de Actions terminó correctamente. No se verificó un torneo real autenticado en Firebase.
