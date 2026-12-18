@@ -4,7 +4,7 @@
 |---|---|
 | 0.1 | Infraestructura, navegación, torneos básicos y persistencia. |
 | 0.2 | Diseño definitivo responsive, componentes accesibles y revisión visual. |
-| 0.3 | Gestión de jugadores, parejas, inscripciones, divisiones y grupos. |
+| 0.3 | Gestión de torneos y parejas sin registro independiente de jugadores. |
 | 0.4 | Disponibilidad y generación de calendarios con validación de restricciones. |
 | 0.5 | Registro de resultados y clasificación derivada. |
 | 0.6 | Eliminatorias, mejores clasificados y consolación. |
@@ -16,3 +16,6 @@ Antes de producción con datos reales, definir la separación de datos privados,
 
 Diseño adaptable y catálogo visual disponibles. La siguiente versión puede incorporar servicios de jugadores, parejas e inscripciones y conectarlos a los componentes existentes.
 
+# V0.3.0 y siguientes
+
+La gestión de torneos y parejas prepara contratos para división y grupo. El Agente 04 implementará asignación y grupos iguales reutilizando assignPairDivision. El Agente 05 añadirá disponibilidad y pistas. El Agente 06 generará horarios respetando nombres normalizados y máximos por inscripción. La ampliación de la proyección pública requiere coordinación con Firebase.

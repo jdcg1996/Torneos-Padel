@@ -23,3 +23,15 @@ Consultar Firestore Database → Data. Los documentos privados están en tournam
 ## Diagnóstico
 
 permission-denied requiere comprobar UID, reglas publicadas y proyecto. Unavailable indica falta de conexión. Un conflicto exige recargar y revisar los cambios. Comprobar el consumo en Firestore → Usage y el plan en la consola. No habilitar facturación. Ver cuotas actuales de Spark en https://firebase.google.com/docs/firestore/quotas.
+
+## Despliegue V0.3.0
+
+Publicar firestore.rules en el proyecto torneos-padel-e06c7 antes de habilitar la versión de la aplicación. Solo el UID administrativo configurado puede escribir. Las reglas requieren que las proyecciones y las revisiones coincidan con el documento privado.
+
+En GitHub Pages seleccionar GitHub Actions como origen. El flujo .github/workflows/pages.yml ejecuta las pruebas y publica una lista limitada de recursos. Las pruebas, los datos de demostración y los archivos de desarrollo quedan fuera del artefacto.
+
+Las pruebas de Node simulan Firestore. Para verificar las reglas y la conexión real se necesita el emulador o la consola y una sesión administrativa autorizada.
+
+## Identidad administrativa definitiva
+
+El formulario solicita únicamente el usuario salas y su contraseña. La aplicación convierte salas en salas@torneos.example para Firebase Authentication. El único UID administrativo autorizado es ZYqyoNoQo5R0wKsm7KyDhVlYPPV2, tanto en el cliente como en firestore.rules. Las reglas deben publicarse en el proyecto torneos-padel-e06c7. No se guarda la contraseña en el código ni en el repositorio.

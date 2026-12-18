@@ -2,6 +2,7 @@ import {chronological,courts,standingsView,bracketView} from './sports.js';
 import {demoNames,demoMatches,demoContext,demoStandings,demoRounds,demoNotice} from './demo.js';
 import {escapeHtml as e,formatDate} from '../utils.js';
 import {icon} from './icons.js';
+import {formats} from '../services/tournament-management.js';
 import {StatusBadge,ProgressBar,StatCard,TournamentCard,DivisionCard,MatchCard,StandingsTable,BracketMatch,EmptyState,FilterBar,progress} from './components.js';
 export const sections=[['inicio','Inicio'],['torneos','Torneos'],['calendario','Calendario'],['resultados','Resultados'],['clasificaciones','Clasificaciones'],['eliminatorias','Eliminatorias'],['historico','Histórico']];
 export const tabs=[['resumen','Resumen'],['divisiones','Divisiones'],...sections.slice(2,6)];
@@ -16,6 +17,11 @@ else if(tab==='divisiones')content='<h2>Divisiones</h2>'+divisions(t);
 else if(tab==='calendario'||tab==='resultados'){const ms=t.partidos.filter(p=>tab==='calendario'||p.estado==='finalizado');content='<div class="section-head"><h2>'+(tab==='calendario'?'Calendario':'Resultados')+'</h2>'+(tab==='calendario'?'<div class="filters"><button data-view="cronologica" aria-pressed="true">Cronológica</button><button data-view="pistas" aria-pressed="false">Pistas</button></div>':'')+'</div><div id="match-list" class="stack">'+chronological(ms,t,names)+'</div>'+(tab==='calendario'?'<div id="court-view" class="stack" hidden>'+courts(ms,t,names)+'</div>':'')}
 else if(tab==='clasificaciones')content='<h2>Clasificaciones</h2>'+EmptyState('Sin clasificación calculada','La clasificación se derivará de los resultados cuando se incorpore el motor deportivo.');
 else content='<h2>Eliminatorias</h2>'+EmptyState('Sin cuadro generado','Los cuadros y pases directos estarán disponibles cuando se incorpore el motor de eliminatorias.');
+if(tab==='resumen'){
+ const c=t.configuracion??{};
+ content='<section><h2>Datos del torneo</h2><p>'+e(t.descripcion??'')+'</p><p>'+e(formats[c.competicion]??'')+' · '+e(c.formato==='unSet'?'Un set':'Mejor de tres')+' · '+e(c.maxPartidosDiarios??'')+' partidos diarios por pareja</p></section>'+
+ '<section><h2>Parejas publicadas</h2>'+(t.inscripciones.length?'<ul>'+t.inscripciones.map(p=>'<li>'+e(p.player1)+' / '+e(p.player2)+'</li>').join('')+'</ul>':'<p class="muted">No hay parejas publicadas.</p>')+'</section>'+content;
+}
 if(t.demostracion&&!t.partidos.length){
 if(tab==='calendario')content='<h2>Calendario</h2>'+demoNotice+'<div class="filters"><button data-view="cronologica" aria-pressed="true">Cronológica</button><button data-view="pistas" aria-pressed="false">Pistas</button></div><div id="match-list" class="stack">'+chronological(demoMatches,demoContext,demoNames)+'</div><div id="court-view" class="stack" hidden>'+courts(demoMatches,demoContext,demoNames)+'</div>';
 if(tab==='resultados')content='<h2>Resultados</h2>'+demoNotice+chronological(demoMatches.filter(m=>m.estado==='finalizado'),demoContext,demoNames);

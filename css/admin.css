@@ -1,1 +1,19 @@
 .admin-form{max-width:650px}.admin-mode{color:var(--lime);font-weight:700}.admin-bar{margin:12px 0}.danger{background:var(--danger);color:white}.form-field small{color:var(--muted)}
+.admin-form fieldset{border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0;display:grid;gap:12px}
+.admin-form legend{padding:0 6px;font-weight:700}
+.weekday-options,.pair-table td:last-child{display:flex;flex-wrap:wrap;gap:6px}
+.weekday-options label{display:flex;align-items:center;gap:4px}
+.weekday-options input{width:auto}
+.pair-table{width:100%;border-collapse:collapse;text-align:left}
+.pair-table th,.pair-table td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.pair-table button{padding:7px 10px}
+dialog{max-height:90vh;overflow:auto}
+@media(max-width:600px){
+ .pair-table,.pair-table tbody,.pair-table tr,.pair-table td{display:block;width:100%}
+ .pair-table thead{display:none}
+ .pair-table tr{padding:10px 0;border-bottom:1px solid var(--line)}
+ .pair-table td{border:0;padding:4px}
+ .pair-table td:nth-child(2){color:var(--muted);font-size:.85rem}
+ .pair-table td:last-child{display:flex}
+ .pair-table td:last-child button{width:auto}
+}

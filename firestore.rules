@@ -1,31 +1,102 @@
 rules_version = '2';
 service cloud.firestore {
  match /databases/{database}/documents {
-  function root() { return request.auth != null && request.auth.uid == 'dVmzHt5x3cUY7ZhVagAGdfKWhbu1'; }
-  function validTournament(id) {
-   let d = request.resource.data;
+  function root() {
+   return request.auth != null && request.auth.uid == 'ZYqyoNoQo5R0wKsm7KyDhVlYPPV2';
+  }
+  function privatePath(id) { return /databases/$(database)/documents/tournaments/$(id); }
+  function publicPath(id) { return /databases/$(database)/documents/publicTournaments/$(id); }
+  function validConfig(c) {
+   return c.keys().hasOnly(['competicion','formato','tercerSet','puntosSuperTieBreak','diferenciaSuperTieBreak','duracionMinutos','maxPartidosDiarios','diasHabilitados','fechasExcluidas','horaInicio','horaFin','zonaHoraria'])
+    && c.competicion in ['liga','gruposEliminatorias','eliminatoria','gruposConsolacion']
+    && c.formato in ['unSet','mejorDeTres'] && c.tercerSet in ['completo','superTieBreak']
+    && c.puntosSuperTieBreak == 10 && c.diferenciaSuperTieBreak == 2
+    && c.duracionMinutos is int && c.duracionMinutos > 0
+    && c.maxPartidosDiarios is int && c.maxPartidosDiarios > 0
+    && c.diasHabilitados is list && c.diasHabilitados.size() > 0
+    && c.fechasExcluidas is list && c.horaInicio is string && c.horaFin is string && c.zonaHoraria is string;
+  }
+  function validPrivate(id, d) {
+   let t = d.torneo;
    return d.keys().hasOnly(['revision','torneo']) && d.revision is int && d.revision > 0
-    && d.torneo.id == id && d.torneo.nombre is string && d.torneo.nombre.size() > 0
-    && d.torneo.nombre.size() <= 120 && d.torneo.inicio is string && d.torneo.fin is string
-    && d.torneo.estado in ['borrador','proximo','activo','finalizado'];
+    && t.id == id && t.nombre is string && t.nombre.size() > 0 && t.nombre.size() <= 120
+    && t.descripcion is string && t.inicio is string && t.fin is string && t.inicio <= t.fin
+    && t.estadoGestion in ['borrador','inscripciones','programado','activo','finalizado','cancelado']
+    && ((t.estadoGestion == 'borrador' && t.estado == 'borrador')
+     || (t.estadoGestion == 'activo' && t.estado == 'activo')
+     || (t.estadoGestion == 'finalizado' && t.estado == 'finalizado')
+     || (t.estadoGestion in ['inscripciones','programado','cancelado'] && t.estado == 'proximo'))
+    && t.visibilidad in ['privado','publicado'] && (t.estadoGestion != 'borrador' || t.visibilidad == 'privado')
+    && t.demostracion == false && validConfig(t.configuracion)
+    && t.divisiones is list && t.pistas is list && t.inscripciones is list && t.disponibilidades is list
+    && t.partidos is list && t.eliminatorias is list && t.avisos is list && t.auditoria is list
+    && t.publicacion.keys().hasOnly(['parejas','indices']) && t.publicacion.parejas is map
+    && t.publicacion.indices is map && t.publicacion.indices.keys().toSet() == t.publicacion.parejas.keys().toSet();
+  }
+  function publicMatches(p, d) {
+   let t = d.torneo;
+   let v = p.torneo;
+   let c = t.configuracion;
+   return p.keys().hasOnly(['revision','torneo']) && p.revision == d.revision
+    && v.keys().hasOnly(['id','nombre','descripcion','inicio','fin','estado','estadoGestion','visibilidad','demostracion','configuracion','parejaIdsPublicas'])
+    && v.id == t.id && v.nombre == t.nombre && v.descripcion == t.descripcion
+    && v.inicio == t.inicio && v.fin == t.fin && v.estado == t.estado && v.estadoGestion == t.estadoGestion
+    && v.visibilidad == 'publicado' && v.demostracion == false
+    && v.configuracion == {'competicion':c.competicion,'formato':c.formato,'tercerSet':c.tercerSet,
+     'puntosSuperTieBreak':c.puntosSuperTieBreak,'diferenciaSuperTieBreak':c.diferenciaSuperTieBreak,
+     'duracionMinutos':c.duracionMinutos,'maxPartidosDiarios':c.maxPartidosDiarios}
+    && v.parejaIdsPublicas is list
+    && v.parejaIdsPublicas.size() == t.publicacion.parejas.size()
+    && v.parejaIdsPublicas.toSet() == t.publicacion.parejas.keys().toSet();
+  }
+  function projectionConsistent(id, d) {
+   return d.torneo.visibilidad == 'publicado'
+    ? existsAfter(publicPath(id)) && publicMatches(getAfter(publicPath(id)).data, d)
+    : !existsAfter(publicPath(id));
+  }
+  function approved(t, pairId, p) {
+   let i = t.publicacion.indices[pairId];
+   return i is int && i >= 0 && i < t.inscripciones.size()
+    && t.inscripciones[i].id == pairId && t.inscripciones[i].publicarNombre == true
+    && p == {'id':pairId,'player1':t.inscripciones[i].player1,'player2':t.inscripciones[i].player2}
+    && p == t.publicacion.parejas[pairId];
+  }
+  function validPair(id, pairId) {
+   let t = getAfter(privatePath(id)).data.torneo;
+   let p = request.resource.data;
+   return t.visibilidad == 'publicado' && existsAfter(publicPath(id))
+    && p.keys().hasOnly(['id','player1','player2']) && p.id == pairId
+    && p.player1 is string && p.player1.size() > 0 && p.player1.size() <= 120
+    && p.player2 is string && p.player2.size() > 0 && p.player2.size() <= 120
+    && pairId in t.publicacion.parejas && approved(t, pairId, p);
   }
   match /tournaments/{id} {
-   allow read, delete: if root();
-   allow create: if root() && validTournament(id) && request.resource.data.revision == 1;
-   allow update: if root() && validTournament(id) && request.resource.data.revision == resource.data.revision + 1;
+   allow read: if root();
+   allow create: if root() && validPrivate(id, request.resource.data)
+    && request.resource.data.revision == 1 && projectionConsistent(id, request.resource.data);
+   allow update: if root() && validPrivate(id, request.resource.data)
+    && request.resource.data.revision == resource.data.revision + 1 && projectionConsistent(id, request.resource.data);
+   allow delete: if root() && resource.data.torneo.estado == 'borrador'
+    && resource.data.torneo.divisiones.size() == 0 && resource.data.torneo.pistas.size() == 0
+    && resource.data.torneo.inscripciones.size() == 0 && resource.data.torneo.disponibilidades.size() == 0
+    && resource.data.torneo.partidos.size() == 0 && resource.data.torneo.eliminatorias.size() == 0
+    && resource.data.torneo.avisos.size() == 0 && !existsAfter(publicPath(id));
   }
   match /publicTournaments/{id} {
    allow read: if true;
-   allow delete: if root();
-   allow create, update: if root() && validTournament(id)
-    && request.resource.data.torneo.keys().hasOnly(['id','nombre','inicio','fin','estado','demostracion','configuracion','divisiones','pistas','inscripciones','disponibilidades','partidos','eliminatorias','avisos','auditoria'])
-    && request.resource.data.torneo.estado in ['proximo','activo','finalizado']
-    && request.resource.data.torneo.divisiones == [] && request.resource.data.torneo.pistas == []
-    && request.resource.data.torneo.inscripciones == [] && request.resource.data.torneo.disponibilidades == []
-    && request.resource.data.torneo.partidos == [] && request.resource.data.torneo.eliminatorias == []
-    && request.resource.data.torneo.avisos == [] && request.resource.data.torneo.auditoria == []
-    && request.resource.data.torneo.configuracion == {'maxPartidosDiarios':2,'formato':'mejorDeTres','tercerSet':'superTieBreak'}
-    && request.resource.data.torneo.demostracion == false;
+   allow create, update: if root() && existsAfter(privatePath(id))
+    && getAfter(privatePath(id)).data.torneo.visibilidad == 'publicado'
+    && publicMatches(request.resource.data, getAfter(privatePath(id)).data);
+   allow delete: if root() && (!existsAfter(privatePath(id)) || getAfter(privatePath(id)).data.torneo.visibilidad != 'publicado');
+   match /pairs/{pairId} {
+    allow get: if exists(publicPath(id)) && exists(privatePath(id))
+     && pairId in get(publicPath(id)).data.torneo.parejaIdsPublicas
+     && approved(get(privatePath(id)).data.torneo, pairId, resource.data);
+    allow list: if false;
+    allow create, update: if root() && existsAfter(privatePath(id)) && validPair(id, pairId);
+    allow delete: if root() && (!existsAfter(publicPath(id))
+     || !(pairId in getAfter(privatePath(id)).data.torneo.publicacion.parejas));
+   }
   }
   match /privateData/{path=**} { allow read, write: if root(); }
   match /{path=**} { allow read, write: if false; }
