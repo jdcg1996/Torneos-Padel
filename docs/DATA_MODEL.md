@@ -1,14 +1,19 @@
 # Modelo de datos
 
+## V0.3.0
+
+Las nuevas inscripciones se guardan en `torneo.inscripciones` con UUID propio, tournamentId, player1, player2, divisionId, groupId, availability, participationRestrictions, createdAt y updatedAt. Los nombres se guardan en la inscripción. Los documentos antiguos de demostración conservan sus referencias originales y no se migran automáticamente.
+
+El torneo incorpora descripción, estadoGestion, visibilidad, marcas temporales y configuración deportiva y temporal. `estado` conserva la representación compatible con las reglas Firebase existentes. `estadoGestion` distingue las etapas de gestión. La colección privada `tournaments` usa revisiones y la pública `publicTournaments` contiene una proyección limitada.
+
 Los documentos llevan schemaVersion igual a 1. Los identificadores son UUID en nuevas entidades. Los datos de demostración emplean identificadores legibles estables. Fechas de torneo en YYYY-MM-DD y marcas temporales en ISO 8601 UTC.
 
-## Entidades
+## Entidades del modelo inicial y referencias deportivas
 
 | Entidad | Campos y relaciones |
 |---|---|
-| Jugador | id, nombre. Identidad permanente. |
-| Pareja | id, jugadores con dos IDs distintos de jugador. |
-| Inscripción | id, parejaId, divisionId. Pertenece a un torneo. |
+| Jugador y pareja global | Modelo histórico de demostración. Las nuevas inscripciones no los utilizan. |
+| Inscripción | UUID, nombres player1 y player2, tournamentId, divisionId y groupId opcionales. |
 | Torneo | id, nombre, inicio, fin, estado, configuracion y colecciones propias. |
 | División | id, nombre, grupos. |
 | Grupo | id, nombre, parejaIds. Igual tamaño dentro de la división. |
