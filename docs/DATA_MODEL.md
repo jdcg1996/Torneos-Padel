@@ -56,3 +56,9 @@ Los datos temporales privados no forman parte de publicTournaments ni de sus doc
 El torneo privado admite `planificacion` con `partidos` y `publicada`. Cada propuesta contiene UUID determinista, división, grupo, parejas, fase, duración, fecha, hora local, pista y marca manual. Los cruces pendientes tienen fecha, hora y pista nulas y un motivo.
 
 La publicación copia los encuentros a `partidos` con estado programado y referencia de planificación. `calendarioPublico` se recalcula al guardar a partir de los partidos publicados y del consentimiento vigente. La proyección pública incluye `calendario` y omite identificadores de parejas sin consentimiento. Los documentos anteriores sin estos campos siguen siendo legibles.
+
+## Resultados de partidos
+
+Cada partido admite `resultado` confirmado y `configuracionAplicada`. El resultado contiene tipo, sets como objetos `{a,b}`, ganador, perdedor, setsGanados, juegos, configuración y fechas ISO. Los tipos excepcionales identifican la pareja afectada. El marcador realmente disputado es opcional y privado. Los cambios se registran en `historialResultados` privado. Los borradores del formulario permanecen en la sesión local del navegador.
+
+La proyección del calendario incorpora el resultado deportivo y el índice del ganador, sin observaciones ni identificadores ocultos. Véase [Gestión de resultados](MATCH_RESULTS.md).
