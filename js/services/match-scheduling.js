@@ -56,13 +56,13 @@ export function validatePlacement(t,m,others=[]){
   if(other.id===m.id||!other.fecha)continue;
   const op=other.parejaIds.map(id=>t.inscripciones.find(p=>p.id===id)).filter(Boolean);
   const shared=pairOverlap(people,op.flatMap(players));
-  if(other.fecha===m.fecha)for(const person of new Set(op.flatMap(players)))daily.set(person,(daily.get(person)??0)+1);
+  if(other.fecha===m.fecha)for(const id of new Set(other.parejaIds.filter(Boolean)))daily.set(id,(daily.get(id)??0)+1);
   if(overlap(candidate,other)){
    if(other.pistaId===m.pistaId)errors.push('Pista ocupada');
    if(shared)errors.push('Pareja o integrante ocupado');
   }
  }
- if(ps.some(p=>players(p).some(person=>(daily.get(person)??0)>=limit)))errors.push('Máximo diario alcanzado');
+ if(ps.some(p=>(daily.get(p.id)??0)>=limit))errors.push('Máximo diario alcanzado');
  return [...new Set(errors)];
 }
 function candidates(t,m){
@@ -153,9 +153,9 @@ export function withdrawPlan(t){
 }
 // Solo información deportiva necesaria para el calendario público.
 export function publicCalendar(t){
- return (t.partidos??[]).filter(m=>m.planificacionId).map(m=>({
-  id:m.id,divisionId:m.divisionId,groupId:m.groupId,parejaIds:m.parejaIds.map(id=>t.inscripciones.some(p=>p.id===id&&p.publicarNombre===true)?id:null),
-  fecha:m.fecha,hora:m.hora,pista:m.pista,division:m.division,fase:m.fase,estado:m.estado,
+ return (t.partidos??[]).filter(m=>m.planificacionId||m.cuadroId).map(m=>({
+  id:m.id,divisionId:m.divisionId,groupId:m.groupId??null,parejaIds:m.parejaIds.map(id=>t.inscripciones.some(p=>p.id===id&&p.publicarNombre===true)?id:null),
+  fecha:m.fecha??null,hora:m.hora??null,pista:m.pista??null,division:m.division??t.divisiones.find(d=>d.id===m.divisionId)?.nombre??'',fase:m.fase,estado:m.estado,
   ...(publicResult(m)?{resultado:publicResult(m)}:{})
  }));
 }

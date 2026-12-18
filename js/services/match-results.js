@@ -44,6 +44,7 @@ export function evaluateResult(m,cfg,input){
 }
 export function recordResult(t,id,input,now=new Date().toISOString()){
  const m=t.partidos.find(x=>x.id===id);if(!m)throw Error('Partido inexistente');
+ if(m.cuadroId&&(!m.parejaIds.every(Boolean)||m.programacionEstado==='conflicto'))throw Error('Resuelve las plazas y los conflictos de programación antes de registrar el resultado');
  if(!['programado','enJuego','finalizado','aplazado'].includes(m.estado))throw Error('Estado incompatible');
  if(input.usarConfiguracionActual&&!m.resultado)throw Error('Solo se puede cambiar el formato de un resultado confirmado');
  const config=input.usarConfiguracionActual?matchConfig(t,m):(m.resultado?.configuracion??m.configuracionAplicada??matchConfig(t,m));
@@ -72,7 +73,7 @@ export function reopenMatch(t,id,now=new Date().toISOString()){
 }
 export function validateResults(t){
  for(const m of t.partidos??[]){
-  if(!m.planificacionId)continue;
+  if(!m.planificacionId&&!m.cuadroId)continue;
   if(!matchStates.includes(m.estado))throw Error('Estado de partido inválido');
   if(m.estado==='finalizado'&&!m.resultado)throw Error('Falta el resultado confirmado');
   if(m.resultado){
