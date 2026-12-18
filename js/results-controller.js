@@ -1,6 +1,8 @@
 import {escapeHtml as e,formatDate} from './utils.js';
 import {StatusBadge,StatCard} from './ui/components.js';
 import {matchConfig,evaluateResult,recordResult,changeMatchState,reopenMatch,flagDoubleAbsence,rescheduleMatch,resolutionLabels,resultSummary,validSet,scoreText} from './services/match-results.js';
+import {scheduleKnockout} from './services/knockout-scheduling.js';
+import {dependentMatches,reopenAffected} from './services/knockout.js';
 export function resultsController({main,current,session,save,render,notify}){
  let owner=null,filter={},selected=null,dirty=false,scheduling=false;
  const reset=()=>{owner=null;filter={};selected=null;dirty=false;scheduling=false};
@@ -13,7 +15,7 @@ export function resultsController({main,current,session,save,render,notify}){
   const n=names(t),base='#/admin/torneos/'+encodeURIComponent(t.id)+'/',ms=filtered(t),s=resultSummary(ms);
   const select=(key,label,items)=>'<label>'+e(label)+'<select data-result-filter="'+key+'"><option value="">Todos</option>'+items.map(([id,label])=>'<option value="'+e(id)+'" '+(filter[key]===id?'selected':'')+'>'+e(label)+'</option>').join('')+'</select></label>';
   const uniq=arr=>[...new Set(arr.filter(Boolean))].sort().map(x=>[x,x]);
-  return '<div class="stack"><a href="#/admin/torneos">← Torneos</a><h1>'+e(t.nombre)+'</h1><nav class="tabs">'+[['parejas','Parejas'],['divisiones','Divisiones'],['planificacion','Planificación'],['resultados','Resultados'],['clasificaciones','Clasificaciones']].map(([k,l])=>'<a href="'+base+k+'">'+l+'</a>').join('')+'</nav><h2>Gestión de resultados</h2>'+
+  return '<div class="stack"><a href="#/admin/torneos">← Torneos</a><h1>'+e(t.nombre)+'</h1><nav class="tabs">'+[['parejas','Parejas'],['divisiones','Divisiones'],['planificacion','Planificación'],['resultados','Resultados'],['clasificaciones','Clasificaciones'],['eliminatorias','Eliminatorias']].map(([k,l])=>'<a href="'+base+k+'">'+l+'</a>').join('')+'</nav><h2>Gestión de resultados</h2>'+
   '<div class="metrics">'+[['Total',s.total],['Finalizados',s.finalizados],['Pendientes',s.pendientes],['En juego',s.enJuego],['Aplazados',s.aplazados],['Cancelados',s.cancelados],['Disputado',s.porcentaje+'%']].map(([l,v])=>StatCard(l,v)).join('')+'</div>'+
   '<div class="filters result-filters">'+select('fecha','Fecha',uniq(t.partidos.map(m=>m.fecha)))+select('divisionId','División',t.divisiones.map(d=>[d.id,d.nombre]))+select('groupId','Grupo',t.divisiones.flatMap(d=>(d.grupos??[]).map(g=>[g.id,g.nombre])))+select('pistaId','Pista',t.pistas.map(p=>[p.id,p.nombre]))+select('estado','Estado',['pendiente','programado','enJuego','finalizado','aplazado','cancelado'].map(x=>[x,({pendiente:'Pendiente',programado:'Programado',enJuego:'En juego',finalizado:'Finalizado',aplazado:'Aplazado',cancelado:'Cancelado'})[x]]))+select('parejaId','Pareja',Object.entries(n))+'<label>Buscar integrante<input data-result-search value="'+e(filter.q??'')+'"></label></div>'+
   '<div id="result-days">'+rows(t,ms,n)+'</div><div id="result-editor">'+(selected?(scheduling?scheduleEditor(t,selected):editor(t,selected)):'')+'</div></div>';
@@ -33,7 +35,8 @@ export function resultsController({main,current,session,save,render,notify}){
    (m.estado==='programado'?btn('En juego','start',m.id):'')+
    (!m.resultado&&['programado','enJuego','aplazado'].includes(m.estado)?btn('Aplazar','postpone',m.id)+btn('Doble ausencia','double',m.id):'')+
    (!m.resultado&&['programado','aplazado','pendiente'].includes(m.estado)?btn('Reprogramar','schedule',m.id)+btn('Cancelar partido','cancel',m.id):'')+
-   (m.resultado?btn('Reabrir','reopen',m.id):'')+'</div></article>';
+   (m.resultado?btn('Reabrir','reopen',m.id):'')+
+   (m.resultado&&(dependentMatches(t,m.id).length||!m.cuadroId&&t.partidos.some(x=>x.divisionId===m.divisionId&&x.cuadroId))?btn('Reapertura controlada','reopenAffected',m.id):'')+'</div></article>';
   }).join('');
  }
  function editor(t,id){
@@ -90,12 +93,13 @@ export function resultsController({main,current,session,save,render,notify}){
    if(action==='postpone'){const reason=prompt('Motivo del aplazamiento (opcional)');if(reason===null||!confirm('¿Aplazar el partido?'))return;next=changeMatchState(t,id,'aplazado',reason);next={...next,avisos:[...next.avisos,{id:crypto.randomUUID(),partidoId:id,fecha:new Date().toISOString(),tipo:'aplazamiento',mensaje:'Partido aplazado. Consulta la nueva programación.'}]}}
    if(action==='double'){if(!confirm('¿Dejar la doble incomparecencia pendiente de resolución?'))return;next=flagDoubleAbsence(t,id)}
    if(action==='reopen'){if(!confirm('¿Retirar el resultado y reabrir el partido?'))return;next=reopenMatch(t,id)}
+   if(action==='reopenAffected'){if(!confirm('Se retirarán también los resultados dependientes del cuadro o división. ¿Confirmar reapertura controlada?'))return;next=reopenAffected(t,id,true)}
    if(action==='cancel'){if(!confirm('¿Cancelar el partido sin ganador?'))return;next=recordResult(t,id,{tipo:'cancelacion'})}
    if(next){b.disabled=true;await save(next);dirty=false;selected=null;render();notify('Cambio guardado')}
   }catch(err){notify(err.message,true)}finally{b.disabled=false}
  });
  main.addEventListener('submit',async ev=>{
-  const schedule=ev.target;if(schedule.matches('[data-result-schedule]')){ev.preventDefault();try{session.require(session.mode);await save(rescheduleMatch(current(),selected,Object.fromEntries(new FormData(schedule))));dirty=false;selected=null;scheduling=false;render();notify('Horario guardado')}catch(err){notify(err.message,true)}return}
+  const schedule=ev.target;if(schedule.matches('[data-result-schedule]')){ev.preventDefault();try{session.require(session.mode);const t=current(),fields=Object.fromEntries(new FormData(schedule)),m=t.partidos.find(x=>x.id===selected);await save(m.cuadroId?scheduleKnockout(t,selected,fields):rescheduleMatch(t,selected,fields));dirty=false;selected=null;scheduling=false;render();notify('Horario guardado')}catch(err){notify(err.message,true)}return}
   const f=ev.target;if(!f.matches('[data-result-form]'))return;ev.preventDefault();
   try{
    session.require(session.mode);const t=current(),input=inputFor(f,t),m=t.partidos.find(x=>x.id===selected),r=evaluateResult(m,input.usarConfiguracionActual?matchConfig(t,m):m.resultado?.configuracion??matchConfig(t,m),input);
