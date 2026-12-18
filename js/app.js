@@ -15,6 +15,9 @@ import {resultsController} from './results-controller.js';
 import {schedulingController} from './scheduling-controller.js';
 import {publicDivisions,publicGroups} from './services/firebase-storage.js';
 import {standingsScreen,installStandings} from './ui/standings.js';
+import {installKnockout} from './ui/knockout.js';
+import {reconcileBrackets} from './services/knockout.js';
+import {revalidateKnockoutSchedules} from './services/knockout-scheduling.js';
 const session=new Session(),main=document.querySelector('main'),dialog=document.querySelector('#dialog'),root=document.querySelector('#root'),status=document.querySelector('#status');
 const local=isLocal()&&new URLSearchParams(location.search).get('local')==='1';
 const button=(label,action)=>'<button data-action="'+action+'">'+e(label)+'</button>';
@@ -44,10 +47,11 @@ function render(){
  if(['admin','adminTorneos','adminDetalle'].includes(r.name)){
   if(!session.isRoot){main.innerHTML='<h1>Administración</h1>'+button('Iniciar sesión','login');return}
   if(r.name==='adminDetalle'&&r.tab==='resultados'){const t=find(r.id);main.innerHTML=t?resultsCtl.screen(t):ErrorState('Torneo no encontrado');return}
-  if(r.name==='adminDetalle'&&r.tab==='clasificaciones'){const t=find(r.id);main.innerHTML=t?'<a href="#/admin/torneos">Torneos</a><h1>'+e(t.nombre)+'</h1><nav class="tabs"><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/resultados">Resultados</a><a aria-current="page">Clasificaciones</a></nav>'+standingsScreen(t,{admin:true}):ErrorState('Torneo no encontrado');return}
+  if(r.name==='adminDetalle'&&r.tab==='eliminatorias'){const t=find(r.id);main.innerHTML=t?knockoutCtl.screen(t):ErrorState('Torneo no encontrado');return}
+  if(r.name==='adminDetalle'&&r.tab==='clasificaciones'){const t=find(r.id);main.innerHTML=t?'<a href="#/admin/torneos">Torneos</a><h1>'+e(t.nombre)+'</h1><nav class="tabs"><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/resultados">Resultados</a><a aria-current="page">Clasificaciones</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/eliminatorias">Eliminatorias</a></nav>'+standingsScreen(t,{admin:true}):ErrorState('Torneo no encontrado');return}
   if(r.name==='adminDetalle'&&r.tab==='planificacion'){const t=find(r.id);main.innerHTML=t?schedulingCtl.screen(t):ErrorState('Torneo no encontrado');return}
   if(r.name==='adminTorneos'){main.innerHTML=adminList(data.torneos)+(cursor?button('Cargar más','more'):'');return}
-  if(r.name==='adminDetalle'){const t=find(r.id);main.innerHTML=t?(isAvailabilityTab(r.tab)?availabilityRender(t,r.tab):r.tab==='divisiones'?'<div class="stack"><a href="#/admin/torneos">← Torneos</a><h1>'+e(t.nombre)+'</h1><nav class="tabs"><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/parejas">Parejas</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/divisiones">Divisiones</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/configuracion">Configuración</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/disponibilidades">Disponibilidades</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/pistas">Pistas</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/horarios">Horarios</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/planificacion">Planificación</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/resultados">Resultados</a></nav>'+divisionCtl.screen(t)+'</div>':adminDetail(t,r.tab)):ErrorState('Torneo no encontrado');return}
+  if(r.name==='adminDetalle'){const t=find(r.id);main.innerHTML=t?(isAvailabilityTab(r.tab)?availabilityRender(t,r.tab):r.tab==='divisiones'?'<div class="stack"><a href="#/admin/torneos">← Torneos</a><h1>'+e(t.nombre)+'</h1><nav class="tabs"><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/parejas">Parejas</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/divisiones">Divisiones</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/configuracion">Configuración</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/disponibilidades">Disponibilidades</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/pistas">Pistas</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/horarios">Horarios</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/planificacion">Planificación</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/resultados">Resultados</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/eliminatorias">Eliminatorias</a></nav>'+divisionCtl.screen(t)+'</div>':adminDetail(t,r.tab)):ErrorState('Torneo no encontrado');return}
   main.innerHTML='<div class="stack"><h1>Administración</h1><p class="notice">'+(local?'Sesión local de desarrollo':'Sesión de Firebase')+'</p><div class="actions"><a class="button" href="#/admin/torneos">Gestionar torneos</a>'+button('Cerrar sesión','logout')+'</div></div>';return
  }
  if(r.name==='inicio')main.innerHTML=home(ts)+recentResults(ts);
@@ -59,7 +63,7 @@ function render(){
 }
 async function save(t){
  session.require(session.mode);
-  t=prepareTournament({...upgradeTournament(t),updatedAt:new Date().toISOString(),auditoria:[...(t.auditoria??[]),{id:id(),fecha:new Date().toISOString(),accion:find(t.id)?'actualizar':'crear',actor:'administracion'}]});
+  t=prepareTournament({...revalidateKnockoutSchedules(reconcileBrackets(upgradeTournament(t))),updatedAt:new Date().toISOString(),auditoria:[...(t.auditoria??[]),{id:id(),fecha:new Date().toISOString(),accion:find(t.id)?'actualizar':'crear',actor:'administracion'}]});
  validateManagedTournament(t);
  const old=find(t.id),next={...data,torneos:old?data.torneos.map(x=>x.id===t.id?t:x):[...data.torneos,t]};
  const result=await store.write('torneos',next,revision);revision=result.revision;data=next;
@@ -71,6 +75,7 @@ function login(){
 }
 function currentAdmin(){return find(route(location.hash).id)}
 installStandings({find,findPublic:id=>visible().find(t=>t.id===id),save,render,notify});
+const knockoutCtl=installKnockout({find,save,render,notify,session});
 root.addEventListener('click',()=>{if(session.isRoot)navigate('admin');else login()});
 document.addEventListener('input',ev=>{
  if(ev.target.id==='pending-search'){divisionCtl.filter(ev.target.value);return}

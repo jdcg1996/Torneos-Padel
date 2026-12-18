@@ -1,5 +1,11 @@
 # Cambios
 
+## V0.6.0 - Eliminatorias y fases finales
+
+- Cuadros flexibles con clasificación, pases directos, tercer puesto y consolación.
+- Avance automático, protección de correcciones y programación con restricciones.
+- Proyección pública con consentimiento, interfaz adaptable y pruebas de regresión.
+
 ## V0.5.1 - Clasificaciones y desempates
 
 - Motor deportivo reproducible y comparación entre grupos.

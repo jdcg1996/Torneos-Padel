@@ -1,6 +1,7 @@
 import {chronological,courts,standingsView,bracketView} from './sports.js';
 import {publicDivisionView} from './divisions.js';
 import {standingsScreen} from './standings.js';
+import {publicKnockout} from './knockout.js';
 const demo=typeof location!=='undefined'&&['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).get('local')==='1'
  ? await import('./demo.js') : {};
 const {demoNames,demoMatches,demoContext,demoStandings,demoRounds,demoNotice}=demo;
@@ -25,7 +26,7 @@ if(tab==='resumen')content='<section><h2>Información general</h2><div class="me
 else if(tab==='divisiones')content='<h2>Divisiones</h2>'+divisions(t);
 else if(tab==='calendario'||tab==='resultados'){const ms=t.partidos.filter(p=>tab==='calendario'||p.estado==='finalizado');content='<div class="section-head"><h2>'+(tab==='calendario'?'Calendario':'Resultados')+'</h2>'+(tab==='calendario'?'<div class="filters"><button data-view="cronologica" aria-pressed="true">Cronológica</button><button data-view="pistas" aria-pressed="false">Pistas</button></div>':'')+'</div><div id="match-list" class="stack">'+chronological(ms,t,names)+'</div>'+(tab==='calendario'?'<div id="court-view" class="stack" hidden>'+courts(ms,t,names)+'</div>':'')}
 else if(tab==='clasificaciones')content=standingsScreen(t);
-else content='<h2>Eliminatorias</h2>'+EmptyState('Sin cuadro generado','Los cuadros y pases directos estarán disponibles cuando se incorpore el motor de eliminatorias.');
+else content=publicKnockout(t);
 if(tab==='resumen'){
  const c=t.configuracion??{};
  content='<section><h2>Datos del torneo</h2><p>'+e(t.descripcion??'')+'</p><p>'+e(formats[c.competicion]??'')+' · '+e(c.formato==='unSet'?'Un set':'Mejor de tres')+' · '+e(c.maxPartidosDiarios??'')+' partidos diarios por pareja</p></section>'+

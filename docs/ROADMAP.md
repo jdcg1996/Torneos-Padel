@@ -29,3 +29,7 @@ Candidata para auditoría local en feature/availability-and-courts. Incluye gest
 # V0.5.1
 
 Clasificaciones, desempates y comparación entre grupos. La siguiente fase utilizará el contrato de candidatos para construir eliminatorias.
+
+## V0.6.0
+
+Motor de cuadros y contratos de finalización preparados para el Agente 10. Pendiente verificar reglas y despliegue en el entorno remoto.

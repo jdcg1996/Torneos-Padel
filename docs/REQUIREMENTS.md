@@ -29,3 +29,7 @@ Días, horarios generales y especiales, disponibilidades de inscripción, pistas
 # Clasificaciones deportivas V0.5.1
 
 Las clasificaciones derivan de resultados confirmados. Los empates sin resolver comparten posición. Las comparaciones entre grupos requieren igualdad de tamaño y reglas compatibles. La información pública respeta el consentimiento.
+
+## V0.6.0
+
+Los cuadros admiten clasificación directa y comparada, generación automática, aleatoria y manual, pases directos, consolación, tercer puesto y avance por resultado oficial. Las correcciones protegen encuentros posteriores iniciados.

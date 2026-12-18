@@ -5,6 +5,7 @@ import {validatePair} from './pairs.js';
 import {validateDivisions} from './divisions.js';
 import {validatePublishedCalendar} from './match-scheduling.js';
 import {validateResults} from './match-results.js';
+import {validateDependencies,tournamentCompletion} from './knockout.js';
 export const formats={liga:'Liga',gruposEliminatorias:'Grupos y eliminatorias',eliminatoria:'Eliminatoria directa',gruposConsolacion:'Grupos y consolación'};
 export const statuses={borrador:'Borrador',inscripciones:'Inscripciones',programado:'Programado',activo:'En curso',finalizado:'Finalizado',cancelado:'Cancelado'};
 export const defaults=()=>({formato:'mejorDeTres',tercerSet:'superTieBreak',puntosSuperTieBreak:10,diferenciaSuperTieBreak:2,duracionMinutos:60,maxPartidosDiarios:2, diasHabilitados:[0,1,2,3,4,5,6],fechasExcluidas:[],horaInicio:'09:00',horaFin:'22:00',zonaHoraria:'Europe/Madrid',competicion:'liga'});
@@ -47,7 +48,7 @@ export function transition(t,status,visibility=t.visibilidad??'privado'){
  const current=t.estadoGestion??(t.estado==='proximo'?'programado':t.estado);
  if(current!==status&&!({borrador:['inscripciones','cancelado'],inscripciones:['programado','cancelado'],programado:['activo','cancelado'],activo:['finalizado','cancelado'],finalizado:[],cancelado:[]}[current]??[]).includes(status))throw Error('Transición de estado no permitida');
  if(status==='programado'&&(!t.divisiones.length||!t.partidos.length))throw Error('Faltan divisiones y calendario');
- if(status==='activo'&&!t.partidos.length||status==='finalizado'&&(!t.partidos.length||t.partidos.some(p=>p.estado!=='finalizado')))throw Error('Faltan requisitos deportivos');
+ if(status==='activo'&&!t.partidos.length||status==='finalizado'&&(!t.partidos.length||!tournamentCompletion(t).preparado))throw Error('Faltan requisitos deportivos');
  if(status==='borrador'&&visibility==='publicado')throw Error('Un borrador debe ser privado');
  // Valores compatibles con las reglas de Firestore existentes.
  const estado=status==='borrador'?'borrador':status==='activo'?'activo':status==='finalizado'?'finalizado':'proximo';
@@ -66,6 +67,7 @@ export function validateManagedTournament(t){
  validateSchedule(t);
  validatePublishedCalendar(t);
  validateResults(t);
+ for(const b of t.eliminatorias??[])validateDependencies(b,t.partidos.filter(m=>m.cuadroId===b.id));
  if(!Object.hasOwn(statuses,t.estadoGestion)||!['privado','publicado'].includes(t.visibilidad)||t.estadoGestion==='borrador'&&t.visibilidad==='publicado')throw Error('Estado o visibilidad inválidos');
  const ids=new Set();
  for(const p of t.inscripciones){
