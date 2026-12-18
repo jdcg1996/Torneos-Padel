@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {fixture} from './fixtures/scheduling.js';
 import {generatePlan,publishPlan,withdrawPlan,validatePlan} from '../js/services/match-scheduling.js';
+import {rescheduleMatch} from '../js/services/match-results.js';
 import {setAvailability,addBlocks,setSpecialHours,saveCourt} from '../js/services/availability.js';
 import {validateManagedTournament} from '../js/services/tournament-management.js';
 import {prepareTournament,publicProjection,FirebaseStore} from '../js/services/firebase-storage.js';
@@ -12,6 +13,24 @@ function published(){
  t.inscripciones.forEach(p=>p.publicarNombre=true);
  return prepareTournament(publishPlan(t,generatePlan(t)));
 }
+test('AUD-070-001 impide republicar horarios antiguos y conserva la reprogramación al retirar',()=>{
+ const t=published(),original=t.partidos[0],stale=structuredClone(t.planificacion.partidos);
+ const candidates=[];
+ for(const fecha of ['2026-12-21','2026-12-22'])for(const hora of ['16:00','17:00','18:00','19:00'])for(const pista of t.pistas){
+  if(fecha!==original.fecha||hora!==original.hora||pista.id!==original.pistaId)candidates.push({fecha,hora,pistaId:pista.id});
+ }
+ let moved;
+ for(const fields of candidates){try{moved=rescheduleMatch(t,original.id,fields);break}catch{}}
+ assert.ok(moved,'Debe existir un horario alternativo válido');
+ const live=moved.partidos.find(m=>m.id===original.id);
+ assert.notDeepEqual([live.fecha,live.hora,live.pistaId],[original.fecha,original.hora,original.pistaId]);
+ assert.throws(()=>publishPlan(moved,stale),/ya está publicado/);
+ assert.deepEqual(moved.partidos.find(m=>m.id===original.id),live);
+ const withdrawn=withdrawPlan(moved),restored=withdrawn.planificacion.partidos.find(m=>m.id===original.id);
+ assert.deepEqual([restored.fecha,restored.hora,restored.pistaId],[live.fecha,live.hora,live.pistaId]);
+ const republished=publishPlan(withdrawn,withdrawn.planificacion.partidos),actual=republished.partidos.find(m=>m.id===original.id);
+ assert.deepEqual([actual.fecha,actual.hora,actual.pistaId],[live.fecha,live.hora,live.pistaId]);
+});
 test('AUD-050-001 impide guardar cambios de disponibilidad, pista y horario incompatibles',async()=>{
  const t=published(),p=t.partidos[0],pair=p.parejaIds[0],court=p.pistaId;
  const variants=[

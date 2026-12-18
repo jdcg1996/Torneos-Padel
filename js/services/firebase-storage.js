@@ -2,6 +2,7 @@ import {firebase} from '../firebase.js';
 import {validateDocument} from '../validators.js';
 import {isPublished,validateManagedTournament} from './tournament-management.js';
 import {publicCalendar} from './match-scheduling.js';
+import {publicStandings} from './standings.js';
 const publicSettings=['competicion','formato','tercerSet','puntosSuperTieBreak','diferenciaSuperTieBreak','duracionMinutos','maxPartidosDiarios'];
 export function approvedPairs(t){
  return Object.fromEntries((t.inscripciones??[]).filter(p=>p.publicarNombre===true)
@@ -21,7 +22,7 @@ export function publicGroups(t){
 export function prepareTournament(t){
  const indices=Object.fromEntries((t.inscripciones??[]).flatMap((p,i)=>p.publicarNombre===true?[[p.id,i]]:[]));
  const divisiones=Object.fromEntries((t.divisiones??[]).flatMap((d,i)=>d.torneoId===t.id?[[d.id,{indice:i,parejasCount:t.inscripciones.filter(p=>p.divisionId===d.id).length,grupos:Object.fromEntries((d.grupos??[]).map((g,j)=>[g.id,j])),cuentas:Object.fromEntries((d.grupos??[]).map(g=>[g.id,t.inscripciones.filter(p=>p.divisionId===d.id&&p.groupId===g.id).length]))}]]:[]));
- return {...t,calendarioPublico:publicCalendar(t),publicacion:{parejas:approvedPairs(t),indices,divisiones}};
+ return {...t,calendarioPublico:publicCalendar(t),clasificacionesPublicas:publicStandings(t),publicacion:{parejas:approvedPairs(t),indices,divisiones}};
 }
 export function publicProjection(t){
  const {id,nombre,inicio,fin,estado}=t;
@@ -29,7 +30,8 @@ export function publicProjection(t){
  const configuracion=Object.fromEntries(publicSettings.filter(k=>t.configuracion?.[k]!==undefined).map(k=>[k,t.configuracion[k]]));
  return {id,nombre,descripcion:t.descripcion??'',inicio,fin,estado,estadoGestion:t.estadoGestion??estado,
   visibilidad:'publicado',demostracion:false,configuracion,parejaIdsPublicas:Object.keys(approvedPairs(t)).sort(),
-  divisionIdsPublicas:Object.keys(publicDivisions(t)).sort(),...(t.calendarioPublico?{calendario:publicCalendar(t)}:{})};
+  divisionIdsPublicas:Object.keys(publicDivisions(t)).sort(),...(t.calendarioPublico?{calendario:publicCalendar(t)}:{}),
+  ...(t.clasificacionesPublicas?{clasificaciones:t.clasificacionesPublicas}:{})};
 }
 export function publicView(t,pairs=[],divisions=[]){
  return {...t,divisiones:divisions,pistas:[],inscripciones:pairs,disponibilidades:[],partidos:t.calendario??[],eliminatorias:[],avisos:[],auditoria:[]};

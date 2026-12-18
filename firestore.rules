@@ -41,7 +41,8 @@ service cloud.firestore {
    let v = p.torneo;
    let c = t.configuracion;
    return p.keys().hasOnly(['revision','torneo']) && p.revision == d.revision
-    && v.keys().hasOnly(['id','nombre','descripcion','inicio','fin','estado','estadoGestion','visibilidad','demostracion','configuracion','parejaIdsPublicas','divisionIdsPublicas','calendario'])
+    && v.keys().hasOnly(['id','nombre','descripcion','inicio','fin','estado','estadoGestion','visibilidad','demostracion','configuracion','parejaIdsPublicas','divisionIdsPublicas','calendario','clasificaciones'])
+    && v.get('clasificaciones',[]) == t.get('clasificacionesPublicas',[])
     && v.get('calendario',[]) == t.get('calendarioPublico',[])
     && v.id == t.id && v.nombre == t.nombre && v.descripcion == t.descripcion
     && v.inicio == t.inicio && v.fin == t.fin && v.estado == t.estado && v.estadoGestion == t.estadoGestion

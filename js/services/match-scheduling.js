@@ -114,6 +114,9 @@ export function validatePlan(t,plan){
  return plan;
 }
 export function publishPlan(t,plan){
+ // Un calendario publicado es la fuente de los horarios vigentes. Una vista
+ // previa anterior puede contener horarios que ya se han reprogramado.
+ if(t.partidos.some(m=>m.planificacionId))throw Error('El calendario ya está publicado. Retíralo explícitamente para revisar la planificación.');
  validatePlan(t,plan);
  if(plan.some(m=>!m.fecha))throw Error('Resuelve los partidos sin horario antes de publicar');
  if(t.partidos.some(m=>m.estado&&m.estado!=='programado'||!m.planificacionId||m.resultado||m.sets?.length))throw Error('Hay partidos existentes que no se pueden reemplazar');
@@ -139,8 +142,14 @@ export function validatePublishedCalendar(t){
 export function withdrawPlan(t){
  const published=t.partidos.filter(m=>m.planificacionId);
  if(published.some(m=>m.estado!=='programado'||m.resultado||m.sets?.length))throw Error('No se puede retirar un calendario con resultados o partidos iniciados');
+ // Recuperar los horarios vigentes, incluidas las reprogramaciones, al
+ // retirar el calendario. La vista previa guardada puede estar desactualizada.
+ const partidos=published.map(m=>{
+  const {id,divisionId,groupId,parejaIds,duracionMinutos,fase,fecha,hora,pistaId}=m;
+  return {id,divisionId,groupId,parejaIds,duracionMinutos,fase,fecha,hora,pistaId,manual:m.manual??false};
+ });
  return {...t,...(t.estadoGestion==='programado'?{estadoGestion:'inscripciones',estado:'proximo'}:{}),
-  partidos:t.partidos.filter(m=>!m.planificacionId),planificacion:{partidos:structuredClone(t.planificacion?.partidos??published),publicada:false}};
+  partidos:t.partidos.filter(m=>!m.planificacionId),planificacion:{partidos:structuredClone(partidos),publicada:false}};
 }
 // Solo información deportiva necesaria para el calendario público.
 export function publicCalendar(t){
