@@ -1,5 +1,7 @@
 import {chronological,courts,standingsView,bracketView} from './sports.js';
-import {demoNames,demoMatches,demoContext,demoStandings,demoRounds,demoNotice} from './demo.js';
+const demo=typeof location!=='undefined'&&['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).get('local')==='1'
+ ? await import('./demo.js') : {};
+const {demoNames,demoMatches,demoContext,demoStandings,demoRounds,demoNotice}=demo;
 import {escapeHtml as e,formatDate} from '../utils.js';
 import {icon} from './icons.js';
 import {formats} from '../services/tournament-management.js';
