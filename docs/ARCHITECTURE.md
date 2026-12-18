@@ -30,3 +30,7 @@ time-intervals.js contiene utilidades puras. availability.js contiene operacione
 # Motor de clasificaciones
 
 El servicio puro de clasificaciones consume inscripciones y resultados. La persistencia existente regenera la proyección pública en la transacción del torneo. El contrato de candidatos queda disponible para el motor de eliminatorias.
+
+## V0.6.0
+
+El motor de eliminatorias y sus validaciones temporales son módulos independientes de la interfaz. La aplicación reconcilia las dependencias antes de guardar en la transacción existente. La proyección pública se actualiza junto con el torneo.

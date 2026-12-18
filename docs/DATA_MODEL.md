@@ -65,3 +65,7 @@ La proyección del calendario incorpora el resultado deportivo y el índice del 
 # Clasificaciones V0.5.1
 
 `resolucionesEmpate` almacena decisiones administrativas con ámbito, orden y firma deportiva. `canceladosAceptados` vincula cada autorización de cierre a la revisión del resultado cancelado. `clasificacionesPublicas` es una proyección regenerable que omite motivos y sustituye identificadores privados por referencias anónimas. Los resultados oficiales conservan la autoridad sobre las estadísticas.
+
+## V0.6.0
+
+`eliminatorias` contiene cuadros con rondas, participantes, pases y referencias de partidos. Los partidos del cuadro conservan `cuadroId`, `rondaId`, `origenes` y `parejaIds`. Las plazas pendientes usan valores nulos. `cuadrosPublicos` contiene una proyección deportiva limitada por consentimiento.
