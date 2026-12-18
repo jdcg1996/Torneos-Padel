@@ -8,3 +8,10 @@
 - Demostración con dos divisiones, cuatro grupos y doce parejas.
 - Manifest y service worker iniciales.
 - Pruebas automatizadas y documentación técnica.
+
+## 0.2.0
+
+- Identidad deportiva, navegación contextual y móvil.
+- Tarjetas y componentes deportivos reutilizables con ejemplos visuales separados.
+- Pruebas de presentación y documentación del sistema de diseño.
+

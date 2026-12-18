@@ -1,4 +1,4 @@
-# Torneos Salas Pádel · V0.1.0
+# Torneos Salas Pádel · V0.2.0
 
 Aplicación estática en HTML, CSS y módulos JavaScript. Consulta torneos y permite crear y editar sus datos básicos como root.
 
@@ -40,3 +40,8 @@ El torneo de demostración es ficticio. Los grupos y parejas ilustran el modelo.
 
 Consulta `docs/` y AGENTS.md para continuar el desarrollo.
 # Torneos-Padel
+
+## Interfaz V0.2.0
+
+La portada, los filtros, el detalle contextual y la administración comparten un sistema visual adaptable. En el torneo de demostración se pueden explorar ejemplos ficticios de calendario, resultados, clasificación y eliminatorias. Los motores deportivos siguen pendientes. Consulta docs/DESIGN_SYSTEM.md, docs/COMPONENTS.md y docs/INFORME_V0.2.0.md.
+

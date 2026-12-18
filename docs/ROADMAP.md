@@ -11,3 +11,8 @@
 | 0.7 | Aplazamientos, avisos y revisión de seguridad y publicación. |
 
 Antes de producción con datos reales, definir la separación de datos privados, revisar permisos y probar la publicación en un repositorio autorizado.
+
+## Estado V0.2
+
+Diseño adaptable y catálogo visual disponibles. La siguiente versión puede incorporar servicios de jugadores, parejas e inscripciones y conectarlos a los componentes existentes.
+

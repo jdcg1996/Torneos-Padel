@@ -35,3 +35,8 @@ Añadir servicios o motores con entradas y salidas explícitas. Registrar rutas 
 ## Decisiones pendientes
 
 Separación de datos privados y públicos, despliegue verificable, autenticación sin token manual y almacenamiento por torneo cuando crezca el volumen. Consultar SECURITY.md antes de publicar datos reales.
+
+## Presentación V0.2
+
+Usar las funciones de js/ui/components.js y js/ui/sports.js para nuevas pantallas. Los ejemplos visuales de demo.js quedan aislados de la persistencia. Consultar docs/DESIGN_SYSTEM.md y docs/COMPONENTS.md antes de ampliar la interfaz.
+

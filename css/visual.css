@@ -1,0 +1,14 @@
+[hidden]{display:none!important}
+.tournament-image{width:100%;height:160px;object-fit:cover;border-radius:10px}
+.court-table caption{text-align:left;color:var(--muted);padding:10px 0}
+.court-table td{white-space:normal;vertical-align:top;min-width:190px}
+.court-table .card{padding:10px;border-radius:10px}
+.featured .card{background:linear-gradient(105deg,var(--card) 45%,#203b32);border-color:#355244}
+.featured .card h3{font-size:clamp(1.25rem,2vw,1.8rem)}
+.stack>section>h2{margin-bottom:14px}
+summary{cursor:pointer;color:var(--lime);font-weight:650;min-height:44px;padding:8px 0}
+.expanded-standings .optional{display:table-cell!important}
+.nav-more{display:none;position:relative}
+.nav-more>summary{list-style:none;padding:10px;border:1px solid var(--line);border-radius:10px;color:var(--text)}
+.nav-more .more-links{position:absolute;right:0;top:48px;min-width:175px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;z-index:6}
+@media(max-width:1000px){.nav-more{display:block}.header-inner{gap:8px}.root-button{margin-left:auto}}

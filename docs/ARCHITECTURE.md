@@ -15,3 +15,8 @@ Una aplicación estática con módulos ES. index.html carga CSS y js/app.js. El 
 La edición modifica el estado en memoria. Preparar guardado crea una copia. Publicar escribe data/torneos.json con el SHA leído. Si otro usuario lo modificó, GitHub rechaza la revisión antigua. Recargar y reconciliar los cambios manualmente. El despliegue de Pages es independiente del commit.
 
 El esquema inicial guarda los torneos en un documento para publicar una modificación de forma atómica. data/torneos queda reservado para una futura partición con estrategia de migración.
+
+## Presentación V0.2
+
+js/ui/components.js contiene funciones puras que producen HTML escapado. js/ui/pages.js compone pantallas y js/ui/sports.js organiza datos de presentación. js/ui/demo.js contiene ejemplos aislados. app.js mantiene eventos, sesión y persistencia. Las rutas de detalle incluyen el identificador de torneo y el apartado.
+
