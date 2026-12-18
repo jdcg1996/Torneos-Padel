@@ -27,3 +27,6 @@ js/services/divisions.js contiene las operaciones puras y validaciones. js/divis
 ## Módulos temporales V0.4.0
 
 time-intervals.js contiene utilidades puras. availability.js contiene operaciones inmutables de gestión temporal y cálculos; schedule-validation.js valida los nuevos registros en la escritura. availability-controller.js coordina un borrador privado y usa save del coordinador principal. ui/availability.js y css/availability.css presentan las vistas; no realizan operaciones Firestore. Se mantiene una escritura transaccional por torneo, sin consultas adicionales por pareja o fecha.
+# Motor de clasificaciones
+
+El servicio puro de clasificaciones consume inscripciones y resultados. La persistencia existente regenera la proyección pública en la transacción del torneo. El contrato de candidatos queda disponible para el motor de eliminatorias.

@@ -1,5 +1,6 @@
 import {chronological,courts,standingsView,bracketView} from './sports.js';
 import {publicDivisionView} from './divisions.js';
+import {standingsScreen} from './standings.js';
 const demo=typeof location!=='undefined'&&['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&new URLSearchParams(location.search).get('local')==='1'
  ? await import('./demo.js') : {};
 const {demoNames,demoMatches,demoContext,demoStandings,demoRounds,demoNotice}=demo;
@@ -23,7 +24,7 @@ export function detail(t,tab,names={}){const base='#/torneos/'+encodeURIComponen
 if(tab==='resumen')content='<section><h2>Información general</h2><div class="metrics">'+[['Divisiones',t.divisiones.length],['Parejas',t.inscripciones.length],['Pistas',t.pistas.length],['Partidos',t.partidos.length]].map(([l,n])=>StatCard(l,n)).join('')+'</div></section><section><div class="section-head"><h2>Divisiones</h2><a href="'+base+'divisiones">Ver divisiones</a></div>'+divisions(t)+'</section>';
 else if(tab==='divisiones')content='<h2>Divisiones</h2>'+divisions(t);
 else if(tab==='calendario'||tab==='resultados'){const ms=t.partidos.filter(p=>tab==='calendario'||p.estado==='finalizado');content='<div class="section-head"><h2>'+(tab==='calendario'?'Calendario':'Resultados')+'</h2>'+(tab==='calendario'?'<div class="filters"><button data-view="cronologica" aria-pressed="true">Cronológica</button><button data-view="pistas" aria-pressed="false">Pistas</button></div>':'')+'</div><div id="match-list" class="stack">'+chronological(ms,t,names)+'</div>'+(tab==='calendario'?'<div id="court-view" class="stack" hidden>'+courts(ms,t,names)+'</div>':'')}
-else if(tab==='clasificaciones')content='<h2>Clasificaciones</h2>'+EmptyState('Sin clasificación calculada','La clasificación se derivará de los resultados cuando se incorpore el motor deportivo.');
+else if(tab==='clasificaciones')content=standingsScreen(t);
 else content='<h2>Eliminatorias</h2>'+EmptyState('Sin cuadro generado','Los cuadros y pases directos estarán disponibles cuando se incorpore el motor de eliminatorias.');
 if(tab==='resumen'){
  const c=t.configuracion??{};

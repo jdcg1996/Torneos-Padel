@@ -26,3 +26,6 @@ Gestión de divisiones y grupos preparada localmente. La siguiente fase incorpor
 ## V0.4.0 — Agente 05
 
 Candidata para auditoría local en feature/availability-and-courts. Incluye gestión de disponibilidad, pistas y capacidad temporal. Siguiente fase: Agente 06, motor de generación de calendarios con el contrato SCHEDULER_CONTRACT.md. Publicación de V0.4.0 pendiente de auditoría independiente y verificación real de reglas/persistencia.
+# V0.5.1
+
+Clasificaciones, desempates y comparación entre grupos. La siguiente fase utilizará el contrato de candidatos para construir eliminatorias.

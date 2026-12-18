@@ -14,6 +14,7 @@ import {divisionController} from './division-controller.js';
 import {resultsController} from './results-controller.js';
 import {schedulingController} from './scheduling-controller.js';
 import {publicDivisions,publicGroups} from './services/firebase-storage.js';
+import {standingsScreen,installStandings} from './ui/standings.js';
 const session=new Session(),main=document.querySelector('main'),dialog=document.querySelector('#dialog'),root=document.querySelector('#root'),status=document.querySelector('#status');
 const local=isLocal()&&new URLSearchParams(location.search).get('local')==='1';
 const button=(label,action)=>'<button data-action="'+action+'">'+e(label)+'</button>';
@@ -21,13 +22,17 @@ let store,data={torneos:[]},revision,cursor=null,selected=null,filter='todos',co
 function notify(s,error=false){clearTimeout(noticeTimer);status.textContent=s;status.className=error?'error':'';noticeTimer=setTimeout(()=>{status.textContent=''},5000)}
 function modal(html){dialog.innerHTML=html;const title=dialog.querySelector('h2');if(title){title.id='dialog-title';dialog.setAttribute('aria-labelledby','dialog-title')}dialog.showModal()}
 function close(){dialog.close();dialog.innerHTML='';confirmation=null}
-function choose(){const q=new URLSearchParams(location.search),demo=q.get('scheduling')==='1'?'scheduling':q.get('availability')==='1'?'availability':q.get('divisions')==='1'?'divisions':'';store=local?new LocalStore(localStorage,(url,options)=>fetch(url==='./data/torneos.json'?(demo?'./tests/fixtures/'+demo+'-demo.json':'./tests/fixtures/torneos-demo.json'):url,options),session):new FirebaseStore(session);if(local&&demo)store.prefix='salas:'+demo+'-demo:'}
+function choose(){const q=new URLSearchParams(location.search),demo=q.get('standings')==='initial'?'standings-initial':q.get('standings')==='1'?'standings':q.get('scheduling')==='1'?'scheduling':q.get('availability')==='1'?'availability':q.get('divisions')==='1'?'divisions':'';store=local?new LocalStore(localStorage,(url,options)=>fetch(url==='./data/torneos.json'?(demo?'./tests/fixtures/'+demo+'-demo.json':'./tests/fixtures/torneos-demo.json'):url,options),session):new FirebaseStore(session);if(local&&demo)store.prefix='salas:'+demo+'-demo:'}
 async function load(){const result=await store.read('torneos');data=result.doc;revision=result.revision;cursor=result.next??null}
 async function more(){const page=await store.read('torneos',cursor);data.torneos.push(...page.doc.torneos);Object.assign(revision.revisions,page.revision.revisions);Object.assign(revision.original,page.revision.original);cursor=page.next;render()}
 const find=id=>data.torneos.find(t=>t.id===id);
+const preparedPublic=new WeakMap();
 function visible(){return data.torneos.filter(t=>isPublished(t)&&!t.demostracion).map(t=>{
  if(!session.isRoot&&!local)return t;
- const p=publicProjection(t);return p?publicView(p,Object.values(approvedPairs(t)),Object.values(publicDivisions(t)).map(d=>({...d,grupos:d.grupoIds.map(id=>publicGroups(t)[d.id+'/'+id]).filter(Boolean)}))):null;
+ if(preparedPublic.has(t))return preparedPublic.get(t);
+ const prepared=prepareTournament(t),p=publicProjection(prepared);
+ const view=p?publicView(p,Object.values(approvedPairs(t)),Object.values(publicDivisions(t)).map(d=>({...d,grupos:d.grupoIds.map(id=>publicGroups(t)[d.id+'/'+id]).filter(Boolean)}))):null;
+ preparedPublic.set(t,view);return view;
 }).filter(Boolean)}
 function render(){
  const r=route(location.hash),ts=visible();if(r.name==='detalle')selected=r.id;
@@ -39,6 +44,7 @@ function render(){
  if(['admin','adminTorneos','adminDetalle'].includes(r.name)){
   if(!session.isRoot){main.innerHTML='<h1>Administración</h1>'+button('Iniciar sesión','login');return}
   if(r.name==='adminDetalle'&&r.tab==='resultados'){const t=find(r.id);main.innerHTML=t?resultsCtl.screen(t):ErrorState('Torneo no encontrado');return}
+  if(r.name==='adminDetalle'&&r.tab==='clasificaciones'){const t=find(r.id);main.innerHTML=t?'<a href="#/admin/torneos">Torneos</a><h1>'+e(t.nombre)+'</h1><nav class="tabs"><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/resultados">Resultados</a><a aria-current="page">Clasificaciones</a></nav>'+standingsScreen(t,{admin:true}):ErrorState('Torneo no encontrado');return}
   if(r.name==='adminDetalle'&&r.tab==='planificacion'){const t=find(r.id);main.innerHTML=t?schedulingCtl.screen(t):ErrorState('Torneo no encontrado');return}
   if(r.name==='adminTorneos'){main.innerHTML=adminList(data.torneos)+(cursor?button('Cargar más','more'):'');return}
   if(r.name==='adminDetalle'){const t=find(r.id);main.innerHTML=t?(isAvailabilityTab(r.tab)?availabilityRender(t,r.tab):r.tab==='divisiones'?'<div class="stack"><a href="#/admin/torneos">← Torneos</a><h1>'+e(t.nombre)+'</h1><nav class="tabs"><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/parejas">Parejas</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/divisiones">Divisiones</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/configuracion">Configuración</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/disponibilidades">Disponibilidades</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/pistas">Pistas</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/horarios">Horarios</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/planificacion">Planificación</a><a href="#/admin/torneos/'+encodeURIComponent(t.id)+'/resultados">Resultados</a></nav>'+divisionCtl.screen(t)+'</div>':adminDetail(t,r.tab)):ErrorState('Torneo no encontrado');return}
@@ -64,6 +70,7 @@ function login(){
  modal('<h2>Iniciar sesión</h2><form id="login-form" class="admin-form"><label>Usuario<input name="username" required autocomplete="username"></label><label>Contraseña<input name="password" type="password" required autocomplete="current-password"></label><p id="modal-error" class="error-text" role="alert"></p><div class="actions"><button>Iniciar sesión</button><button type="button" data-action="close">Cancelar</button></div></form>');
 }
 function currentAdmin(){return find(route(location.hash).id)}
+installStandings({find,findPublic:id=>visible().find(t=>t.id===id),save,render,notify});
 root.addEventListener('click',()=>{if(session.isRoot)navigate('admin');else login()});
 document.addEventListener('input',ev=>{
  if(ev.target.id==='pending-search'){divisionCtl.filter(ev.target.value);return}

@@ -26,3 +26,6 @@ Divisiones libres, orden manual, asignación y traslado de inscripciones, grupos
 ## V0.4.0
 
 Días, horarios generales y especiales, disponibilidades de inscripción, pistas, excepciones, bloqueos, gestión masiva, matriz adaptable y capacidad orientativa. Sin generación deportiva definitiva. Ver contrato en SCHEDULER_CONTRACT.md. La validación Firebase real y la revisión responsive completa son requisitos pendientes para publicación.
+# Clasificaciones deportivas V0.5.1
+
+Las clasificaciones derivan de resultados confirmados. Los empates sin resolver comparten posición. Las comparaciones entre grupos requieren igualdad de tamaño y reglas compatibles. La información pública respeta el consentimiento.

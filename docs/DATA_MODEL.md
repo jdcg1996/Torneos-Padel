@@ -62,3 +62,6 @@ La publicación copia los encuentros a `partidos` con estado programado y refere
 Cada partido admite `resultado` confirmado y `configuracionAplicada`. El resultado contiene tipo, sets como objetos `{a,b}`, ganador, perdedor, setsGanados, juegos, configuración y fechas ISO. Los tipos excepcionales identifican la pareja afectada. El marcador realmente disputado es opcional y privado. Los cambios se registran en `historialResultados` privado. Los borradores del formulario permanecen en la sesión local del navegador.
 
 La proyección del calendario incorpora el resultado deportivo y el índice del ganador, sin observaciones ni identificadores ocultos. Véase [Gestión de resultados](MATCH_RESULTS.md).
+# Clasificaciones V0.5.1
+
+`resolucionesEmpate` almacena decisiones administrativas con ámbito, orden y firma deportiva. `canceladosAceptados` vincula cada autorización de cierre a la revisión del resultado cancelado. `clasificacionesPublicas` es una proyección regenerable que omite motivos y sustituye identificadores privados por referencias anónimas. Los resultados oficiales conservan la autoridad sobre las estadísticas.

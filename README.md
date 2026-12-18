@@ -36,3 +36,6 @@ El Agente 06 dispone de docs/SCHEDULER_CONTRACT.md. No se generan partidos en es
 ### Gestión de resultados
 
 En Administración → Gestionar torneos, abre Resultados del torneo con calendario publicado. Consulta [docs/MATCH_RESULTS.md](docs/MATCH_RESULTS.md) para las reglas, el historial y la privacidad.
+# Clasificaciones V0.5.1
+
+Abre Clasificaciones desde un torneo para consultar estadísticas y progreso. La administración permite resolver empates absolutos y comparar posiciones entre grupos. Consulta [el motor](docs/STANDINGS_ENGINE.md) y [el contrato](docs/QUALIFICATION_CONTRACT.md).

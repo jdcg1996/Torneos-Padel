@@ -1,0 +1,2305 @@
+{
+  "schemaVersion": 1,
+  "torneos": [
+    {
+      "id": "ffedd194-7b25-4bea-8d76-f480359b6f37",
+      "nombre": "Copa de clasificaciones de prueba",
+      "descripcion": "",
+      "inicio": "2026-12-21",
+      "fin": "2026-12-22",
+      "estado": "proximo",
+      "estadoGestion": "programado",
+      "visibilidad": "publicado",
+      "demostracion": false,
+      "configuracion": {
+        "formato": "mejorDeTres",
+        "tercerSet": "superTieBreak",
+        "puntosSuperTieBreak": 10,
+        "diferenciaSuperTieBreak": 2,
+        "duracionMinutos": 60,
+        "maxPartidosDiarios": 2,
+        "diasHabilitados": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "fechasExcluidas": [],
+        "horaInicio": "16:00",
+        "horaFin": "20:00",
+        "zonaHoraria": "Europe/Madrid",
+        "competicion": "liga"
+      },
+      "divisiones": [
+        {
+          "id": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "torneoId": "ffedd194-7b25-4bea-8d76-f480359b6f37",
+          "orden": 0,
+          "grupos": [
+            {
+              "id": "f3935b97-d4c8-4124-b2c6-e84e5e1bad74",
+              "torneoId": "ffedd194-7b25-4bea-8d76-f480359b6f37",
+              "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+              "nombre": "Grupo A",
+              "orden": 0,
+              "createdAt": "2026-12-18T15:15:27.822Z",
+              "updatedAt": "2026-12-18T15:15:27.822Z"
+            },
+            {
+              "id": "b65c778a-d518-4e85-b574-17b824f41857",
+              "torneoId": "ffedd194-7b25-4bea-8d76-f480359b6f37",
+              "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+              "nombre": "Grupo B",
+              "orden": 1,
+              "createdAt": "2026-12-18T15:15:27.827Z",
+              "updatedAt": "2026-12-18T15:15:27.827Z"
+            },
+            {
+              "id": "f9a8cfbe-e627-4c36-865c-83e48bc65c97",
+              "torneoId": "ffedd194-7b25-4bea-8d76-f480359b6f37",
+              "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+              "nombre": "Grupo C",
+              "orden": 2,
+              "createdAt": "2026-12-18T15:15:27.827Z",
+              "updatedAt": "2026-12-18T15:15:27.827Z"
+            }
+          ],
+          "createdAt": "2026-12-18T15:15:27.822Z",
+          "nombre": "Oro",
+          "color": "#d4a72c",
+          "numeroGrupos": 3,
+          "configuracion": {
+            "competicion": "gruposEliminatorias"
+          },
+          "updatedAt": "2026-12-18T15:15:27.827Z"
+        }
+      ],
+      "pistas": [
+        {
+          "id": "1e2e3a5f-a5d0-4db4-a08a-e2ffe2804268",
+          "torneoId": "ffedd194-7b25-4bea-8d76-f480359b6f37",
+          "nombre": "Pista 1",
+          "orden": 0,
+          "activa": true,
+          "franjas": null,
+          "fechas": {},
+          "bloqueos": [],
+          "createdAt": "2026-12-18T15:15:27.826Z",
+          "updatedAt": "2026-12-18T15:15:27.826Z"
+        },
+        {
+          "id": "a41335f8-56ff-4d1a-bb02-6da5a1ec5eb2",
+          "torneoId": "ffedd194-7b25-4bea-8d76-f480359b6f37",
+          "nombre": "Pista 2",
+          "orden": 1,
+          "activa": true,
+          "franjas": null,
+          "fechas": {},
+          "bloqueos": [],
+          "createdAt": "2026-12-18T15:15:27.827Z",
+          "updatedAt": "2026-12-18T15:15:27.827Z"
+        }
+      ],
+      "inscripciones": [
+        {
+          "id": "bf5455e1-7b10-4114-9eaf-0d63bd68e4a6",
+          "tournamentId": "ffedd194-7b25-4bea-8d76-f480359b6f37",
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "f3935b97-d4c8-4124-b2c6-e84e5e1bad74",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T15:15:27.822Z",
+          "player1": "Ana 0",
+          "player2": "Luis 0",
+          "publicarNombre": true,
+          "updatedAt": "2026-12-18T15:15:27.828Z",
+          "fijada": false
+        },
+        {
+          "id": "374affa5-e5a3-4de1-b663-97e5fe0ba915",
+          "tournamentId": "ffedd194-7b25-4bea-8d76-f480359b6f37",
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "f9a8cfbe-e627-4c36-865c-83e48bc65c97",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T15:15:27.822Z",
+          "player1": "Ana 1",
+          "player2": "Luis 1",
+          "publicarNombre": true,
+          "updatedAt": "2026-12-18T15:15:27.828Z",
+          "fijada": false
+        },
+        {
+          "id": "583a3c5b-7956-4fe7-8420-6a68287b9162",
+          "tournamentId": "ffedd194-7b25-4bea-8d76-f480359b6f37",
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "b65c778a-d518-4e85-b574-17b824f41857",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T15:15:27.822Z",
+          "player1": "Ana 2",
+          "player2": "Luis 2",
+          "publicarNombre": true,
+          "updatedAt": "2026-12-18T15:15:27.828Z",
+          "fijada": false
+        },
+        {
+          "id": "9f76ef0b-ea3c-4f06-a90e-0d878ea0bbc1",
+          "tournamentId": "ffedd194-7b25-4bea-8d76-f480359b6f37",
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "f3935b97-d4c8-4124-b2c6-e84e5e1bad74",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T15:15:27.823Z",
+          "player1": "Ana 3",
+          "player2": "Luis 3",
+          "publicarNombre": true,
+          "updatedAt": "2026-12-18T15:15:27.828Z",
+          "fijada": false
+        },
+        {
+          "id": "90da8302-7986-4e16-b8cf-91dbc20d56e3",
+          "tournamentId": "ffedd194-7b25-4bea-8d76-f480359b6f37",
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "f9a8cfbe-e627-4c36-865c-83e48bc65c97",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T15:15:27.823Z",
+          "player1": "Ana 4",
+          "player2": "Luis 4",
+          "publicarNombre": true,
+          "updatedAt": "2026-12-18T15:15:27.828Z",
+          "fijada": false
+        },
+        {
+          "id": "ab8f73a6-503b-44fa-9ca8-6922dd43c677",
+          "tournamentId": "ffedd194-7b25-4bea-8d76-f480359b6f37",
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "b65c778a-d518-4e85-b574-17b824f41857",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T15:15:27.823Z",
+          "player1": "Ana 5",
+          "player2": "Luis 5",
+          "publicarNombre": true,
+          "updatedAt": "2026-12-18T15:15:27.828Z",
+          "fijada": false
+        },
+        {
+          "id": "b9d27a44-721f-4cf4-a35f-cd2c596172f5",
+          "tournamentId": "ffedd194-7b25-4bea-8d76-f480359b6f37",
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "f9a8cfbe-e627-4c36-865c-83e48bc65c97",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T15:15:27.823Z",
+          "player1": "Ana 6",
+          "player2": "Luis 6",
+          "publicarNombre": true,
+          "updatedAt": "2026-12-18T15:15:27.828Z",
+          "fijada": false
+        },
+        {
+          "id": "51181946-ebaa-41cc-8300-7d0b8a7005bd",
+          "tournamentId": "ffedd194-7b25-4bea-8d76-f480359b6f37",
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "f3935b97-d4c8-4124-b2c6-e84e5e1bad74",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T15:15:27.823Z",
+          "player1": "Ana 7",
+          "player2": "Luis 7",
+          "publicarNombre": true,
+          "updatedAt": "2026-12-18T15:15:27.828Z",
+          "fijada": false
+        },
+        {
+          "id": "03ff30b2-71de-4d95-bac9-70c4b5fe8cc6",
+          "tournamentId": "ffedd194-7b25-4bea-8d76-f480359b6f37",
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "b65c778a-d518-4e85-b574-17b824f41857",
+          "availability": {},
+          "participationRestrictions": {},
+          "createdAt": "2026-12-18T15:15:27.823Z",
+          "player1": "Ana 8",
+          "player2": "Luis 8",
+          "publicarNombre": true,
+          "updatedAt": "2026-12-18T15:15:27.828Z",
+          "fijada": false
+        }
+      ],
+      "disponibilidades": [
+        {
+          "inscripcionId": "bf5455e1-7b10-4114-9eaf-0d63bd68e4a6",
+          "base": {
+            "tipo": "completa"
+          },
+          "fechas": {},
+          "confirmadoEntre": {
+            "inicio": "2026-12-21",
+            "fin": "2026-12-22"
+          }
+        },
+        {
+          "inscripcionId": "374affa5-e5a3-4de1-b663-97e5fe0ba915",
+          "base": {
+            "tipo": "completa"
+          },
+          "fechas": {},
+          "confirmadoEntre": {
+            "inicio": "2026-12-21",
+            "fin": "2026-12-22"
+          }
+        },
+        {
+          "inscripcionId": "583a3c5b-7956-4fe7-8420-6a68287b9162",
+          "base": {
+            "tipo": "completa"
+          },
+          "fechas": {},
+          "confirmadoEntre": {
+            "inicio": "2026-12-21",
+            "fin": "2026-12-22"
+          }
+        },
+        {
+          "inscripcionId": "9f76ef0b-ea3c-4f06-a90e-0d878ea0bbc1",
+          "base": {
+            "tipo": "completa"
+          },
+          "fechas": {},
+          "confirmadoEntre": {
+            "inicio": "2026-12-21",
+            "fin": "2026-12-22"
+          }
+        },
+        {
+          "inscripcionId": "90da8302-7986-4e16-b8cf-91dbc20d56e3",
+          "base": {
+            "tipo": "completa"
+          },
+          "fechas": {},
+          "confirmadoEntre": {
+            "inicio": "2026-12-21",
+            "fin": "2026-12-22"
+          }
+        },
+        {
+          "inscripcionId": "ab8f73a6-503b-44fa-9ca8-6922dd43c677",
+          "base": {
+            "tipo": "completa"
+          },
+          "fechas": {},
+          "confirmadoEntre": {
+            "inicio": "2026-12-21",
+            "fin": "2026-12-22"
+          }
+        },
+        {
+          "inscripcionId": "b9d27a44-721f-4cf4-a35f-cd2c596172f5",
+          "base": {
+            "tipo": "completa"
+          },
+          "fechas": {},
+          "confirmadoEntre": {
+            "inicio": "2026-12-21",
+            "fin": "2026-12-22"
+          }
+        },
+        {
+          "inscripcionId": "51181946-ebaa-41cc-8300-7d0b8a7005bd",
+          "base": {
+            "tipo": "completa"
+          },
+          "fechas": {},
+          "confirmadoEntre": {
+            "inicio": "2026-12-21",
+            "fin": "2026-12-22"
+          }
+        },
+        {
+          "inscripcionId": "03ff30b2-71de-4d95-bac9-70c4b5fe8cc6",
+          "base": {
+            "tipo": "completa"
+          },
+          "fechas": {},
+          "confirmadoEntre": {
+            "inicio": "2026-12-21",
+            "fin": "2026-12-22"
+          }
+        }
+      ],
+      "partidos": [
+        {
+          "id": "0d18b7ab-e346-8401-af82-e9f746bff529",
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "f3935b97-d4c8-4124-b2c6-e84e5e1bad74",
+          "parejaIds": [
+            "9f76ef0b-ea3c-4f06-a90e-0d878ea0bbc1",
+            "bf5455e1-7b10-4114-9eaf-0d63bd68e4a6"
+          ],
+          "duracionMinutos": 60,
+          "fase": "Grupos",
+          "fecha": "2026-12-21",
+          "hora": "16:00",
+          "pistaId": "1e2e3a5f-a5d0-4db4-a08a-e2ffe2804268",
+          "planificacionId": "0d18b7ab-e346-8401-af82-e9f746bff529",
+          "estado": "finalizado",
+          "pista": "Pista 1",
+          "division": "Oro",
+          "resultado": {
+            "tipo": "normal",
+            "sets": [
+              {
+                "a": 4,
+                "b": 6
+              },
+              {
+                "a": 3,
+                "b": 6
+              }
+            ],
+            "ganadorId": "bf5455e1-7b10-4114-9eaf-0d63bd68e4a6",
+            "perdedorId": "9f76ef0b-ea3c-4f06-a90e-0d878ea0bbc1",
+            "setsGanados": [
+              0,
+              2
+            ],
+            "juegos": [
+              7,
+              12
+            ],
+            "configuracion": {
+              "formato": "mejorDeTres",
+              "tercerSet": "superTieBreak",
+              "puntosSuperTieBreak": 10,
+              "diferenciaSuperTieBreak": 2,
+              "duracionMinutos": 60,
+              "maxPartidosDiarios": 2,
+              "diasHabilitados": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "fechasExcluidas": [],
+              "horaInicio": "16:00",
+              "horaFin": "20:00",
+              "zonaHoraria": "Europe/Madrid",
+              "competicion": "gruposEliminatorias"
+            },
+            "confirmado": true,
+            "registradoAt": "2026-12-18T15:15:27.858Z",
+            "modificadoAt": "2026-12-18T15:15:27.858Z"
+          },
+          "configuracionAplicada": {
+            "formato": "mejorDeTres",
+            "tercerSet": "superTieBreak",
+            "puntosSuperTieBreak": 10,
+            "diferenciaSuperTieBreak": 2,
+            "duracionMinutos": 60,
+            "maxPartidosDiarios": 2,
+            "diasHabilitados": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "fechasExcluidas": [],
+            "horaInicio": "16:00",
+            "horaFin": "20:00",
+            "zonaHoraria": "Europe/Madrid",
+            "competicion": "gruposEliminatorias"
+          }
+        },
+        {
+          "id": "0fb6232c-040b-87f8-b442-61e289b9931c",
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "f9a8cfbe-e627-4c36-865c-83e48bc65c97",
+          "parejaIds": [
+            "90da8302-7986-4e16-b8cf-91dbc20d56e3",
+            "b9d27a44-721f-4cf4-a35f-cd2c596172f5"
+          ],
+          "duracionMinutos": 60,
+          "fase": "Grupos",
+          "fecha": "2026-12-21",
+          "hora": "16:00",
+          "pistaId": "a41335f8-56ff-4d1a-bb02-6da5a1ec5eb2",
+          "planificacionId": "0fb6232c-040b-87f8-b442-61e289b9931c",
+          "estado": "programado",
+          "pista": "Pista 2",
+          "division": "Oro"
+        },
+        {
+          "id": "2b32dac2-8bde-8fae-bf9d-837421c986ca",
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "f3935b97-d4c8-4124-b2c6-e84e5e1bad74",
+          "parejaIds": [
+            "51181946-ebaa-41cc-8300-7d0b8a7005bd",
+            "9f76ef0b-ea3c-4f06-a90e-0d878ea0bbc1"
+          ],
+          "duracionMinutos": 60,
+          "fase": "Grupos",
+          "fecha": "2026-12-22",
+          "hora": "16:00",
+          "pistaId": "1e2e3a5f-a5d0-4db4-a08a-e2ffe2804268",
+          "planificacionId": "2b32dac2-8bde-8fae-bf9d-837421c986ca",
+          "estado": "finalizado",
+          "pista": "Pista 1",
+          "division": "Oro",
+          "resultado": {
+            "tipo": "normal",
+            "sets": [
+              {
+                "a": 4,
+                "b": 6
+              },
+              {
+                "a": 3,
+                "b": 6
+              }
+            ],
+            "ganadorId": "9f76ef0b-ea3c-4f06-a90e-0d878ea0bbc1",
+            "perdedorId": "51181946-ebaa-41cc-8300-7d0b8a7005bd",
+            "setsGanados": [
+              0,
+              2
+            ],
+            "juegos": [
+              7,
+              12
+            ],
+            "configuracion": {
+              "formato": "mejorDeTres",
+              "tercerSet": "superTieBreak",
+              "puntosSuperTieBreak": 10,
+              "diferenciaSuperTieBreak": 2,
+              "duracionMinutos": 60,
+              "maxPartidosDiarios": 2,
+              "diasHabilitados": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "fechasExcluidas": [],
+              "horaInicio": "16:00",
+              "horaFin": "20:00",
+              "zonaHoraria": "Europe/Madrid",
+              "competicion": "gruposEliminatorias"
+            },
+            "confirmado": true,
+            "registradoAt": "2026-12-18T15:15:27.858Z",
+            "modificadoAt": "2026-12-18T15:15:27.858Z"
+          },
+          "configuracionAplicada": {
+            "formato": "mejorDeTres",
+            "tercerSet": "superTieBreak",
+            "puntosSuperTieBreak": 10,
+            "diferenciaSuperTieBreak": 2,
+            "duracionMinutos": 60,
+            "maxPartidosDiarios": 2,
+            "diasHabilitados": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "fechasExcluidas": [],
+            "horaInicio": "16:00",
+            "horaFin": "20:00",
+            "zonaHoraria": "Europe/Madrid",
+            "competicion": "gruposEliminatorias"
+          }
+        },
+        {
+          "id": "8d4a4e2d-1d57-8bdf-be51-e6618134fcff",
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "f9a8cfbe-e627-4c36-865c-83e48bc65c97",
+          "parejaIds": [
+            "374affa5-e5a3-4de1-b663-97e5fe0ba915",
+            "b9d27a44-721f-4cf4-a35f-cd2c596172f5"
+          ],
+          "duracionMinutos": 60,
+          "fase": "Grupos",
+          "fecha": "2026-12-22",
+          "hora": "16:00",
+          "pistaId": "a41335f8-56ff-4d1a-bb02-6da5a1ec5eb2",
+          "planificacionId": "8d4a4e2d-1d57-8bdf-be51-e6618134fcff",
+          "estado": "finalizado",
+          "pista": "Pista 2",
+          "division": "Oro",
+          "resultado": {
+            "tipo": "normal",
+            "sets": [
+              {
+                "a": 6,
+                "b": 4
+              },
+              {
+                "a": 6,
+                "b": 3
+              }
+            ],
+            "ganadorId": "374affa5-e5a3-4de1-b663-97e5fe0ba915",
+            "perdedorId": "b9d27a44-721f-4cf4-a35f-cd2c596172f5",
+            "setsGanados": [
+              2,
+              0
+            ],
+            "juegos": [
+              12,
+              7
+            ],
+            "configuracion": {
+              "formato": "mejorDeTres",
+              "tercerSet": "superTieBreak",
+              "puntosSuperTieBreak": 10,
+              "diferenciaSuperTieBreak": 2,
+              "duracionMinutos": 60,
+              "maxPartidosDiarios": 2,
+              "diasHabilitados": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "fechasExcluidas": [],
+              "horaInicio": "16:00",
+              "horaFin": "20:00",
+              "zonaHoraria": "Europe/Madrid",
+              "competicion": "gruposEliminatorias"
+            },
+            "confirmado": true,
+            "registradoAt": "2026-12-18T15:15:27.858Z",
+            "modificadoAt": "2026-12-18T15:15:27.858Z"
+          },
+          "configuracionAplicada": {
+            "formato": "mejorDeTres",
+            "tercerSet": "superTieBreak",
+            "puntosSuperTieBreak": 10,
+            "diferenciaSuperTieBreak": 2,
+            "duracionMinutos": 60,
+            "maxPartidosDiarios": 2,
+            "diasHabilitados": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "fechasExcluidas": [],
+            "horaInicio": "16:00",
+            "horaFin": "20:00",
+            "zonaHoraria": "Europe/Madrid",
+            "competicion": "gruposEliminatorias"
+          }
+        },
+        {
+          "id": "90048087-5c34-85db-9690-3d3964e73ec7",
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "b65c778a-d518-4e85-b574-17b824f41857",
+          "parejaIds": [
+            "583a3c5b-7956-4fe7-8420-6a68287b9162",
+            "ab8f73a6-503b-44fa-9ca8-6922dd43c677"
+          ],
+          "duracionMinutos": 60,
+          "fase": "Grupos",
+          "fecha": "2026-12-21",
+          "hora": "17:00",
+          "pistaId": "1e2e3a5f-a5d0-4db4-a08a-e2ffe2804268",
+          "planificacionId": "90048087-5c34-85db-9690-3d3964e73ec7",
+          "estado": "finalizado",
+          "pista": "Pista 1",
+          "division": "Oro",
+          "resultado": {
+            "tipo": "normal",
+            "sets": [
+              {
+                "a": 6,
+                "b": 4
+              },
+              {
+                "a": 6,
+                "b": 3
+              }
+            ],
+            "ganadorId": "583a3c5b-7956-4fe7-8420-6a68287b9162",
+            "perdedorId": "ab8f73a6-503b-44fa-9ca8-6922dd43c677",
+            "setsGanados": [
+              2,
+              0
+            ],
+            "juegos": [
+              12,
+              7
+            ],
+            "configuracion": {
+              "formato": "mejorDeTres",
+              "tercerSet": "superTieBreak",
+              "puntosSuperTieBreak": 10,
+              "diferenciaSuperTieBreak": 2,
+              "duracionMinutos": 60,
+              "maxPartidosDiarios": 2,
+              "diasHabilitados": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "fechasExcluidas": [],
+              "horaInicio": "16:00",
+              "horaFin": "20:00",
+              "zonaHoraria": "Europe/Madrid",
+              "competicion": "gruposEliminatorias"
+            },
+            "confirmado": true,
+            "registradoAt": "2026-12-18T15:15:27.858Z",
+            "modificadoAt": "2026-12-18T15:15:27.858Z"
+          },
+          "configuracionAplicada": {
+            "formato": "mejorDeTres",
+            "tercerSet": "superTieBreak",
+            "puntosSuperTieBreak": 10,
+            "diferenciaSuperTieBreak": 2,
+            "duracionMinutos": 60,
+            "maxPartidosDiarios": 2,
+            "diasHabilitados": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "fechasExcluidas": [],
+            "horaInicio": "16:00",
+            "horaFin": "20:00",
+            "zonaHoraria": "Europe/Madrid",
+            "competicion": "gruposEliminatorias"
+          }
+        },
+        {
+          "id": "967d7cd8-f435-833e-9233-a00006556fde",
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "b65c778a-d518-4e85-b574-17b824f41857",
+          "parejaIds": [
+            "03ff30b2-71de-4d95-bac9-70c4b5fe8cc6",
+            "ab8f73a6-503b-44fa-9ca8-6922dd43c677"
+          ],
+          "duracionMinutos": 60,
+          "fase": "Grupos",
+          "fecha": "2026-12-22",
+          "hora": "17:00",
+          "pistaId": "1e2e3a5f-a5d0-4db4-a08a-e2ffe2804268",
+          "planificacionId": "967d7cd8-f435-833e-9233-a00006556fde",
+          "estado": "finalizado",
+          "pista": "Pista 1",
+          "division": "Oro",
+          "resultado": {
+            "tipo": "normal",
+            "sets": [
+              {
+                "a": 4,
+                "b": 6
+              },
+              {
+                "a": 3,
+                "b": 6
+              }
+            ],
+            "ganadorId": "ab8f73a6-503b-44fa-9ca8-6922dd43c677",
+            "perdedorId": "03ff30b2-71de-4d95-bac9-70c4b5fe8cc6",
+            "setsGanados": [
+              0,
+              2
+            ],
+            "juegos": [
+              7,
+              12
+            ],
+            "configuracion": {
+              "formato": "mejorDeTres",
+              "tercerSet": "superTieBreak",
+              "puntosSuperTieBreak": 10,
+              "diferenciaSuperTieBreak": 2,
+              "duracionMinutos": 60,
+              "maxPartidosDiarios": 2,
+              "diasHabilitados": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "fechasExcluidas": [],
+              "horaInicio": "16:00",
+              "horaFin": "20:00",
+              "zonaHoraria": "Europe/Madrid",
+              "competicion": "gruposEliminatorias"
+            },
+            "confirmado": true,
+            "registradoAt": "2026-12-18T15:15:27.858Z",
+            "modificadoAt": "2026-12-18T15:15:27.858Z"
+          },
+          "configuracionAplicada": {
+            "formato": "mejorDeTres",
+            "tercerSet": "superTieBreak",
+            "puntosSuperTieBreak": 10,
+            "diferenciaSuperTieBreak": 2,
+            "duracionMinutos": 60,
+            "maxPartidosDiarios": 2,
+            "diasHabilitados": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "fechasExcluidas": [],
+            "horaInicio": "16:00",
+            "horaFin": "20:00",
+            "zonaHoraria": "Europe/Madrid",
+            "competicion": "gruposEliminatorias"
+          }
+        },
+        {
+          "id": "9f29524d-92b1-809b-9b5e-8f75b406cd2b",
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "f9a8cfbe-e627-4c36-865c-83e48bc65c97",
+          "parejaIds": [
+            "374affa5-e5a3-4de1-b663-97e5fe0ba915",
+            "90da8302-7986-4e16-b8cf-91dbc20d56e3"
+          ],
+          "duracionMinutos": 60,
+          "fase": "Grupos",
+          "fecha": "2026-12-21",
+          "hora": "17:00",
+          "pistaId": "a41335f8-56ff-4d1a-bb02-6da5a1ec5eb2",
+          "planificacionId": "9f29524d-92b1-809b-9b5e-8f75b406cd2b",
+          "estado": "finalizado",
+          "pista": "Pista 2",
+          "division": "Oro",
+          "resultado": {
+            "tipo": "normal",
+            "sets": [
+              {
+                "a": 6,
+                "b": 4
+              },
+              {
+                "a": 6,
+                "b": 3
+              }
+            ],
+            "ganadorId": "374affa5-e5a3-4de1-b663-97e5fe0ba915",
+            "perdedorId": "90da8302-7986-4e16-b8cf-91dbc20d56e3",
+            "setsGanados": [
+              2,
+              0
+            ],
+            "juegos": [
+              12,
+              7
+            ],
+            "configuracion": {
+              "formato": "mejorDeTres",
+              "tercerSet": "superTieBreak",
+              "puntosSuperTieBreak": 10,
+              "diferenciaSuperTieBreak": 2,
+              "duracionMinutos": 60,
+              "maxPartidosDiarios": 2,
+              "diasHabilitados": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "fechasExcluidas": [],
+              "horaInicio": "16:00",
+              "horaFin": "20:00",
+              "zonaHoraria": "Europe/Madrid",
+              "competicion": "gruposEliminatorias"
+            },
+            "confirmado": true,
+            "registradoAt": "2026-12-18T15:15:27.859Z",
+            "modificadoAt": "2026-12-18T15:15:27.859Z"
+          },
+          "configuracionAplicada": {
+            "formato": "mejorDeTres",
+            "tercerSet": "superTieBreak",
+            "puntosSuperTieBreak": 10,
+            "diferenciaSuperTieBreak": 2,
+            "duracionMinutos": 60,
+            "maxPartidosDiarios": 2,
+            "diasHabilitados": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "fechasExcluidas": [],
+            "horaInicio": "16:00",
+            "horaFin": "20:00",
+            "zonaHoraria": "Europe/Madrid",
+            "competicion": "gruposEliminatorias"
+          }
+        },
+        {
+          "id": "cc540cc0-bb95-85f0-a9b3-71b279346c8c",
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "f3935b97-d4c8-4124-b2c6-e84e5e1bad74",
+          "parejaIds": [
+            "51181946-ebaa-41cc-8300-7d0b8a7005bd",
+            "bf5455e1-7b10-4114-9eaf-0d63bd68e4a6"
+          ],
+          "duracionMinutos": 60,
+          "fase": "Grupos",
+          "fecha": "2026-12-21",
+          "hora": "18:00",
+          "pistaId": "1e2e3a5f-a5d0-4db4-a08a-e2ffe2804268",
+          "planificacionId": "cc540cc0-bb95-85f0-a9b3-71b279346c8c",
+          "estado": "finalizado",
+          "pista": "Pista 1",
+          "division": "Oro",
+          "resultado": {
+            "tipo": "normal",
+            "sets": [
+              {
+                "a": 4,
+                "b": 6
+              },
+              {
+                "a": 3,
+                "b": 6
+              }
+            ],
+            "ganadorId": "bf5455e1-7b10-4114-9eaf-0d63bd68e4a6",
+            "perdedorId": "51181946-ebaa-41cc-8300-7d0b8a7005bd",
+            "setsGanados": [
+              0,
+              2
+            ],
+            "juegos": [
+              7,
+              12
+            ],
+            "configuracion": {
+              "formato": "mejorDeTres",
+              "tercerSet": "superTieBreak",
+              "puntosSuperTieBreak": 10,
+              "diferenciaSuperTieBreak": 2,
+              "duracionMinutos": 60,
+              "maxPartidosDiarios": 2,
+              "diasHabilitados": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "fechasExcluidas": [],
+              "horaInicio": "16:00",
+              "horaFin": "20:00",
+              "zonaHoraria": "Europe/Madrid",
+              "competicion": "gruposEliminatorias"
+            },
+            "confirmado": true,
+            "registradoAt": "2026-12-18T15:15:27.859Z",
+            "modificadoAt": "2026-12-18T15:15:27.859Z"
+          },
+          "configuracionAplicada": {
+            "formato": "mejorDeTres",
+            "tercerSet": "superTieBreak",
+            "puntosSuperTieBreak": 10,
+            "diferenciaSuperTieBreak": 2,
+            "duracionMinutos": 60,
+            "maxPartidosDiarios": 2,
+            "diasHabilitados": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "fechasExcluidas": [],
+            "horaInicio": "16:00",
+            "horaFin": "20:00",
+            "zonaHoraria": "Europe/Madrid",
+            "competicion": "gruposEliminatorias"
+          }
+        },
+        {
+          "id": "fa141722-6b0d-8bbc-bf7a-69f201236eec",
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "b65c778a-d518-4e85-b574-17b824f41857",
+          "parejaIds": [
+            "03ff30b2-71de-4d95-bac9-70c4b5fe8cc6",
+            "583a3c5b-7956-4fe7-8420-6a68287b9162"
+          ],
+          "duracionMinutos": 60,
+          "fase": "Grupos",
+          "fecha": "2026-12-21",
+          "hora": "18:00",
+          "pistaId": "a41335f8-56ff-4d1a-bb02-6da5a1ec5eb2",
+          "planificacionId": "fa141722-6b0d-8bbc-bf7a-69f201236eec",
+          "estado": "finalizado",
+          "pista": "Pista 2",
+          "division": "Oro",
+          "resultado": {
+            "tipo": "normal",
+            "sets": [
+              {
+                "a": 6,
+                "b": 4
+              },
+              {
+                "a": 6,
+                "b": 3
+              }
+            ],
+            "ganadorId": "03ff30b2-71de-4d95-bac9-70c4b5fe8cc6",
+            "perdedorId": "583a3c5b-7956-4fe7-8420-6a68287b9162",
+            "setsGanados": [
+              2,
+              0
+            ],
+            "juegos": [
+              12,
+              7
+            ],
+            "configuracion": {
+              "formato": "mejorDeTres",
+              "tercerSet": "superTieBreak",
+              "puntosSuperTieBreak": 10,
+              "diferenciaSuperTieBreak": 2,
+              "duracionMinutos": 60,
+              "maxPartidosDiarios": 2,
+              "diasHabilitados": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "fechasExcluidas": [],
+              "horaInicio": "16:00",
+              "horaFin": "20:00",
+              "zonaHoraria": "Europe/Madrid",
+              "competicion": "gruposEliminatorias"
+            },
+            "confirmado": true,
+            "registradoAt": "2026-12-18T15:15:27.859Z",
+            "modificadoAt": "2026-12-18T15:15:27.859Z"
+          },
+          "configuracionAplicada": {
+            "formato": "mejorDeTres",
+            "tercerSet": "superTieBreak",
+            "puntosSuperTieBreak": 10,
+            "diferenciaSuperTieBreak": 2,
+            "duracionMinutos": 60,
+            "maxPartidosDiarios": 2,
+            "diasHabilitados": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "fechasExcluidas": [],
+            "horaInicio": "16:00",
+            "horaFin": "20:00",
+            "zonaHoraria": "Europe/Madrid",
+            "competicion": "gruposEliminatorias"
+          }
+        }
+      ],
+      "eliminatorias": [],
+      "avisos": [],
+      "auditoria": [],
+      "createdAt": "2026-12-18T15:15:27.818Z",
+      "updatedAt": "2026-12-18T15:15:27.818Z",
+      "planificacion": {
+        "partidos": [
+          {
+            "id": "0d18b7ab-e346-8401-af82-e9f746bff529",
+            "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+            "groupId": "f3935b97-d4c8-4124-b2c6-e84e5e1bad74",
+            "parejaIds": [
+              "9f76ef0b-ea3c-4f06-a90e-0d878ea0bbc1",
+              "bf5455e1-7b10-4114-9eaf-0d63bd68e4a6"
+            ],
+            "duracionMinutos": 60,
+            "fase": "Grupos",
+            "fecha": "2026-12-21",
+            "hora": "16:00",
+            "pistaId": "1e2e3a5f-a5d0-4db4-a08a-e2ffe2804268"
+          },
+          {
+            "id": "0fb6232c-040b-87f8-b442-61e289b9931c",
+            "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+            "groupId": "f9a8cfbe-e627-4c36-865c-83e48bc65c97",
+            "parejaIds": [
+              "90da8302-7986-4e16-b8cf-91dbc20d56e3",
+              "b9d27a44-721f-4cf4-a35f-cd2c596172f5"
+            ],
+            "duracionMinutos": 60,
+            "fase": "Grupos",
+            "fecha": "2026-12-21",
+            "hora": "16:00",
+            "pistaId": "a41335f8-56ff-4d1a-bb02-6da5a1ec5eb2"
+          },
+          {
+            "id": "2b32dac2-8bde-8fae-bf9d-837421c986ca",
+            "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+            "groupId": "f3935b97-d4c8-4124-b2c6-e84e5e1bad74",
+            "parejaIds": [
+              "51181946-ebaa-41cc-8300-7d0b8a7005bd",
+              "9f76ef0b-ea3c-4f06-a90e-0d878ea0bbc1"
+            ],
+            "duracionMinutos": 60,
+            "fase": "Grupos",
+            "fecha": "2026-12-22",
+            "hora": "16:00",
+            "pistaId": "1e2e3a5f-a5d0-4db4-a08a-e2ffe2804268"
+          },
+          {
+            "id": "8d4a4e2d-1d57-8bdf-be51-e6618134fcff",
+            "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+            "groupId": "f9a8cfbe-e627-4c36-865c-83e48bc65c97",
+            "parejaIds": [
+              "374affa5-e5a3-4de1-b663-97e5fe0ba915",
+              "b9d27a44-721f-4cf4-a35f-cd2c596172f5"
+            ],
+            "duracionMinutos": 60,
+            "fase": "Grupos",
+            "fecha": "2026-12-22",
+            "hora": "16:00",
+            "pistaId": "a41335f8-56ff-4d1a-bb02-6da5a1ec5eb2"
+          },
+          {
+            "id": "90048087-5c34-85db-9690-3d3964e73ec7",
+            "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+            "groupId": "b65c778a-d518-4e85-b574-17b824f41857",
+            "parejaIds": [
+              "583a3c5b-7956-4fe7-8420-6a68287b9162",
+              "ab8f73a6-503b-44fa-9ca8-6922dd43c677"
+            ],
+            "duracionMinutos": 60,
+            "fase": "Grupos",
+            "fecha": "2026-12-21",
+            "hora": "17:00",
+            "pistaId": "1e2e3a5f-a5d0-4db4-a08a-e2ffe2804268"
+          },
+          {
+            "id": "967d7cd8-f435-833e-9233-a00006556fde",
+            "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+            "groupId": "b65c778a-d518-4e85-b574-17b824f41857",
+            "parejaIds": [
+              "03ff30b2-71de-4d95-bac9-70c4b5fe8cc6",
+              "ab8f73a6-503b-44fa-9ca8-6922dd43c677"
+            ],
+            "duracionMinutos": 60,
+            "fase": "Grupos",
+            "fecha": "2026-12-22",
+            "hora": "17:00",
+            "pistaId": "1e2e3a5f-a5d0-4db4-a08a-e2ffe2804268"
+          },
+          {
+            "id": "9f29524d-92b1-809b-9b5e-8f75b406cd2b",
+            "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+            "groupId": "f9a8cfbe-e627-4c36-865c-83e48bc65c97",
+            "parejaIds": [
+              "374affa5-e5a3-4de1-b663-97e5fe0ba915",
+              "90da8302-7986-4e16-b8cf-91dbc20d56e3"
+            ],
+            "duracionMinutos": 60,
+            "fase": "Grupos",
+            "fecha": "2026-12-21",
+            "hora": "17:00",
+            "pistaId": "a41335f8-56ff-4d1a-bb02-6da5a1ec5eb2"
+          },
+          {
+            "id": "cc540cc0-bb95-85f0-a9b3-71b279346c8c",
+            "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+            "groupId": "f3935b97-d4c8-4124-b2c6-e84e5e1bad74",
+            "parejaIds": [
+              "51181946-ebaa-41cc-8300-7d0b8a7005bd",
+              "bf5455e1-7b10-4114-9eaf-0d63bd68e4a6"
+            ],
+            "duracionMinutos": 60,
+            "fase": "Grupos",
+            "fecha": "2026-12-21",
+            "hora": "18:00",
+            "pistaId": "1e2e3a5f-a5d0-4db4-a08a-e2ffe2804268"
+          },
+          {
+            "id": "fa141722-6b0d-8bbc-bf7a-69f201236eec",
+            "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+            "groupId": "b65c778a-d518-4e85-b574-17b824f41857",
+            "parejaIds": [
+              "03ff30b2-71de-4d95-bac9-70c4b5fe8cc6",
+              "583a3c5b-7956-4fe7-8420-6a68287b9162"
+            ],
+            "duracionMinutos": 60,
+            "fase": "Grupos",
+            "fecha": "2026-12-21",
+            "hora": "18:00",
+            "pistaId": "a41335f8-56ff-4d1a-bb02-6da5a1ec5eb2"
+          }
+        ],
+        "publicada": true
+      },
+      "historialResultados": [
+        {
+          "partidoId": "0d18b7ab-e346-8401-af82-e9f746bff529",
+          "accion": "registro",
+          "fecha": "2026-12-18T15:15:27.858Z",
+          "anterior": null,
+          "nuevo": {
+            "tipo": "normal",
+            "sets": [
+              {
+                "a": 4,
+                "b": 6
+              },
+              {
+                "a": 3,
+                "b": 6
+              }
+            ],
+            "ganadorId": "bf5455e1-7b10-4114-9eaf-0d63bd68e4a6",
+            "perdedorId": "9f76ef0b-ea3c-4f06-a90e-0d878ea0bbc1",
+            "setsGanados": [
+              0,
+              2
+            ],
+            "juegos": [
+              7,
+              12
+            ],
+            "configuracion": {
+              "formato": "mejorDeTres",
+              "tercerSet": "superTieBreak",
+              "puntosSuperTieBreak": 10,
+              "diferenciaSuperTieBreak": 2,
+              "duracionMinutos": 60,
+              "maxPartidosDiarios": 2,
+              "diasHabilitados": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "fechasExcluidas": [],
+              "horaInicio": "16:00",
+              "horaFin": "20:00",
+              "zonaHoraria": "Europe/Madrid",
+              "competicion": "gruposEliminatorias"
+            },
+            "confirmado": true,
+            "registradoAt": "2026-12-18T15:15:27.858Z",
+            "modificadoAt": "2026-12-18T15:15:27.858Z"
+          }
+        },
+        {
+          "partidoId": "2b32dac2-8bde-8fae-bf9d-837421c986ca",
+          "accion": "registro",
+          "fecha": "2026-12-18T15:15:27.858Z",
+          "anterior": null,
+          "nuevo": {
+            "tipo": "normal",
+            "sets": [
+              {
+                "a": 4,
+                "b": 6
+              },
+              {
+                "a": 3,
+                "b": 6
+              }
+            ],
+            "ganadorId": "9f76ef0b-ea3c-4f06-a90e-0d878ea0bbc1",
+            "perdedorId": "51181946-ebaa-41cc-8300-7d0b8a7005bd",
+            "setsGanados": [
+              0,
+              2
+            ],
+            "juegos": [
+              7,
+              12
+            ],
+            "configuracion": {
+              "formato": "mejorDeTres",
+              "tercerSet": "superTieBreak",
+              "puntosSuperTieBreak": 10,
+              "diferenciaSuperTieBreak": 2,
+              "duracionMinutos": 60,
+              "maxPartidosDiarios": 2,
+              "diasHabilitados": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "fechasExcluidas": [],
+              "horaInicio": "16:00",
+              "horaFin": "20:00",
+              "zonaHoraria": "Europe/Madrid",
+              "competicion": "gruposEliminatorias"
+            },
+            "confirmado": true,
+            "registradoAt": "2026-12-18T15:15:27.858Z",
+            "modificadoAt": "2026-12-18T15:15:27.858Z"
+          }
+        },
+        {
+          "partidoId": "8d4a4e2d-1d57-8bdf-be51-e6618134fcff",
+          "accion": "registro",
+          "fecha": "2026-12-18T15:15:27.858Z",
+          "anterior": null,
+          "nuevo": {
+            "tipo": "normal",
+            "sets": [
+              {
+                "a": 6,
+                "b": 4
+              },
+              {
+                "a": 6,
+                "b": 3
+              }
+            ],
+            "ganadorId": "374affa5-e5a3-4de1-b663-97e5fe0ba915",
+            "perdedorId": "b9d27a44-721f-4cf4-a35f-cd2c596172f5",
+            "setsGanados": [
+              2,
+              0
+            ],
+            "juegos": [
+              12,
+              7
+            ],
+            "configuracion": {
+              "formato": "mejorDeTres",
+              "tercerSet": "superTieBreak",
+              "puntosSuperTieBreak": 10,
+              "diferenciaSuperTieBreak": 2,
+              "duracionMinutos": 60,
+              "maxPartidosDiarios": 2,
+              "diasHabilitados": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "fechasExcluidas": [],
+              "horaInicio": "16:00",
+              "horaFin": "20:00",
+              "zonaHoraria": "Europe/Madrid",
+              "competicion": "gruposEliminatorias"
+            },
+            "confirmado": true,
+            "registradoAt": "2026-12-18T15:15:27.858Z",
+            "modificadoAt": "2026-12-18T15:15:27.858Z"
+          }
+        },
+        {
+          "partidoId": "90048087-5c34-85db-9690-3d3964e73ec7",
+          "accion": "registro",
+          "fecha": "2026-12-18T15:15:27.858Z",
+          "anterior": null,
+          "nuevo": {
+            "tipo": "normal",
+            "sets": [
+              {
+                "a": 6,
+                "b": 4
+              },
+              {
+                "a": 6,
+                "b": 3
+              }
+            ],
+            "ganadorId": "583a3c5b-7956-4fe7-8420-6a68287b9162",
+            "perdedorId": "ab8f73a6-503b-44fa-9ca8-6922dd43c677",
+            "setsGanados": [
+              2,
+              0
+            ],
+            "juegos": [
+              12,
+              7
+            ],
+            "configuracion": {
+              "formato": "mejorDeTres",
+              "tercerSet": "superTieBreak",
+              "puntosSuperTieBreak": 10,
+              "diferenciaSuperTieBreak": 2,
+              "duracionMinutos": 60,
+              "maxPartidosDiarios": 2,
+              "diasHabilitados": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "fechasExcluidas": [],
+              "horaInicio": "16:00",
+              "horaFin": "20:00",
+              "zonaHoraria": "Europe/Madrid",
+              "competicion": "gruposEliminatorias"
+            },
+            "confirmado": true,
+            "registradoAt": "2026-12-18T15:15:27.858Z",
+            "modificadoAt": "2026-12-18T15:15:27.858Z"
+          }
+        },
+        {
+          "partidoId": "967d7cd8-f435-833e-9233-a00006556fde",
+          "accion": "registro",
+          "fecha": "2026-12-18T15:15:27.858Z",
+          "anterior": null,
+          "nuevo": {
+            "tipo": "normal",
+            "sets": [
+              {
+                "a": 4,
+                "b": 6
+              },
+              {
+                "a": 3,
+                "b": 6
+              }
+            ],
+            "ganadorId": "ab8f73a6-503b-44fa-9ca8-6922dd43c677",
+            "perdedorId": "03ff30b2-71de-4d95-bac9-70c4b5fe8cc6",
+            "setsGanados": [
+              0,
+              2
+            ],
+            "juegos": [
+              7,
+              12
+            ],
+            "configuracion": {
+              "formato": "mejorDeTres",
+              "tercerSet": "superTieBreak",
+              "puntosSuperTieBreak": 10,
+              "diferenciaSuperTieBreak": 2,
+              "duracionMinutos": 60,
+              "maxPartidosDiarios": 2,
+              "diasHabilitados": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "fechasExcluidas": [],
+              "horaInicio": "16:00",
+              "horaFin": "20:00",
+              "zonaHoraria": "Europe/Madrid",
+              "competicion": "gruposEliminatorias"
+            },
+            "confirmado": true,
+            "registradoAt": "2026-12-18T15:15:27.858Z",
+            "modificadoAt": "2026-12-18T15:15:27.858Z"
+          }
+        },
+        {
+          "partidoId": "9f29524d-92b1-809b-9b5e-8f75b406cd2b",
+          "accion": "registro",
+          "fecha": "2026-12-18T15:15:27.859Z",
+          "anterior": null,
+          "nuevo": {
+            "tipo": "normal",
+            "sets": [
+              {
+                "a": 6,
+                "b": 4
+              },
+              {
+                "a": 6,
+                "b": 3
+              }
+            ],
+            "ganadorId": "374affa5-e5a3-4de1-b663-97e5fe0ba915",
+            "perdedorId": "90da8302-7986-4e16-b8cf-91dbc20d56e3",
+            "setsGanados": [
+              2,
+              0
+            ],
+            "juegos": [
+              12,
+              7
+            ],
+            "configuracion": {
+              "formato": "mejorDeTres",
+              "tercerSet": "superTieBreak",
+              "puntosSuperTieBreak": 10,
+              "diferenciaSuperTieBreak": 2,
+              "duracionMinutos": 60,
+              "maxPartidosDiarios": 2,
+              "diasHabilitados": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "fechasExcluidas": [],
+              "horaInicio": "16:00",
+              "horaFin": "20:00",
+              "zonaHoraria": "Europe/Madrid",
+              "competicion": "gruposEliminatorias"
+            },
+            "confirmado": true,
+            "registradoAt": "2026-12-18T15:15:27.859Z",
+            "modificadoAt": "2026-12-18T15:15:27.859Z"
+          }
+        },
+        {
+          "partidoId": "cc540cc0-bb95-85f0-a9b3-71b279346c8c",
+          "accion": "registro",
+          "fecha": "2026-12-18T15:15:27.859Z",
+          "anterior": null,
+          "nuevo": {
+            "tipo": "normal",
+            "sets": [
+              {
+                "a": 4,
+                "b": 6
+              },
+              {
+                "a": 3,
+                "b": 6
+              }
+            ],
+            "ganadorId": "bf5455e1-7b10-4114-9eaf-0d63bd68e4a6",
+            "perdedorId": "51181946-ebaa-41cc-8300-7d0b8a7005bd",
+            "setsGanados": [
+              0,
+              2
+            ],
+            "juegos": [
+              7,
+              12
+            ],
+            "configuracion": {
+              "formato": "mejorDeTres",
+              "tercerSet": "superTieBreak",
+              "puntosSuperTieBreak": 10,
+              "diferenciaSuperTieBreak": 2,
+              "duracionMinutos": 60,
+              "maxPartidosDiarios": 2,
+              "diasHabilitados": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "fechasExcluidas": [],
+              "horaInicio": "16:00",
+              "horaFin": "20:00",
+              "zonaHoraria": "Europe/Madrid",
+              "competicion": "gruposEliminatorias"
+            },
+            "confirmado": true,
+            "registradoAt": "2026-12-18T15:15:27.859Z",
+            "modificadoAt": "2026-12-18T15:15:27.859Z"
+          }
+        },
+        {
+          "partidoId": "fa141722-6b0d-8bbc-bf7a-69f201236eec",
+          "accion": "registro",
+          "fecha": "2026-12-18T15:15:27.859Z",
+          "anterior": null,
+          "nuevo": {
+            "tipo": "normal",
+            "sets": [
+              {
+                "a": 6,
+                "b": 4
+              },
+              {
+                "a": 6,
+                "b": 3
+              }
+            ],
+            "ganadorId": "03ff30b2-71de-4d95-bac9-70c4b5fe8cc6",
+            "perdedorId": "583a3c5b-7956-4fe7-8420-6a68287b9162",
+            "setsGanados": [
+              2,
+              0
+            ],
+            "juegos": [
+              12,
+              7
+            ],
+            "configuracion": {
+              "formato": "mejorDeTres",
+              "tercerSet": "superTieBreak",
+              "puntosSuperTieBreak": 10,
+              "diferenciaSuperTieBreak": 2,
+              "duracionMinutos": 60,
+              "maxPartidosDiarios": 2,
+              "diasHabilitados": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "fechasExcluidas": [],
+              "horaInicio": "16:00",
+              "horaFin": "20:00",
+              "zonaHoraria": "Europe/Madrid",
+              "competicion": "gruposEliminatorias"
+            },
+            "confirmado": true,
+            "registradoAt": "2026-12-18T15:15:27.859Z",
+            "modificadoAt": "2026-12-18T15:15:27.859Z"
+          }
+        }
+      ],
+      "calendarioPublico": [
+        {
+          "id": "0d18b7ab-e346-8401-af82-e9f746bff529",
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "f3935b97-d4c8-4124-b2c6-e84e5e1bad74",
+          "parejaIds": [
+            "9f76ef0b-ea3c-4f06-a90e-0d878ea0bbc1",
+            "bf5455e1-7b10-4114-9eaf-0d63bd68e4a6"
+          ],
+          "fecha": "2026-12-21",
+          "hora": "16:00",
+          "pista": "Pista 1",
+          "division": "Oro",
+          "fase": "Grupos",
+          "estado": "finalizado",
+          "resultado": {
+            "tipo": "normal",
+            "sets": [
+              {
+                "a": 4,
+                "b": 6
+              },
+              {
+                "a": 3,
+                "b": 6
+              }
+            ],
+            "setsGanados": [
+              0,
+              2
+            ],
+            "juegos": [
+              7,
+              12
+            ],
+            "ganadorIndex": 1
+          }
+        },
+        {
+          "id": "0fb6232c-040b-87f8-b442-61e289b9931c",
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "f9a8cfbe-e627-4c36-865c-83e48bc65c97",
+          "parejaIds": [
+            "90da8302-7986-4e16-b8cf-91dbc20d56e3",
+            "b9d27a44-721f-4cf4-a35f-cd2c596172f5"
+          ],
+          "fecha": "2026-12-21",
+          "hora": "16:00",
+          "pista": "Pista 2",
+          "division": "Oro",
+          "fase": "Grupos",
+          "estado": "programado"
+        },
+        {
+          "id": "2b32dac2-8bde-8fae-bf9d-837421c986ca",
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "f3935b97-d4c8-4124-b2c6-e84e5e1bad74",
+          "parejaIds": [
+            "51181946-ebaa-41cc-8300-7d0b8a7005bd",
+            "9f76ef0b-ea3c-4f06-a90e-0d878ea0bbc1"
+          ],
+          "fecha": "2026-12-22",
+          "hora": "16:00",
+          "pista": "Pista 1",
+          "division": "Oro",
+          "fase": "Grupos",
+          "estado": "finalizado",
+          "resultado": {
+            "tipo": "normal",
+            "sets": [
+              {
+                "a": 4,
+                "b": 6
+              },
+              {
+                "a": 3,
+                "b": 6
+              }
+            ],
+            "setsGanados": [
+              0,
+              2
+            ],
+            "juegos": [
+              7,
+              12
+            ],
+            "ganadorIndex": 1
+          }
+        },
+        {
+          "id": "8d4a4e2d-1d57-8bdf-be51-e6618134fcff",
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "f9a8cfbe-e627-4c36-865c-83e48bc65c97",
+          "parejaIds": [
+            "374affa5-e5a3-4de1-b663-97e5fe0ba915",
+            "b9d27a44-721f-4cf4-a35f-cd2c596172f5"
+          ],
+          "fecha": "2026-12-22",
+          "hora": "16:00",
+          "pista": "Pista 2",
+          "division": "Oro",
+          "fase": "Grupos",
+          "estado": "finalizado",
+          "resultado": {
+            "tipo": "normal",
+            "sets": [
+              {
+                "a": 6,
+                "b": 4
+              },
+              {
+                "a": 6,
+                "b": 3
+              }
+            ],
+            "setsGanados": [
+              2,
+              0
+            ],
+            "juegos": [
+              12,
+              7
+            ],
+            "ganadorIndex": 0
+          }
+        },
+        {
+          "id": "90048087-5c34-85db-9690-3d3964e73ec7",
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "b65c778a-d518-4e85-b574-17b824f41857",
+          "parejaIds": [
+            "583a3c5b-7956-4fe7-8420-6a68287b9162",
+            "ab8f73a6-503b-44fa-9ca8-6922dd43c677"
+          ],
+          "fecha": "2026-12-21",
+          "hora": "17:00",
+          "pista": "Pista 1",
+          "division": "Oro",
+          "fase": "Grupos",
+          "estado": "finalizado",
+          "resultado": {
+            "tipo": "normal",
+            "sets": [
+              {
+                "a": 6,
+                "b": 4
+              },
+              {
+                "a": 6,
+                "b": 3
+              }
+            ],
+            "setsGanados": [
+              2,
+              0
+            ],
+            "juegos": [
+              12,
+              7
+            ],
+            "ganadorIndex": 0
+          }
+        },
+        {
+          "id": "967d7cd8-f435-833e-9233-a00006556fde",
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "b65c778a-d518-4e85-b574-17b824f41857",
+          "parejaIds": [
+            "03ff30b2-71de-4d95-bac9-70c4b5fe8cc6",
+            "ab8f73a6-503b-44fa-9ca8-6922dd43c677"
+          ],
+          "fecha": "2026-12-22",
+          "hora": "17:00",
+          "pista": "Pista 1",
+          "division": "Oro",
+          "fase": "Grupos",
+          "estado": "finalizado",
+          "resultado": {
+            "tipo": "normal",
+            "sets": [
+              {
+                "a": 4,
+                "b": 6
+              },
+              {
+                "a": 3,
+                "b": 6
+              }
+            ],
+            "setsGanados": [
+              0,
+              2
+            ],
+            "juegos": [
+              7,
+              12
+            ],
+            "ganadorIndex": 1
+          }
+        },
+        {
+          "id": "9f29524d-92b1-809b-9b5e-8f75b406cd2b",
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "f9a8cfbe-e627-4c36-865c-83e48bc65c97",
+          "parejaIds": [
+            "374affa5-e5a3-4de1-b663-97e5fe0ba915",
+            "90da8302-7986-4e16-b8cf-91dbc20d56e3"
+          ],
+          "fecha": "2026-12-21",
+          "hora": "17:00",
+          "pista": "Pista 2",
+          "division": "Oro",
+          "fase": "Grupos",
+          "estado": "finalizado",
+          "resultado": {
+            "tipo": "normal",
+            "sets": [
+              {
+                "a": 6,
+                "b": 4
+              },
+              {
+                "a": 6,
+                "b": 3
+              }
+            ],
+            "setsGanados": [
+              2,
+              0
+            ],
+            "juegos": [
+              12,
+              7
+            ],
+            "ganadorIndex": 0
+          }
+        },
+        {
+          "id": "cc540cc0-bb95-85f0-a9b3-71b279346c8c",
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "f3935b97-d4c8-4124-b2c6-e84e5e1bad74",
+          "parejaIds": [
+            "51181946-ebaa-41cc-8300-7d0b8a7005bd",
+            "bf5455e1-7b10-4114-9eaf-0d63bd68e4a6"
+          ],
+          "fecha": "2026-12-21",
+          "hora": "18:00",
+          "pista": "Pista 1",
+          "division": "Oro",
+          "fase": "Grupos",
+          "estado": "finalizado",
+          "resultado": {
+            "tipo": "normal",
+            "sets": [
+              {
+                "a": 4,
+                "b": 6
+              },
+              {
+                "a": 3,
+                "b": 6
+              }
+            ],
+            "setsGanados": [
+              0,
+              2
+            ],
+            "juegos": [
+              7,
+              12
+            ],
+            "ganadorIndex": 1
+          }
+        },
+        {
+          "id": "fa141722-6b0d-8bbc-bf7a-69f201236eec",
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "b65c778a-d518-4e85-b574-17b824f41857",
+          "parejaIds": [
+            "03ff30b2-71de-4d95-bac9-70c4b5fe8cc6",
+            "583a3c5b-7956-4fe7-8420-6a68287b9162"
+          ],
+          "fecha": "2026-12-21",
+          "hora": "18:00",
+          "pista": "Pista 2",
+          "division": "Oro",
+          "fase": "Grupos",
+          "estado": "finalizado",
+          "resultado": {
+            "tipo": "normal",
+            "sets": [
+              {
+                "a": 6,
+                "b": 4
+              },
+              {
+                "a": 6,
+                "b": 3
+              }
+            ],
+            "setsGanados": [
+              2,
+              0
+            ],
+            "juegos": [
+              12,
+              7
+            ],
+            "ganadorIndex": 0
+          }
+        }
+      ],
+      "clasificacionesPublicas": [
+        {
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "f3935b97-d4c8-4124-b2c6-e84e5e1bad74",
+          "definitiva": true,
+          "estado": "Clasificación definitiva",
+          "progreso": {
+            "previstos": 3,
+            "computables": 3,
+            "resueltos": 3,
+            "pendientes": 0,
+            "porcentaje": 100
+          },
+          "rows": [
+            {
+              "id": "bf5455e1-7b10-4114-9eaf-0d63bd68e4a6",
+              "pos": 1,
+              "empatada": false,
+              "pj": 2,
+              "pg": 2,
+              "pp": 0,
+              "sg": 4,
+              "sp": 0,
+              "ds": 4,
+              "jg": 24,
+              "jp": 14,
+              "dj": 10,
+              "racha": [
+                "V",
+                "V"
+              ],
+              "partidos": [
+                "0d18b7ab-e346-8401-af82-e9f746bff529",
+                "cc540cc0-bb95-85f0-a9b3-71b279346c8c"
+              ],
+              "criterios": [
+                "Número de victorias"
+              ]
+            },
+            {
+              "id": "9f76ef0b-ea3c-4f06-a90e-0d878ea0bbc1",
+              "pos": 2,
+              "empatada": false,
+              "pj": 2,
+              "pg": 1,
+              "pp": 1,
+              "sg": 2,
+              "sp": 2,
+              "ds": 0,
+              "jg": 19,
+              "jp": 19,
+              "dj": 0,
+              "racha": [
+                "D",
+                "V"
+              ],
+              "partidos": [
+                "0d18b7ab-e346-8401-af82-e9f746bff529",
+                "2b32dac2-8bde-8fae-bf9d-837421c986ca"
+              ],
+              "criterios": [
+                "Número de victorias"
+              ]
+            },
+            {
+              "id": "51181946-ebaa-41cc-8300-7d0b8a7005bd",
+              "pos": 3,
+              "empatada": false,
+              "pj": 2,
+              "pg": 0,
+              "pp": 2,
+              "sg": 0,
+              "sp": 4,
+              "ds": -4,
+              "jg": 14,
+              "jp": 24,
+              "dj": -10,
+              "racha": [
+                "D",
+                "D"
+              ],
+              "partidos": [
+                "cc540cc0-bb95-85f0-a9b3-71b279346c8c",
+                "2b32dac2-8bde-8fae-bf9d-837421c986ca"
+              ],
+              "criterios": [
+                "Número de victorias"
+              ]
+            }
+          ],
+          "advertencias": []
+        },
+        {
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "b65c778a-d518-4e85-b574-17b824f41857",
+          "definitiva": false,
+          "estado": "Pendiente de resolución",
+          "progreso": {
+            "previstos": 3,
+            "computables": 3,
+            "resueltos": 3,
+            "pendientes": 0,
+            "porcentaje": 100
+          },
+          "rows": [
+            {
+              "id": "583a3c5b-7956-4fe7-8420-6a68287b9162",
+              "pos": 1,
+              "empatada": true,
+              "pj": 2,
+              "pg": 1,
+              "pp": 1,
+              "sg": 2,
+              "sp": 2,
+              "ds": 0,
+              "jg": 19,
+              "jp": 19,
+              "dj": 0,
+              "racha": [
+                "V",
+                "D"
+              ],
+              "partidos": [
+                "90048087-5c34-85db-9690-3d3964e73ec7",
+                "fa141722-6b0d-8bbc-bf7a-69f201236eec"
+              ],
+              "criterios": []
+            },
+            {
+              "id": "ab8f73a6-503b-44fa-9ca8-6922dd43c677",
+              "pos": 1,
+              "empatada": true,
+              "pj": 2,
+              "pg": 1,
+              "pp": 1,
+              "sg": 2,
+              "sp": 2,
+              "ds": 0,
+              "jg": 19,
+              "jp": 19,
+              "dj": 0,
+              "racha": [
+                "D",
+                "V"
+              ],
+              "partidos": [
+                "90048087-5c34-85db-9690-3d3964e73ec7",
+                "967d7cd8-f435-833e-9233-a00006556fde"
+              ],
+              "criterios": []
+            },
+            {
+              "id": "03ff30b2-71de-4d95-bac9-70c4b5fe8cc6",
+              "pos": 1,
+              "empatada": true,
+              "pj": 2,
+              "pg": 1,
+              "pp": 1,
+              "sg": 2,
+              "sp": 2,
+              "ds": 0,
+              "jg": 19,
+              "jp": 19,
+              "dj": 0,
+              "racha": [
+                "V",
+                "D"
+              ],
+              "partidos": [
+                "fa141722-6b0d-8bbc-bf7a-69f201236eec",
+                "967d7cd8-f435-833e-9233-a00006556fde"
+              ],
+              "criterios": []
+            }
+          ],
+          "advertencias": []
+        },
+        {
+          "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+          "groupId": "f9a8cfbe-e627-4c36-865c-83e48bc65c97",
+          "definitiva": false,
+          "estado": "En competición",
+          "progreso": {
+            "previstos": 3,
+            "computables": 2,
+            "resueltos": 2,
+            "pendientes": 1,
+            "porcentaje": 67
+          },
+          "rows": [
+            {
+              "id": "374affa5-e5a3-4de1-b663-97e5fe0ba915",
+              "pos": 1,
+              "empatada": false,
+              "pj": 2,
+              "pg": 2,
+              "pp": 0,
+              "sg": 4,
+              "sp": 0,
+              "ds": 4,
+              "jg": 24,
+              "jp": 14,
+              "dj": 10,
+              "racha": [
+                "V",
+                "V"
+              ],
+              "partidos": [
+                "9f29524d-92b1-809b-9b5e-8f75b406cd2b",
+                "8d4a4e2d-1d57-8bdf-be51-e6618134fcff"
+              ],
+              "criterios": [
+                "Número de victorias"
+              ]
+            },
+            {
+              "id": "90da8302-7986-4e16-b8cf-91dbc20d56e3",
+              "pos": 2,
+              "empatada": true,
+              "pj": 1,
+              "pg": 0,
+              "pp": 1,
+              "sg": 0,
+              "sp": 2,
+              "ds": -2,
+              "jg": 7,
+              "jp": 12,
+              "dj": -5,
+              "racha": [
+                "D"
+              ],
+              "partidos": [
+                "0fb6232c-040b-87f8-b442-61e289b9931c",
+                "9f29524d-92b1-809b-9b5e-8f75b406cd2b"
+              ],
+              "criterios": [
+                "Número de victorias"
+              ]
+            },
+            {
+              "id": "b9d27a44-721f-4cf4-a35f-cd2c596172f5",
+              "pos": 2,
+              "empatada": true,
+              "pj": 1,
+              "pg": 0,
+              "pp": 1,
+              "sg": 0,
+              "sp": 2,
+              "ds": -2,
+              "jg": 7,
+              "jp": 12,
+              "dj": -5,
+              "racha": [
+                "D"
+              ],
+              "partidos": [
+                "0fb6232c-040b-87f8-b442-61e289b9931c",
+                "8d4a4e2d-1d57-8bdf-be51-e6618134fcff"
+              ],
+              "criterios": [
+                "Número de victorias"
+              ]
+            }
+          ],
+          "advertencias": []
+        }
+      ],
+      "publicacion": {
+        "parejas": {
+          "bf5455e1-7b10-4114-9eaf-0d63bd68e4a6": {
+            "id": "bf5455e1-7b10-4114-9eaf-0d63bd68e4a6",
+            "player1": "Ana 0",
+            "player2": "Luis 0",
+            "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+            "groupId": "f3935b97-d4c8-4124-b2c6-e84e5e1bad74"
+          },
+          "374affa5-e5a3-4de1-b663-97e5fe0ba915": {
+            "id": "374affa5-e5a3-4de1-b663-97e5fe0ba915",
+            "player1": "Ana 1",
+            "player2": "Luis 1",
+            "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+            "groupId": "f9a8cfbe-e627-4c36-865c-83e48bc65c97"
+          },
+          "583a3c5b-7956-4fe7-8420-6a68287b9162": {
+            "id": "583a3c5b-7956-4fe7-8420-6a68287b9162",
+            "player1": "Ana 2",
+            "player2": "Luis 2",
+            "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+            "groupId": "b65c778a-d518-4e85-b574-17b824f41857"
+          },
+          "9f76ef0b-ea3c-4f06-a90e-0d878ea0bbc1": {
+            "id": "9f76ef0b-ea3c-4f06-a90e-0d878ea0bbc1",
+            "player1": "Ana 3",
+            "player2": "Luis 3",
+            "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+            "groupId": "f3935b97-d4c8-4124-b2c6-e84e5e1bad74"
+          },
+          "90da8302-7986-4e16-b8cf-91dbc20d56e3": {
+            "id": "90da8302-7986-4e16-b8cf-91dbc20d56e3",
+            "player1": "Ana 4",
+            "player2": "Luis 4",
+            "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+            "groupId": "f9a8cfbe-e627-4c36-865c-83e48bc65c97"
+          },
+          "ab8f73a6-503b-44fa-9ca8-6922dd43c677": {
+            "id": "ab8f73a6-503b-44fa-9ca8-6922dd43c677",
+            "player1": "Ana 5",
+            "player2": "Luis 5",
+            "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+            "groupId": "b65c778a-d518-4e85-b574-17b824f41857"
+          },
+          "b9d27a44-721f-4cf4-a35f-cd2c596172f5": {
+            "id": "b9d27a44-721f-4cf4-a35f-cd2c596172f5",
+            "player1": "Ana 6",
+            "player2": "Luis 6",
+            "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+            "groupId": "f9a8cfbe-e627-4c36-865c-83e48bc65c97"
+          },
+          "51181946-ebaa-41cc-8300-7d0b8a7005bd": {
+            "id": "51181946-ebaa-41cc-8300-7d0b8a7005bd",
+            "player1": "Ana 7",
+            "player2": "Luis 7",
+            "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+            "groupId": "f3935b97-d4c8-4124-b2c6-e84e5e1bad74"
+          },
+          "03ff30b2-71de-4d95-bac9-70c4b5fe8cc6": {
+            "id": "03ff30b2-71de-4d95-bac9-70c4b5fe8cc6",
+            "player1": "Ana 8",
+            "player2": "Luis 8",
+            "divisionId": "89579e3d-b6c6-4a41-baac-eb5ef106854e",
+            "groupId": "b65c778a-d518-4e85-b574-17b824f41857"
+          }
+        },
+        "indices": {
+          "bf5455e1-7b10-4114-9eaf-0d63bd68e4a6": 0,
+          "374affa5-e5a3-4de1-b663-97e5fe0ba915": 1,
+          "583a3c5b-7956-4fe7-8420-6a68287b9162": 2,
+          "9f76ef0b-ea3c-4f06-a90e-0d878ea0bbc1": 3,
+          "90da8302-7986-4e16-b8cf-91dbc20d56e3": 4,
+          "ab8f73a6-503b-44fa-9ca8-6922dd43c677": 5,
+          "b9d27a44-721f-4cf4-a35f-cd2c596172f5": 6,
+          "51181946-ebaa-41cc-8300-7d0b8a7005bd": 7,
+          "03ff30b2-71de-4d95-bac9-70c4b5fe8cc6": 8
+        },
+        "divisiones": {
+          "89579e3d-b6c6-4a41-baac-eb5ef106854e": {
+            "indice": 0,
+            "parejasCount": 9,
+            "grupos": {
+              "f3935b97-d4c8-4124-b2c6-e84e5e1bad74": 0,
+              "b65c778a-d518-4e85-b574-17b824f41857": 1,
+              "f9a8cfbe-e627-4c36-865c-83e48bc65c97": 2
+            },
+            "cuentas": {
+              "f3935b97-d4c8-4124-b2c6-e84e5e1bad74": 3,
+              "b65c778a-d518-4e85-b574-17b824f41857": 3,
+              "f9a8cfbe-e627-4c36-865c-83e48bc65c97": 3
+            }
+          }
+        }
+      }
+    }
+  ]
+}

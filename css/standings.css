@@ -1,0 +1,12 @@
+.standings-mobile{display:none}
+[data-standings] .standings td:not(:nth-child(2)),
+[data-standings] .standings th:not(:nth-child(2)){text-align:right;font-variant-numeric:tabular-nums}
+[data-standings] details{border:1px solid var(--line);border-radius:8px;padding:.65rem}
+[data-standings] summary{cursor:pointer;overflow-wrap:anywhere}
+[data-standings] .filters label{display:grid;gap:.3rem;min-width:0}
+@media(max-width:700px){
+ .standings-desktop{display:none}
+ .standings-mobile{display:grid;gap:.5rem}
+ [data-standings] .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ [data-standings] select{max-width:100%}
+}

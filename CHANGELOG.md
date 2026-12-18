@@ -1,5 +1,11 @@
 # Cambios
 
+## V0.5.1 - Clasificaciones y desempates
+
+- Motor deportivo reproducible y comparación entre grupos.
+- Resoluciones administrativas y proyección pública con consentimiento.
+- Interfaz adaptable, documentación y pruebas de regresión.
+
 ## V0.5.0 — Gestión de resultados, Agente 07
 
 - Registro y corrección de marcadores, resoluciones administrativas y reapertura con historial privado.
