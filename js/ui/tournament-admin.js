@@ -23,7 +23,7 @@ export function formFields(form){
 export function pairForm(t,p=null){
  return '<h2>'+(p?'Editar pareja':'Nueva pareja')+'</h2><form id="pair-form" class="admin-form" data-tournament="'+e(t.id)+'" data-id="'+e(p?.id??'')+'">'+
  ['player1','player2'].map((k,i)=>'<label class="form-field">Jugador '+(i+1)+'<input name="'+k+'" required maxlength="120" autocomplete="off" list="suggest-'+i+'" value="'+e(p?.[k]??'')+'"><datalist id="suggest-'+i+'"></datalist></label>').join('')+
- '<p id="modal-error" class="error-text" role="alert"></p><p id="pair-feedback" role="status"></p><div class="actions"><button>'+(p?'Guardar cambios':'Añadir pareja')+'</button>'+action('Cancelar','close')+'</div></form>';
+ '<label><input type="checkbox" name="publicarNombre" '+(p?.publicarNombre?'checked':'')+'> Autorizar la publicación de los nombres de esta pareja</label><p id="modal-error" class="error-text" role="alert"></p><p id="pair-feedback" role="status"></p><div class="actions"><button>'+(p?'Guardar cambios':'Añadir pareja')+'</button>'+action('Cancelar','close')+'</div></form>';
 }
 export function updateSuggestions(form,t){
  ['player1','player2'].forEach((k,i)=>{form.querySelector('#suggest-'+i).innerHTML=suggestions(t.inscripciones,form.elements[k].value).map(n=>'<option value="'+e(n)+'"></option>').join('')});
