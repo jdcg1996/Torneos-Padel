@@ -20,7 +20,7 @@ test('transacción guarda privado y proyección y rechaza revisión antigua',asy
 test('identidad administrativa única y equivalencia interna',async()=>{
  const {readFile}=await import('node:fs/promises');
  const rules=await readFile(new URL('../../firestore.rules',import.meta.url),'utf8');
- assert.equal(ROOT_UID,'ZYqyoNoQo5R0wKsm7KyDhVlYPPV2');
+ assert.equal(ROOT_UID,'9GrnqeLVLVUZjTVXiKXP1neho9I2');
  assert.match(rules,new RegExp("request\\.auth\\.uid == '"+ROOT_UID+"'"));
  assert.equal(authorized({uid:'usuario-anterior'}),false);
  assert.equal(emailFor('salas'),'salas@torneos.example');

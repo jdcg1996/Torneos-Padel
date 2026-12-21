@@ -12,4 +12,4 @@ Para validar reglas usar Emulator Suite con identidades simuladas y probar acces
 
 ## Identidad administrativa definitiva
 
-El formulario solicita únicamente el usuario salas y su contraseña. La aplicación convierte salas en salas@torneos.example para Firebase Authentication. El único UID administrativo autorizado es ZYqyoNoQo5R0wKsm7KyDhVlYPPV2, tanto en el cliente como en firestore.rules. Las reglas deben publicarse en el proyecto torneos-padel-e06c7. No se guarda la contraseña en el código ni en el repositorio.
+El formulario solicita únicamente el usuario salas y su contraseña. La aplicación convierte salas en salas@torneos.example para Firebase Authentication. El único UID administrativo autorizado es 9GrnqeLVLVUZjTVXiKXP1neho9I2, tanto en el cliente como en firestore.rules. Las reglas deben publicarse en el proyecto torneos-padel-e06c7. No se guarda la contraseña en el código ni en el repositorio.
