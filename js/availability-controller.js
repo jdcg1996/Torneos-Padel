@@ -72,6 +72,7 @@ export function installAvailability(main,getTournament,save,render,notify){
   }catch(err){fail(err)}
  });
  main.addEventListener('change',ev=>{
+  const r=route(location.hash);if(r.name!=='adminDetalle'||!isAvailabilityTab(r.tab))return;
   const x=ev.target;
   if(x.name==='tipo'){const f=x.closest('form'),times=f.querySelector('.av-mode-times'),ranges=f.querySelector('.av-mode-ranges');if(times)times.hidden=!['desde','hasta','entre'].includes(x.value);if(ranges){ranges.hidden=x.value!=='multiple';ranges.open=x.value==='multiple'}return}
   if(x.name==='single'){if(!canDiscardForm()){x.value=state.pair??'';return}formDirty=false;state.pair=x.value;state.day=null;refresh();return}
@@ -81,6 +82,7 @@ export function installAvailability(main,getTournament,save,render,notify){
   if(['division','group'].includes(x.name)){if(!canDiscardForm()){x.value=state[x.name]??'';return}formDirty=false;state[x.name]=x.value;refresh()}
  });
  main.addEventListener('input',ev=>{
+  const r=route(location.hash);if(r.name!=='adminDetalle'||!isAvailabilityTab(r.tab))return;
   if(ev.target.closest('[data-av-form]')&&!['single','weekday-select'].includes(ev.target.name)){formDirty=true;const m=main.querySelector('#av-message');if(m)m.textContent='Formulario sin aplicar.'}
   if(ev.target.name==='search'){if(!canDiscardForm()){ev.target.value=state.query??'';return}formDirty=false;
    state.query=ev.target.value;const pos=ev.target.selectionStart;refresh();const x=main.querySelector('[name=search]');if(x){x.focus();if(pos!==null)x.setSelectionRange(pos,pos)}

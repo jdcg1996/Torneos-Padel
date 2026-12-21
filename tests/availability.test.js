@@ -46,3 +46,19 @@ test('AUD-040-001 protege formularios pendientes al reordenar o modificar pistas
  let prompts=0;assert.equal(mayDiscardForm(false,()=>{prompts++;return false}),true);assert.equal(prompts,0);
  assert.equal(mayDiscardForm(true,()=>false),false);assert.equal(mayDiscardForm(true,()=>true),true);
 });
+
+import {installAvailability} from '../js/availability-controller.js';
+test('los selectores de otras pantallas no activan el controlador de disponibilidades',()=>{
+ const oldWindow=globalThis.window,oldLocation=globalThis.location,oldConfirm=globalThis.confirm;const handlers={};let renders=0;
+ try{
+  globalThis.window={addEventListener(){}};globalThis.confirm=()=>true;globalThis.location={hash:'#/admin/torneos/test/divisiones'};
+  const main={addEventListener:(name,fn)=>{handlers[name]=fn},querySelector:()=>null};
+  installAvailability(main,()=>fixture(),()=>{},()=>renders++,()=>{});
+  const select={name:'division',value:'oro'};handlers.change({target:select});
+  assert.equal(select.value,'oro');assert.equal(renders,0);
+  handlers.change({target:{name:'group',value:'grupo'}});
+  handlers.input({target:{name:'search',value:'pareja',closest:()=>null}});assert.equal(renders,0);
+  globalThis.location.hash='#/admin/torneos/test/disponibilidades';
+  handlers.change({target:select});assert.equal(renders,1);
+ }finally{if(oldWindow===undefined)delete globalThis.window;else globalThis.window=oldWindow;if(oldLocation===undefined)delete globalThis.location;else globalThis.location=oldLocation;if(oldConfirm===undefined)delete globalThis.confirm;else globalThis.confirm=oldConfirm;}
+});
